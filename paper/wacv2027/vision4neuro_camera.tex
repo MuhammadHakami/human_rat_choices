@@ -6,8 +6,10 @@
 \usepackage[workshop]{wacv}
 \input{preamble}
 \usepackage{booktabs,tabularx,amsmath,amssymb,graphicx,placeins}
+\usepackage[accsupp]{axessibility} % WACVW 2027 camera-ready instructions: improves PDF readability for those with disabilities
 \definecolor{wacvblue}{rgb}{0.21,0.49,0.74}
 \usepackage[pagebackref,breaklinks,colorlinks,allcolors=wacvblue]{hyperref}
+\hypersetup{pdftitle={Same States, Different Choices: Human Decisions Improve Same-Goal Maze Transfer and Shape Forgetting and Vision-Language-Action Geometry},pdfauthor={Muhammad Y. Hakami}}
 \def\wacvPaperID{20}
 \def\confName{WACV}
 \def\confYear{2027}
@@ -32,7 +34,7 @@ revisits). The claim is bounded to this frozen, same-goal transfer: when the goa
 \PMvLegal\ pp. \textbf{Forgetting.} The two goals share views, so every agent that learns the moved goal overwrites
 the old one; human-choice priors keep more of it (post hoc, $+13$ pp under PPO), and brain mechanisms supply the missing
 context: a cue-free latent-cause gate keeps 43\% versus 4.7\% ungated, and a mushroom-body-like circuit with only
-three-factor plasticity and awake replay learns the new goal better than PPO ($+12$ pp) and, gated, keeps $+13$ pp more. \textbf{Vision--language--action
+three-factor plasticity and awake replay learns the new goal better than PPO ($+12$ pp) and, gated, keeps $+13$ pp more. With a goal map over its place belief it reaches 91--99\% on both goals, also in never-seen rooms (supplement). \textbf{Vision--language--action
 geometry.} One view (or its caption) predicts the next move, yet views do not give the route, and an unpaired aligner
 cannot match views to actions; it does match networks trained on the same choices, and human-choice networks are the
 most cortex-like. The choices, not the views, carry the route. Rat choices are learnable yet no better than legal
@@ -103,8 +105,10 @@ fails under dimming (\Bdim; Fig.~\ref{fig:diag}d). Camera-only refits remove it.
 \textbf{Agents.} One 64$\times$64 feed-forward actor--critic (no memory; 252 inputs: pooled pixels, contact,
 reward, last action, belief) for every arm. Priors imitate 6,000 recorded moves per species (layouts 1--5, 20 epochs):
 \begin{equation}
-\mathcal L_c(\theta)=-\tfrac{1}{3N}\textstyle\sum_{i,j}\log\pi_\theta(y_i^c\mid o_{ij}),\quad
-y_i^{\rm real}=a_i,\; y_i^{\rm legal}\sim\mathcal U(\mathcal A_{\rm legal}(x_i)),
+\begin{aligned}
+\mathcal L_c(\theta)&=-\tfrac{1}{3N}\textstyle\sum_{i,j}\log\pi_\theta(y_i^c\mid o_{ij}),\\
+y_i^{\rm real}&=a_i,\qquad y_i^{\rm legal}\sim\mathcal U(\mathcal A_{\rm legal}(x_i)),
+\end{aligned}
 \label{eq:bc}
 \end{equation}
 over three textures $j$; \emph{sham} shuffles rat labels within subject and layout, \emph{cold} skips imitation.
@@ -280,7 +284,7 @@ without measuring them for the learners. We now measure all four on the same age
 \section{Discussion and limitations}
 At the same states, human choices make frozen visual agents better navigators in unseen rooms with the familiar
 goal, partly by looping less. \MGdiscussion\ The same fact explains forgetting and geometry: views hold the move but not the route, so two goals
-in the same views collide unless a context signal separates them. A random-legal-label control costs one extra run and should accompany any demonstration prior.
+in the same views collide unless a context signal separates them. A goal map supplies the route: with a goal memory and a fixed wavefront over its place belief, the circuit (single-spike Kenyon cells, wall-contact penalty) reaches 91--99\% on both goals in trained and never-seen rooms, $+44$ to $+81$ pp over PPO (registered, fresh rooms; supplement; operation counts, no energy claim). A random-legal-label control costs one extra run and should accompany any demonstration prior.
 \textbf{Limitations.} Rats (physical maze) and humans (VR) differ in species, apparatus and coverage: a dataset
 contrast. Views are reconstructed without touch or smell; the belief is near exact and fails under dimming; the
 policy is small, memoryless and below the animals ($\approx$92\% within ten trials, Fig.~\ref{fig:ood}b). Local
@@ -289,6 +293,10 @@ registered before their own outcomes.
 
 \noindent\textbf{Reviewer questions.} Every question raised in review is answered, with pointers, in supplement
 Sec.~Q\&A.
+
+\noindent\textbf{Code, weights and project page.} The agents run in the browser; code, checkpoints and
+records are linked from the page:\par\nopagebreak
+\centerline{\footnotesize\href{https://muhammadhakami.github.io/human_rat_choices/}{\nolinkurl{muhammadhakami.github.io/human_rat_choices}}}
 
 \noindent\textbf{Implementation assistance.} Claude Code and Codex assisted coding and figures (supplement).
 

@@ -1,0 +1,78 @@
+{
+ "written_utc": "2026-11-23T19:58:59Z",
+ "script_sha256": "31d57b40bc721d2bc069eb5ad16c7877cbfbfec10c5cc8832cc115570bcd194f",
+ "design": "The paper's goal-map circuit (stage 8) under the wall-bump penalty: one fresh-room test (Claude, GPU 1; author 2026-11-23:\n\"investigate where the bio plausible method fails on those aspect and fix it to have more OOD generalization, resistance to\ncatastrophic forgetting, continue learning\").\nFinding of the investigation: the penalty study (v4n_wall_penalty_stage2_20261118) and both punishment fixes tested the STAGE-3\nmushroom-body circuit only. That circuit stores goals as view -> action habits; its never-seen-room failure (about half of all\nmoves blocked) is the failure stages 7 and 8 diagnosed and removed without the penalty (hippocampal goal map on the agent's own\nplace belief, bump short-term depression, inhibition of return at every visited place; proofs_ml/ProofsML/Wavefront.lean).\nThe stage-8 circuit was never run with the penalty. This script does that, with NOTHING tuned:\n  learner   stage 8 exactly (v4n_brainlike8_claude_20261108.cfgs(): bl8_none, bl8_inferred), imported read-only\n  penalty   as in stage 2: wall-penalty source checkpoint of the same dose, and during learning the returned reward is\n            success - C * [the move was blocked]; the penalised reward reaches the mushroom-body habit unchanged (no separate\n            punishment pathway); the goal memory writes at success only (r > .5), as registered in stage 7\n  probes    the unchanged 30-trial probe, four conditions, never penalised; blocked-move rate recorded\n  python scripts/v4n_wall_goalmap_claude_20261123.py dry | prereg | queue W N | analyse\n",
+ "configs": {
+  "none": {
+   "f": 0.034490381824082164,
+   "eta": 16.10185882043373,
+   "tau": 2.9152436708459804,
+   "lam": 0.956863787434449,
+   "rho": 1.1167992559470534,
+   "m": 1.0,
+   "R": 0,
+   "E": 8,
+   "T": 8,
+   "A": 1,
+   "g": 1.0,
+   "gate": "none",
+   "K": 2048,
+   "c": 7,
+   "kappa": 50.0,
+   "sigma": 0.75,
+   "gamma_h": 0.8,
+   "eta_g": 0.25,
+   "thr": 0.0,
+   "stp": 1,
+   "ior": 1
+  },
+  "inferred": {
+   "f": 0.06696322861801268,
+   "eta": 5.396520848879003,
+   "tau": 2.491436696186785,
+   "lam": 0.8985299081023201,
+   "rho": 1.1167992559470534,
+   "m": 1.0,
+   "R": 0,
+   "E": 4,
+   "T": 16,
+   "A": 1,
+   "g": 2.0,
+   "gate": "inferred",
+   "K": 2048,
+   "c": 7,
+   "kappa": 10.0,
+   "sigma": 1.0,
+   "gamma_h": 0.9,
+   "eta_g": 0.25,
+   "thr": 0.0,
+   "stp": 1,
+   "ior": 1
+  }
+ },
+ "scripts": {
+  "v4n_wall_penalty_stage2_claude_20261118": "26fdb724907a1e34de30f32b66a2127db444c8ebff72e86c91ad46d39e0d219c",
+  "v4n_brainlike8_claude_20261108": "eb2c6d11670d2b7a0040218f4acb58b87ee938e5dce4970f7b5e5354d2ca80ec",
+  "v4n_brainlike7_claude_20261107": "1ff38f6f26c547f7a8b361de9fad17770daaa7e5b0eaf8b177182bccc4f4c858"
+ },
+ "stage2_protocol_sha256": "9f2d986ef0100ca20bc89aaaa435b7c24fbde508431093cd3c0330caa9400e10",
+ "stage8_protocol_sha256": "46d2b5b0bd066ae44fa08fd65b259e6b80033eb5f3fb11e9f5934742fdbb0640",
+ "status": "post hoc robustness test, nothing tuned. Seen before this registration: all no-penalty outcomes of stages 1-8; the penalised fresh-room outcomes of PPO, the stage-3 circuit and its first punishment fix; development outcomes of the second fix (its fresh-room test was running, unread); and the dry run of this script (development rooms, one prior, seed 1000, dose c010, written to DRY.json). No penalised fresh-room outcome of the stage-8 circuit has been seen. PPO was not re-tuned either.",
+ "primary": {
+  "arm": "bl8_none",
+  "comparator": "PPO with the same penalty (stage 2 records), paired over 90 (prior, seed)",
+  "tests": "the four probes (moved / old goal x trained / never-seen room) at c010 and at c002: 8 tests",
+  "multiplicity": "Holm over the 8",
+  "reading": "each holds if mean>0 and the Holm-adjusted p<0.05; otherwise not shown"
+ },
+ "secondary": [
+  "bl8_inferred",
+  "blocked-move rate vs PPO per condition",
+  "bl8 - stage-3 circuit, - first fix, - second fix",
+  "bl8 with penalty - bl8 without (stage 8 test records)",
+  "training-time bump rate",
+  "diverged runs"
+ ],
+ "exclusions": "none; failed units listed and dropped from paired contrasts",
+ "device": "GPU 1"
+}

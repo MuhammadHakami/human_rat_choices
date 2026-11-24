@@ -1,0 +1,7 @@
+{
+ "written_utc": "2026-11-23T21:23:26Z",
+ "deviation": "GPU 1 (RTX 3090) failed in hardware at about 21:08 UTC on 2026-11-23 (CUDA 'unspecified launch failure'; kernel NVRM 'Reset required'), with 328 of 360 units finished and 15 written to failed/. The fault blocks every new CUDA context, including on GPU 0. The remaining units run on CPU through scripts/v4n_wall_goalmap_gpu0_addendum_claude_20261124.py, which calls the registered, unmodified queue and only maps the hard-coded device to the CPU. Device check before any CPU unit was added (DEVICE_CHECK.json): three finished GPU-1 units re-run on CPU gave identical goal counts in all four probes. The 15 files in failed/ are GPU faults, kept as records; those units are re-run on CPU and enter the analysis. Every record carries gpu_name.",
+ "outcomes_seen_before_completion": "none read by the analyst: a background job ran the registered analysis on the 328 finished units and wrote analysis.json, which is regenerated after completion; its printed output had not been read when this addendum was written. The three device-check units were seen.",
+ "wrapper_sha256": "9d57ac14c2922039a4d13de98c8dd966614dd65089efb5dee9b912c8c132ea2e",
+ "protocol_sha256": "db2b657236c03dfb1d60f782bae662997432041bd4dc5a912a0c98a7cb1b6748"
+}

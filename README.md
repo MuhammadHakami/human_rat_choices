@@ -34,6 +34,7 @@ What remains is the effect of the *choice*, not of the coverage.
 | **Vision–language–action** | one view predicts the move but not the route · unpaired alignment of networks trained on the same choices | **75%** vs 47% · FOSCTTM 0.06 |
 | **Never-seen rooms** (supplement) | hippocampal goal map: new goal there / old goal kept · PPO, new goal there | **83%** / 100% · 28% |
 | **Why agents repeat** (supplement, stage 8) | a dopamine dip at *every* visited place: old goal in a never-seen room · new goal | 73 → **100%** (+27.3 [21.4, 33.3]) · 83 → 89% |
+| **Four properties, one spiking circuit** (supplement) | goal map, single-spike Kenyon cells, wall penalty 0.10: new / old goal in the trained room · in a never-seen room | 98.9% / 99.0% · **90.6%** / 98.9% |
 | **Animals' own layouts** (supplement) | humans · rats · frozen agents · goal map, old / new goal | 97% · 85% · 55–57% · 66% / 70% |
 | **Recorded brains** (supplement) | human hippocampus ↔ human-trained hidden layer vs ↔ the view, beyond space | ρ 0.12 vs 0.01 |
 

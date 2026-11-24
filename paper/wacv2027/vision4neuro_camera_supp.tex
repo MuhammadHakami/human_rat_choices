@@ -2,12 +2,14 @@
 \usepackage[workshop]{wacv}
 \input{preamble}
 \usepackage{booktabs,tabularx,amsmath,amssymb,placeins,graphicx}
+\usepackage[accsupp]{axessibility} % WACVW 2027 camera-ready instructions: improves PDF readability for those with disabilities
 \usepackage[breaklinks,hidelinks]{hyperref}
+\hypersetup{pdftitle={Same States, Different Choices: Human Decisions Improve Same-Goal Maze Transfer and Shape Forgetting and Vision-Language-Action Geometry (Supplementary material)},pdfauthor={Muhammad Y. Hakami}}
 \def\wacvPaperID{20}
 \def\confName{WACV}
 \def\confYear{2027}
 \title{Same States, Different Choices: Human Decisions Improve Same-Goal Maze\\Transfer and Shape Forgetting and Vision--Language--Action Geometry\\Supplementary material}
-\author{Muhammad Y.\ Hakami\\{\tt\small engmuhammadhakami@gmail.com}}
+\author{Muhammad Y.\ Hakami\\Independent Researcher\\{\tt\small engmuhammadhakami@gmail.com}}
 \begin{document}
 \maketitle
 \noindent Project page (agents running in the browser, code, checkpoints, records):\par\nopagebreak
@@ -884,7 +886,7 @@ the lemma explains why greedy evaluation lowers every arm and why the registered
 \label{sec:joint}
 Reviewer 6g1M asked whether forgetting reflects sequential interference or a limit on doing both tasks at once, since a
 feed-forward policy without a task signal receives identical inputs for two goals in one room. We registered
-(\texttt{data/audit/v4n\_joint\_reference\_20261101}, before any outcome) a reference that keeps everything of the
+(\path{data/audit/v4n_joint_reference_20261101}, before any outcome) a reference that keeps everything of the
 moved-goal learning study (checkpoints, PPO and TD-readout with its frozen rate, room, 32,768 interactions, 30 seeds,
 three priors) but alternates episodes between the moved goal and the familiar goal (3,3) in the same room (same walls,
 same renders; the goal is invisible). An amendment fixed a bookkeeping error before any outcome was read.
@@ -1134,7 +1136,7 @@ TOST $p=.047$). It does trail on the familiar goal ($-7.2$, $[-11.5,-2.9]$). Aga
 both new-goal probes (TOST $p\leq.016$) and lower on the familiar goal in the unseen room ($-4.9$, $[-8.7,-1.1]$). It is a fourth tested selection, so the main text keeps stage 3.
 
 \paragraph{Stage 5: a proved transfer identity motivates a place drive, which is rejected (registered NSGA-II, 120 trials on one GPU; one test).}
-For the three-factor update $\Delta W=\eta\,\delta\,g\,z_A^\top$ we prove in Lean~4 (Mathlib; \texttt{proofs\_ml/ProofsML/Transfer.lean},
+For the three-factor update $\Delta W=\eta\,\delta\,g\,z_A^\top$ we prove in Lean~4 (Mathlib; \path{proofs_ml/ProofsML/Transfer.lean},
 standard axioms only) that the readout at any other state $B$ moves by exactly $\eta\,\delta\,g\,\langle z_A,z_B\rangle$. Transfer
 to an unseen room is therefore proportional to code overlap. The same view in the trained and unseen rooms shares cosine .71 of its
 Kenyon-cell code, versus .95 for PPO's learned hidden layer. The filter's place belief is room-invariant (cosine 1.00 along matched
@@ -1315,5 +1317,279 @@ built-in check. With the expansion, the action is read from new cells, and hidde
 \caption{Rosetta CKA. \textbf{a}~Hidden layer versus image, text, predicted cortex (PCA and all units) and action; rows
 are priors and learners started from human choices. \textbf{b}~Hidden layer versus the human-choice network (dots: jobs).}
 \label{fig:rbrains}\end{figure}
+
+\section{Wall-contact penalty during reinforcement learning (post hoc)}
+\label{sec:wallpenalty}
+The main agents are rewarded only for reaching the goal. Here every blocked move also costs $c$ during PPO, with
+$c=0.10$ (primary) and $c=0.02$. Everything else matches the 30-seed study: the same seeds, network, training rooms,
+goal, 524,288 PPO interactions, and for each seed the same 30 frozen trials (room, start, heading) in each of the 16
+fresh rooms for every agent. Both penalties, the tests and the reading rule were fixed before any penalised outcome;
+the rooms and the no-penalty outcomes were already known, so this is a robustness study, not a confirmation.
+All 300 fits and 4,800 probes completed.
+\begin{table}[h]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{goal reached (\%)} & \multicolumn{3}{c}{blocked moves (\%)}\\
+prior & none & 0.02 & 0.10 & none & 0.02 & 0.10\\
+\midrule
+human choices & 43.0 & 42.1 & 33.5 & 53.7 & 54.6 & 59.3\\
+human legal labels & 33.1 & 26.2 & 16.8 & 60.1 & 61.1 & 62.4\\
+rat choices & 29.3 & 27.4 & 19.5 & 62.5 & 62.8 & 68.5\\
+rat legal labels & 28.4 & 20.5 & 12.8 & 62.2 & 62.4 & 64.9\\
+no prior & 30.8 & 24.2 & 18.7 & 61.8 & 60.8 & 56.8\\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Fresh rooms with a wall-contact penalty in training} (30 seeds; ``none'' is the registered
+no-penalty study).}
+\label{tab:wallpenalty}\end{table}
+\textbf{The choice advantage survives.} Human choices beat human legal labels by $+16.7$ pp ($[13.7,19.8]$,
+$p=5\times10^{-12}$) at $c=0.10$ and $+16.0$ pp ($[11.8,20.1]$) at $c=0.02$, against $+9.9$ pp ($[6.9,12.9]$) with no
+penalty; rat choices beat rat legal labels by $+6.7$ pp ($[4.1,9.3]$) and $+6.9$ pp ($[4.2,9.6]$).
+\textbf{The penalty does not remove bumping in fresh rooms.} In training, blocked moves were 4--6\% of steps at
+$c=0.10$ and 7--10\% at $c=0.02$. In fresh rooms the blocked-move rate at $c=0.10$ rose with human choices
+($+5.5$ pp, Holm $p=2\times10^{-4}$) and rat choices ($+6.0$, $p=3\times10^{-4}$), did not change with legal labels
+($+2.3$, $+2.7$; $p=0.31$) and fell only with no prior ($-5.0$, $p=0.03$); at $c=0.02$ no agent changed
+($|\Delta|\le1.1$ pp). \textbf{It costs success.} At $c=0.10$ every agent reached the goal less often ($-9.4$ to
+$-16.3$ pp) and repeated states more ($+7.5$ to $+12.7$ pp). At $c=0.02$ the two choice-trained agents were unchanged
+($-0.9$, $-1.9$ pp; intervals include zero) while the other three lost $6.6$ to $8.0$ pp. Wall avoidance learned in
+the training rooms does not carry to never-seen rooms, and recorded choices protect the policy from the cost.
+
+\textbf{Moved-goal learners.} PPO and the mushroom-body circuit (stage 3, no gate) then learned the moved goal from
+these penalised checkpoints with the same penalty on every blocked move (3 priors $\times$ 30 seeds, both penalties;
+registered before any penalised outcome; 360 runs, none failed or diverged). The saved no-penalty networks were
+re-probed with the same code and reproduce the registered records ($+12.4$ pp for the circuit over PPO).
+\begin{table}[h]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcccccc}
+\toprule
+ & & \multicolumn{3}{c}{goal reached (\%)} & \multicolumn{3}{c}{blocked moves (\%)}\\
+condition & learner & none & 0.02 & 0.10 & none & 0.02 & 0.10\\
+\midrule
+moved goal, trained room & PPO & 60.8 & 66.9 & 55.3 & 27.3 & 10.1 & 6.8\\
+ & circuit & 73.2 & 73.5 & 57.7 & 22.4 & 7.5 & 2.8\\
+old goal, trained room & PPO & 24.1 & 27.4 & 28.2 & 31.3 & 15.9 & 11.4\\
+ & circuit & 27.9 & 36.5 & 37.0 & 30.3 & 15.9 & 9.6\\
+moved goal, never-seen room & PPO & 27.8 & 26.1 & 24.6 & 44.1 & 36.7 & 36.6\\
+ & circuit & 20.4 & 24.4 & 17.9 & 49.8 & 42.1 & 39.4\\
+old goal, never-seen room & PPO & 20.7 & 22.3 & 18.0 & 45.0 & 39.5 & 38.8\\
+ & circuit & 18.5 & 23.3 & 19.3 & 51.1 & 43.2 & 41.5\\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Moved-goal learners with a wall-contact penalty} (means over 3 priors $\times$ 30 seeds, 30 frozen
+trials per condition).}
+\label{tab:wallpenalty2}\end{table}
+Here the penalty works: blocked moves fell for both learners in every condition at both penalties (trained room $-15$
+to $-21$ pp; never-seen room $-5.5$ to $-10.4$ pp; all Holm $p\le0.03$). The registered primary test is
+inconclusive: at $c=0.10$ the circuit leads PPO on the moved goal by $+2.4$ pp ($[-4.6,9.4]$), against $+12.4$ pp
+($[3.8,21.1]$) with no penalty and $+6.6$ pp ($[-1.8,14.9]$) at $c=0.02$. The strong penalty cost the circuit $15.5$ pp
+on the moved goal ($[-23.0,-8.0]$) and PPO $5.5$ pp ($[-14.0,3.1]$); the mild one cost neither ($+0.3$, $+6.1$). With
+either penalty the circuit keeps the old goal better than without ($+9.1$, $+8.6$ pp) and better than PPO ($+8.8$
+pp, $[1.2,16.4]$; $+9.1$, $[1.8,16.4]$). In the never-seen room success did not change reliably for either learner.
+
+\textbf{Why the circuit lost its lead, and a separate punishment pathway.} On development rooms (10 seeds, 25
+variants) the loss came from the punishment entering the circuit's reward-prediction error: that signal alone cost
+$7.6$ pp, the penalised starting network alone cost nothing ($+2.2$ pp), and the remaining plasticity was unchanged.
+We therefore routed punishment to its own pathway, as in the insect mushroom body where reward and punishment are
+carried by different dopamine neurons: the reward channel sees success only, and a blocked move immediately depresses
+the active cells' synapses onto the action just taken, $W_a \leftarrow W_a - \eta_p c\, z$. The strength $\eta_p$ was
+chosen on development rooms at $c=0.10$ by the circuit's original rule (new plus old goal): $30$ with the latent-cause
+gate (primary), $10$ without. The mechanism was designed after the outcomes above were seen, so this test is post
+hoc; it was registered before any fresh-room outcome of the modified circuit, and PPO was not re-tuned for the
+penalty, which favours the circuit in tuning effort. All 360 runs completed; none diverged.
+\begin{table}[h]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{4}{c}{goal reached (\%)} & \multicolumn{4}{c}{blocked moves (\%)}\\
+$c=0.10$ & PPO & circuit & gated & ungated & PPO & circuit & gated & ungated\\
+\midrule
+moved goal, trained room & 55.3 & 57.7 & 77.9 & 94.6 & 6.8 & 2.8 & 7.2 & 7.1\\
+old goal, trained room & 28.2 & 37.0 & 36.8 & 10.7 & 11.4 & 9.6 & 27.0 & 19.4\\
+moved goal, never-seen room & 24.6 & 17.9 & 18.8 & 35.2 & 36.6 & 39.4 & 45.5 & 41.3\\
+old goal, never-seen room & 18.0 & 19.3 & 22.7 & 8.7 & 38.8 & 41.5 & 48.5 & 45.2\\
+\midrule
+$c=0.02$\\
+\midrule
+moved goal, trained room & 66.9 & 73.5 & 67.7 & 81.7 & 10.1 & 7.5 & 17.3 & 12.3\\
+old goal, trained room & 27.4 & 36.5 & 34.9 & 24.3 & 15.9 & 15.9 & 35.8 & 21.2\\
+moved goal, never-seen room & 26.1 & 24.4 & 19.0 & 29.2 & 36.7 & 42.1 & 48.0 & 44.7\\
+old goal, never-seen room & 22.3 & 23.3 & 26.8 & 17.1 & 39.5 & 43.2 & 48.2 & 46.3\\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Circuit with a separate punishment pathway} (``gated'', ``ungated''), against PPO and the unmodified
+circuit of \cref{tab:wallpenalty2} (3 priors $\times$ 30 seeds).}
+\label{tab:wallpenalty3}\end{table}
+Both registered tests hold at $c=0.10$: the gated circuit beats PPO on the moved goal by $+22.6$ pp ($[15.4,29.7]$,
+Holm $p=3\times10^{-8}$) and on the old goal by $+8.6$ pp ($[1.5,15.7]$, Holm $p=0.019$). It gains $+20.1$ pp
+($[14.1,26.2]$) on the moved goal over the unmodified circuit and keeps the old goal equally ($-0.2$ pp). The ungated
+circuit reaches the moved goal in 94.6\% of trials and transfers it to the never-seen room ($+10.7$ pp over PPO,
+$[5.4,15.9]$) but forgets the old goal ($-17.6$ pp against PPO). \textbf{Limits.} The pathway avoids walls less well
+than the penalised error did: on the moved goal the gated circuit bumps as often as PPO ($+0.5$ pp) and more than the
+unmodified circuit ($+4.4$ pp), and on the other three probes it bumps more than PPO ($+8.8$ to $+15.6$ pp). In the
+never-seen room it reaches the moved goal less often than PPO ($-5.8$ pp, $[-11.3,-0.3]$). At $c=0.02$, where
+$\eta_p$ was not searched, the gated circuit has no moved-goal advantage over PPO ($+0.8$ pp, $[-7.7,9.3]$) and
+keeps the old-goal one ($+7.5$ pp, $[0.8,14.2]$); the ungated circuit leads PPO on the moved goal by $+14.8$ pp
+($[6.2,23.4]$).
+
+\paragraph{A second punishment rule, verified in Lean, does not close the gap.}
+\texttt{proofs/Proofs/Punish.lean} shows why the first pathway bumps: its depression is unbounded, never undone and
+five times weaker at $c=0.02$. We replaced it by an aversive compartment that \emph{predicts} blocking with a delta
+rule, $W^p_a\leftarrow W^p_a+(\text{blocked}-W^p_a\!\cdot\!z)\,z$, and lowers the action's logit by
+$30\,\max(0,\,W^p_a\!\cdot\!z-0.15)$; the theorems show that the depression is bounded, is exactly zero on moves
+predicted free, grows with predicted blocking and does not depend on the penalty size. Twelve development variants
+were run in three rounds; the test was registered as a second post hoc attempt (gated circuit against PPO, moved and
+old goal in the trained room at both penalties, Holm over four; 360 runs, none diverged). \textbf{Result: mixed.} The
+old goal is kept better than by PPO at both penalties ($+20.8$ pp, $[14.2,27.4]$, and $+22.9$ pp, $[15.8,29.9]$;
+Holm $p<10^{-7}$), but the moved goal is not learned better ($-1.5$ pp, $[-9.6,6.5]$, at $c=0.10$; $-10.4$ pp,
+$[-19.5,-1.2]$, at $c=0.02$), and in the never-seen room the moved goal is reached less often than by PPO ($-11.3$ and
+$-12.7$ pp) with about half of all moves blocked. A wall predictor reading the dense hidden layer instead of the sparse
+code did not help there either (development rooms). No punishment rule repaired the never-seen room.
+
+\paragraph{The cause is the habit, not the punishment: the goal-map circuit under the penalty.}
+Everything above used the stage-3 circuit, which stores a goal as view$\to$action habits. That is the failure
+\cref{sec:bio} diagnosed without a penalty and removed in stages 7 and 8 (goal memory on the agent's own place
+belief, short-term depression of a bumped link, inhibition of return at every visited place). The stage-8 circuit had
+not been run with the penalty. We ran it unchanged: same penalised source checkpoints, the penalised reward reaching
+its mushroom-body habit as it is, no punishment pathway, nothing tuned; registered before any fresh-room outcome
+(primary: ungated circuit against PPO on the four probes at both penalties, Holm over eight). \emph{Deviation:} the
+GPU failed in hardware after 328 of 360 runs; the remaining 32 ran on CPU after three finished runs were reproduced
+exactly on CPU (\texttt{ADDENDUM1.json}, \texttt{DEVICE\_CHECK.json}). No run diverged.
+\begin{table}[h]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{goal reached (\%)} & \multicolumn{3}{c}{blocked moves (\%)}\\
+$c=0.10$ & PPO & goal map & gated & PPO & goal map & gated\\
+\midrule
+moved goal, trained room & 55.3 & 96.7 & 94.2 & 6.8 & 2.3 & 0.4\\
+old goal, trained room & 28.2 & 98.7 & 93.0 & 11.4 & 4.7 & 4.4\\
+moved goal, never-seen room & 24.6 & 88.9 & 61.7 & 36.6 & 18.1 & 36.6\\
+old goal, never-seen room & 18.0 & 97.8 & 73.2 & 38.8 & 15.7 & 33.6\\
+\midrule
+$c=0.02$\\
+\midrule
+moved goal, trained room & 66.9 & 100.0 & 98.9 & 10.1 & 2.2 & 1.1\\
+old goal, trained room & 27.4 & 100.0 & 92.5 & 15.9 & 5.1 & 5.8\\
+moved goal, never-seen room & 26.1 & 92.8 & 65.3 & 36.7 & 17.6 & 34.5\\
+old goal, never-seen room & 22.3 & 100.0 & 76.2 & 39.5 & 15.7 & 31.8\\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Goal-map circuit (stage 8, unchanged) under the wall-contact penalty}, against PPO with the same
+penalty (3 priors $\times$ 30 seeds, fresh rooms).}
+\label{tab:wallpenalty4}\end{table}
+All eight registered tests hold (\cref{tab:wallpenalty4}): against PPO the goal-map circuit gains $+41.4$ pp
+($[33.9,48.8]$) on the moved goal, $+70.5$ pp ($[65.0,76.0]$) on the old goal, and $+64.3$ pp ($[58.3,70.3]$) and
+$+79.8$ pp ($[75.1,84.5]$) in the never-seen room at $c=0.10$, and $+33.1$, $+72.6$, $+66.7$ and $+77.7$ pp at
+$c=0.02$ (every Holm $p<10^{-13}$), with fewer blocked moves in every condition ($-4.4$ to $-23.8$ pp). The penalty
+leaves the circuit where it was without it (differences from the stage-8 test of $-2.2$ to $+4.0$ pp). The gated
+circuit also beats PPO everywhere ($+32$ to $+65$ pp) but stays weaker in the never-seen room, as without the
+penalty. \textbf{Limits.} As in stage 8, the comparison is a circuit with within-episode memory and a place map
+against a memoryless policy, and transfer means the same arena-frame goal place behind new walls. PPO was not
+re-tuned for the penalty.
+
+\paragraph{Dendritic, multi-synaptic and spiking mechanisms on the habit circuit (development rooms only).}
+At the author's request we added four mechanisms from recent work, one at a time, to the habit circuit with the first
+punishment pathway (ungated; $c=0.10$; development rooms, seeds 1000--1009, 3 priors, 30 runs each; no fresh-room
+test, so these are descriptive). \emph{Spike}: every active Kenyon cell emits one spike per decision (binary code).
+\emph{Active dendrites}~\cite{iyer2022dendrites}: each cell's drive is multiplied by
+$\sigma(\beta\max_j u_j\!\cdot\!c)$ over $S$ segments (the gate of the official code), with the place belief as
+context $c$ and fixed random $u_j$ (the original trains them by backpropagation). \emph{Multi-synaptic}
+\cite{li2026mscn}: $K/n$ cells each make $n$ synapses per target, synapse $s$ passing
+$\max(0,z-\tfrac{s}{n}\max z)$; an abstract-level adaptation (we did not obtain the full text or code).
+\emph{DLL}~\cite{lv2025dll}: the fixed hidden$\to$Kenyon wiring learns from the reward-prediction error fed back
+through separate learned weights $\Theta$, following the official repository's layer rule, without Adam.
+\begin{table}[h]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+goal reached / blocked moves (\%) & moved, trained & old, trained & moved, never-seen & old, never-seen\\
+\midrule
+base & 88.6 / 6.6 & 14.7 / 12.7 & 31.7 / 50.1 & 10.2 / 53.3\\
+spike & 89.6 / 5.8 & 14.3 / 14.5 & 35.1 / 48.8 & 12.3 / 52.4\\
+dendrites ($S=4$, $\beta=2$) & 87.4 / 2.7 & 19.4 / 14.4 & 29.7 / 55.5 & 11.6 / 61.2\\
+dendrites ($S=8$, $\beta=4$) & 91.2 / 6.5 & 9.4 / 12.1 & 34.1 / 51.1 & 9.0 / 52.1\\
+spike + dendrites ($S=4$) & 91.4 / 2.4 & 18.2 / 11.8 & 30.2 / 55.0 & 12.6 / 60.2\\
+multi-synaptic ($n=2$) & 83.0 / 7.3 & 22.3 / 12.3 & 27.7 / 46.1 & 15.0 / 48.7\\
+multi-synaptic ($n=4$) & 71.3 / 7.1 & 29.6 / 14.4 & 26.4 / 41.2 & 19.9 / 44.8\\
+DLL ($\eta_P=0.001$) & 84.1 / 7.6 & 15.4 / 12.4 & 31.6 / 47.8 & 12.9 / 52.2\\
+DLL ($\eta_P=0.01$) & 76.2 / 11.2 & 19.3 / 15.9 & 29.1 / 43.8 & 13.3 / 46.9\\
+DLL ($\eta_P=0.1$) & 28.7 / 23.5 & 28.9 / 25.5 & 10.2 / 39.7 & 16.0 / 42.1\\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Recent biologically plausible mechanisms on the habit circuit} (development rooms, descriptive).}
+\label{tab:mechanisms}\end{table}
+None of them repairs the never-seen room (26--35\% on the moved goal, 41--61\% of moves blocked): the papers they
+come from address forgetting and credit assignment, not transfer. The spiking code costs nothing. Dendritic gating by
+place lowers bumps in the trained room; multi-synaptic gating trades new learning for old; plastic wiring lowers new
+learning as its rate grows. These adaptations were not tuned and differ from the originals as stated, so they do not
+test the original methods.
+
+\paragraph{Spiking Kenyon cells in the goal-map circuit (registered; one fresh-room test).}
+The one change that was free is carried into the goal-map circuit: every active Kenyon cell emits a single spike per
+decision (code $=\mathbb 1[\text{cell among the }k\text{ winners}]/\sqrt k$; rank and rate dropped). Everything else
+is the penalised test of \cref{tab:wallpenalty4}, nothing tuned; registered before any fresh-room outcome of the
+spiking circuit, run on CPU (360 runs, none failed or diverged). All eight tests against PPO hold: the ungated spiking
+circuit reaches 98.9 / 99.0 / 90.6 / 98.9\% (moved and old goal in the trained room, then in the never-seen room) at
+$c=0.10$ and 97.8 / 100 / 90.1 / 100\% at $c=0.02$, that is $+43.6$, $+70.8$, $+66.1$ and $+80.9$ pp over PPO at
+$c=0.10$ and $+30.9$, $+72.6$, $+64.0$ and $+77.7$ pp at $c=0.02$ (every Holm $p<10^{-10}$). Against the graded
+circuit on the same seeds and rooms the differences are $-2.7$ to $+2.2$ pp; equivalence within 5 pp is shown for seven
+of the eight comparisons (TOST $p<0.05$) and not for the moved goal in the never-seen room at $c=0.02$ ($-2.7$ pp,
+$[-5.6,0.2]$, TOST $p=0.06$). The gated spiking circuit behaves like its graded form ($-3.3$ to $+2.1$ pp).
+\textbf{Limits.} Only the Kenyon-cell layer spikes: on average 81 cells fire per decision (both arms pooled), about
+400 synaptic additions onto the five output cells. The cortex-like body, the Kenyon input wiring, the place belief and
+the goal map stay graded, so this is an operation count for one layer, not an energy, latency or whole-network
+spiking claim.
+
+\paragraph{The four properties on the circuit itself: map-drive weight, a hand-written looped planner, dendrites (registered; one fresh-room test).}
+This test reads the circuit against its own registered forms, not against PPO. Three questions were settled on
+development rooms first (penalty 0.10, 30 runs per row, all seen before registration).
+\emph{(i) Why is the gated arm weaker in never-seen rooms?} Its map drive is weighted $\kappa=10$ against $50$ in the
+ungated arm (each searched in stage 7). Raising it gives a dose response: moved / old goal in never-seen rooms 62.3 /
+73.4\% at $\kappa=10$, 78.1 / 84.6\% at 20, 86.8 / 95.3\% at 50, 87.9 / 96.8\% at 100 and 87.9 / 95.8\% at 200;
+blocked moves fall from 38 to 17\%. In unfamiliar rooms the learned habit was outvoting the place map.
+\emph{(ii) Can a hand-written looped transformer replace the wavefront?} The maze transformer of Looped Weight-Space
+Programming~\cite{elsayed2026written} (19,936 weights set by hand, one block looped, no training) was run unchanged over
+the agent's own $10\times10$ place map: bump-depressed links are walls, the believed place is the start and the peak of
+the goal field is the target; only this encoding is ours (a $21\times21$ character maze), and its loop is stopped at a
+bitwise fixed point, which the remaining loops cannot change. On random maps its first move always lay on a shortest
+path. Its move was one the wavefront also rated best in 10,637 of 10,752 plans in one development run, yet planning
+with it during learning lowered moved-goal success (70.0\% against 93.3\% in the trained room): it commits to a single
+path, and that run's moved goal was then never found. Planning with it only in the probes did not help the ungated arm
+(89.1 / 92.0\% against 92.6 / 100\% in never-seen rooms).
+\emph{(iii) Dendrites.} The active-dendrite gate on the Kenyon spikes changed nothing in the goal-map circuit (ungated
+93.3 / 100 / 92.7 / 100\% with it, 93.3 / 100 / 92.6 / 100\% without).
+
+\textbf{Registered test} (fresh rooms, 3 priors $\times$ 30 seeds, both penalties, 540 runs on one GPU, none failed or
+diverged; three earlier records reproduced exactly on that GPU first). Primary: the gated spiking circuit with
+$\kappa=50$ against its registered $\kappa=10$ form, same seeds and rooms, on the two never-seen-room probes at each
+penalty (Holm over 4). All four hold: $+28.2$ pp $[23.2,33.2]$ and $+22.7$ pp $[20.6,24.8]$ at $c=0.10$, $+26.1$ pp
+$[21.6,30.7]$ and $+21.1$ pp $[18.7,23.5]$ at $c=0.02$ (every Holm $p<10^{-17}$). The guard holds too: in the trained
+room it is not worse ($0.0$ to $+6.7$ pp). \Cref{tab:fourprops} gives the absolute rates. The transformer planner,
+used in the probes only, is not better than the wavefront: in the ungated arm the moved goal in never-seen rooms falls
+by $11.7$ pp $[-16.5,-6.8]$ at $c=0.10$ and $15.7$ pp $[-20.2,-11.1]$ at $c=0.02$, the old goal in the trained room
+by about 5 pp, and blocked moves in the trained room rise from 2--5\% to about 14\%; the other probes are unchanged. In the
+gated arm it gains 4 to 5 pp on the old goal in never-seen rooms and loses 3 to 7 pp elsewhere.
+\textbf{Reading and limits.} With spiking Kenyon cells and one map-drive weight for both arms, the circuit reaches at
+least 87.8\% on every probe at both penalties; the moved goal in never-seen rooms (88 to 91\%) remains its weakest
+point. The transformer computes the same shortest-path wave as the circuit's own recurrent sweep, so no gain was
+expected on a $10\times10$ map; its single deterministic path ignores the ties that the habit otherwise resolves with
+what it has learned about walls. $\kappa$ was chosen on development rooms after the weakness was seen, and this test
+is post hoc. The registered script's analysis routine crashed before reading any outcome (a tuple of three fields
+unpacked as two); the analysis was run through a wrapper that trims the tuple and changes nothing else.
+
+\begin{table}[h]\centering\small
+\caption{Goal reached (\%) by the spiking goal-map circuit under the wall penalty, fresh rooms, 90 runs per cell.
+Gated $\kappa=10$ and ungated are the registered spiking test; gated $\kappa=50$ and the transformer-planner rows are
+this test.}
+\begin{tabular}{llcccc}\toprule
+ & & \multicolumn{2}{c}{trained room} & \multicolumn{2}{c}{never-seen room}\\
+penalty & circuit (spiking Kenyon cells) & moved & old & moved & old\\\midrule
+0.10 & ungated, wavefront & 98.9 & 99.0 & 90.6 & 98.9\\
+ & gated $\kappa=10$, wavefront & 93.3 & 93.1 & 59.6 & 75.3\\
+ & gated $\kappa=50$, wavefront & 96.7 & 99.7 & 87.8 & 98.0\\
+ & ungated, transformer in probes & 98.9 & 94.0 & 79.0 & 98.8\\
+ & gated $\kappa=10$, transformer in probes & 88.3 & 86.4 & 56.6 & 79.2\\\midrule
+0.02 & ungated, wavefront & 97.8 & 100 & 90.1 & 100\\
+ & gated $\kappa=10$, wavefront & 95.6 & 93.3 & 63.0 & 77.1\\
+ & gated $\kappa=50$, wavefront & 95.6 & 99.9 & 89.1 & 98.2\\
+ & ungated, transformer in probes & 97.9 & 94.8 & 74.4 & 99.6\\
+ & gated $\kappa=10$, transformer in probes & 92.7 & 88.2 & 57.3 & 82.4\\\bottomrule
+\end{tabular}\label{tab:fourprops}\end{table}
 
 \end{document}

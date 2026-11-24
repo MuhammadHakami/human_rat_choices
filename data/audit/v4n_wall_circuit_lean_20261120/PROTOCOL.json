@@ -1,0 +1,66 @@
+{
+ "written_utc": "2026-11-23T19:51:05Z",
+ "script_sha256": "8957016e26825515d64fd00f0a3096e6578d85baaa9d999382cd0f4ff0044738",
+ "selected_sha256": "ea24540474cb4cb4d5e9ba11ef9298e8e076e489c9194792055c04b4efc58307",
+ "lean_sha256": "0dc0e7e97cf1a114bbcc776b9c7ae3b10982896f7f317ee1c27f8e8c0d79a7d5",
+ "first_fix_protocol_sha256": "d383ee7d0d2ddd1e01a64cd77230c1cb5562462c79c2d53a18a32b81e4850b0b",
+ "design": "Mushroom-body circuit with an error-corrected punishment pathway (Lean-verified rule) under the wall penalty\n(Claude, GPU 1; author 2026-11-20: \"fix the circuit over LEAN\").\nThe first fix (v4n_wall_circuit_fix_20261120: fixed depression step eta_p * C per blocked move) bumped more than the\nunmodified circuit and gave no gain at C = 0.02. proofs/Proofs/Punish.lean shows why (unbounded, never given back, five\ntimes weaker at C = 0.02) and verifies the replacement: an aversive compartment that predicts blocking,\n    delta = blocked - Wp[a].z ;  Wp[a] += eta_w * delta * z ;  policy weight = reward part - margin * Wp\n(mean over the parallel animals; eta_w = 1, the largest rate the proofs allow). Bounded by the margin, undone on free\nmoves, independent of the penalty size, reward part untouched. The reward channel sees success only, as in the first fix.\nDevelopment then showed a leak onto free moves at the margin needed to avoid walls, so the selected form thresholds the\naversive output and keeps it out of the reward weights: logit[a] -= margin * relu(Wp[a].z - theta) (theorems thr_* in Punish.lean).\nA variant reading the dense hidden layer instead of the sparse code was also tried and not selected.\n  dev VARIANT ...  development rooms, seeds 1000-1009, both penalties   |  show\n  select           writes SELECTED.json by the stage-3 rule (largest new + old in the trained room, mean of both\n                   penalties, per gate)                                  |  prereg | queue W N | analyse   (fresh rooms, once)\n",
+ "configs": {
+  "lean_gated": {
+   "f": 0.04401385639370092,
+   "eta": 19.647117694381862,
+   "tau": 4.046260596456371,
+   "lam": 0.9571279886443353,
+   "rho": 0.7068355634879275,
+   "m": 0.0,
+   "R": 0,
+   "E": 1,
+   "T": 8,
+   "A": 0,
+   "O": 0,
+   "gate": "inferred",
+   "K": 2048,
+   "c": 7,
+   "margin": 30.0,
+   "eta_w": 1.0,
+   "theta": 0.15
+  },
+  "lean_none": {
+   "f": 0.02163221792715745,
+   "eta": 40.95072521419098,
+   "tau": 3.3569697156543135,
+   "lam": 0.943084449977178,
+   "rho": 1.4547399624987811,
+   "m": 1.0,
+   "R": 0,
+   "E": 4,
+   "T": 16,
+   "A": 1,
+   "O": 0,
+   "gate": "none",
+   "K": 2048,
+   "c": 7,
+   "margin": 30.0,
+   "eta_w": 1.0,
+   "theta": 0.15
+  }
+ },
+ "status": "post hoc, second attempt. The rule was designed AFTER the fresh-room outcomes of the unmodified circuit, PPO and the first fix were seen. Development: 12 variants x 2 penalties (SELECTED.json), designed in three rounds each after seeing the previous one, on top of the 25 of the first fix; development seeds 1000-1009 are also test seeds, in different rooms. PPO was NOT re-tuned for the penalty. No fresh-room outcome of this rule has been seen.",
+ "primary": {
+  "config": "lean_gated",
+  "comparator": "PPO with the same penalty (stage 2 records), paired over 90 (prior, seed), at c010 and at c002",
+  "tests": "moved goal and old goal, trained room, at each penalty (4 tests)",
+  "multiplicity": "Holm over the 4",
+  "reading": "each holds if mean>0 and the Holm-adjusted p<0.05; otherwise not shown"
+ },
+ "secondary": [
+  "blocked-move rate vs PPO, the unmodified circuit and the first fix, per condition",
+  "never-seen room, both goals",
+  "lean - first fix and lean - unmodified circuit, all conditions",
+  "lean_none",
+  "training-time bump rate",
+  "diverged runs"
+ ],
+ "exclusions": "none; failed units listed and dropped from paired contrasts",
+ "device": "GPU 1"
+}

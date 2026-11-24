@@ -1,0 +1,44 @@
+{
+ "written_utc": "2026-11-24T16:55:38Z",
+ "script_sha256": "0ac5d6e2e1bf68f7caee41ea784230c2a5814041cbdbd5697b665179bef207c8",
+ "design": "The goal-map circuit with the LoopedWSP maze transformer as its planner (Claude, GPU only; author 2026-11-24: \"focus on our\nbiologically plausible system ... utilize LoopedWSP over the biologically plausible weights ... prove the biologically plausible\n4 items given also our found strategies like the dendrite and others\").\nWhat changes versus the registered goal-map circuit (v4n_wall_goalmap_claude_20261123, stage 8, wall penalty):\n  planner   the numpy wavefront sweep is replaced, IN THE PROBES (arms wsp_*; learning keeps the wavefront) or in learning and\n            probes (development arms wspL_*), by the hand-written looped transformer of\n            LoopedWSP run UNCHANGED over the agent's own place map (v4n_wsp_planner_claude_20261124): S = believed place,\n            G = the peak of the episode's goal field (after inhibition of return), walls = bump-depressed links. Its first move\n            gets drive 0, the other three -2 (one wrong step costs two). The transformer plans to REMEMBERED goals only: it is\n            used while the field's peak is at least half the write strength eta_g. After a disappointment has inhibited the\n            remembered goals (peak below that), and where it marks no path (S = G, unreachable peak), the stage-8 wavefront\n            drive is kept; that residual drive is what searches for a moved goal. Development finding behind this rule\n            (development room, one run, seen): sending the transformer to the residual peak instead left the moved goal\n            unfound (0/30 and 3/30); so did planning with it during learning even with this rule (same run, same scores): its\n            single deterministic path removes the tie-level variety of routes through which the circuit discovers a moved\n            goal, although its move was one the wavefront also rated best in 10,637 of 10,752 plans. Arms wave_* are the same\n            circuit with the wavefront only, on the same development rooms. kappa, the goal memory, the depression and the inhibition are stage 8's.\n  spike     Kenyon cells emit one spike per decision (the registered spiking code).\n  kappa     PRIMARY arm k50_spike_inferred: the gated circuit's map-drive weight raised from 10 to 50 (development study\n            v4n_gated_drive_dev_claude_20261124); wavefront planner, nothing else changed.\n  dend      DEVELOPMENT arm: active dendrites (Iyer et al. 2022 gate, fixed random segments reading the place belief);\n            ADAPTATION: a Kenyon spike is kept only if its best segment matches the current place context (sigmoid > .5).\nThe four properties are read on the circuit itself, per penalty, as goal-reached rates in the 30-trial probes:\n  continual learning   moved goal, trained room        forgetting   old goal, trained room\n  OOD                  moved and old goal, never-seen room          spiking   all of the above with spiking Kenyon cells\n  python scripts/v4n_wsp_goalmap_claude_20261124.py demo | dev ARM [ARM ...] | show | prereg | queue W N | analyse\n",
+ "planner_script_sha256": "db46c93f93e03ed3f26856ba56d992fe9497126a3b0198e0fc984638fd830b90",
+ "loopedwsp_weights_sha256": "0655b9a5209c52ade6b287ce3051fa0e8de076741c5f4e7cfdd53961319c77ae",
+ "spike_protocol_sha256": "2a431ace5362b9151a075cee089411fe29a6d931d9802694af01f0a7c57a8338",
+ "goalmap_protocol_sha256": "db2b657236c03dfb1d60f782bae662997432041bd4dc5a912a0c98a7cb1b6748",
+ "status": "post hoc. Seen before this registration: everything in the goal-map and spiking registrations and their fresh-room outcomes, and this script's development runs (development rooms, penalty 0.10, seeds 1000-1009). No fresh-room outcome of a circuit with the transformer planner has been seen. Nothing is tuned.",
+ "development": {
+  "note": "development rooms, penalty 0.10, 30 runs per row, goal % in moved/old trained, moved/old never-seen; all seen",
+  "wave_spike_none": "93.3 100.0 92.6 100.0",
+  "wsp_spike_none": "90.0 99.0 89.1 92.0",
+  "wspL_spike_none": "70.0 100.0 68.1 100.0",
+  "wave_spike_inferred": "90.0 96.4 62.3 73.4",
+  "wsp_spike_inferred": "86.2 88.2 67.8 81.6",
+  "wspL_spike_inferred": "89.3 83.6 65.1 75.6",
+  "wave_dend_none": "93.3 100.0 92.7 100.0",
+  "wave_dend_inferred": "90.0 94.2 60.7 73.1",
+  "gated_kappa": {
+   "10": "90.0 96.4 62.3 73.4",
+   "20": "90.0 99.6 78.1 84.6",
+   "50": "93.3 99.7 86.8 95.3",
+   "100": "93.3 99.8 87.9 96.8",
+   "200": "93.3 99.1 87.9 95.8"
+  },
+  "reading": "the transformer planner does not improve on the wavefront; the dendritic gate changes nothing; the gated arm's never-seen-room weakness is its map-drive weight (kappa 10). kappa 50 is taken (the ungated arm's registered value; 100 and 200 add about 1 pp)"
+ },
+ "primary": {
+  "arm": "k50_spike_inferred: the registered spiking gated goal-map circuit with kappa 50 instead of 10, wavefront planner",
+  "tests": "vs the registered spiking gated circuit (kappa 10; same seeds, rooms): the two never-seen-room probes at each penalty, 4 paired tests, Holm; each holds if mean>0 and Holm p<0.05",
+  "guard": "the two trained-room probes at each penalty: not worse by more than 5 pp (mean difference > -5)"
+ },
+ "secondary": [
+  "wsp_spike_none and wsp_spike_inferred (LoopedWSP transformer plans in the probes): paired difference to the registered spiking wavefront circuit with 95% CI and TOST margin 5 pp; development predicts no gain for the ungated arm",
+  "absolute goal rates with lower 95% bounds for every arm and probe",
+  "blocked-move rates",
+  "planner fallback rate",
+  "diverged runs"
+ ],
+ "comparator_device": "the registered spiking records were computed on CPU (GPU fault addendum); DEVICE_CHECK_GPU0.json reruns three of them on this GPU",
+ "exclusions": "none; failed units listed and dropped from paired contrasts",
+ "device": "GPU; one GPU for the whole test"
+}

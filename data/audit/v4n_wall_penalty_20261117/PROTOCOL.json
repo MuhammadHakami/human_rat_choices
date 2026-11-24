@@ -1,0 +1,170 @@
+{
+ "written_utc": "2026-11-17T14:02:03Z",
+ "hashes": {
+  "runner": "c784cbcfbbf6df9454aec238c6c059540b4b3705f5755575fc4c0b010cae3c5d",
+  "seeds30": {
+   "source": {
+    "protocol": "686d4d2e49e93c3502c37832991ee3b272081806b9845084c439a79cc826daa6",
+    "addendum": "b711f8f13e6bfdbee9181c718d09075ff9b08cdc350b2357492896207c505341",
+    "native_data": "ec35d0b3f507b783578a5fd4ad868cbaafe6502e16c24b88963bbbfec5d22212",
+    "parent": {
+     "protocol": "4cb5604f7b7047e5862313a28630d8fcdc34812dc7626e46865e26ce079dadf1",
+     "cache_manifest": "da705d96b206a75d37ad43ea61932e5a7cb9a6b3639c3aa7a2ec0c5a001e0411",
+     "cache_array": "da48dbd82d745c6e787f9c181d6725e4fe34d3e95f920c64908f217b1c11b6cc",
+     "code": {
+      "scripts/audit_wacv_embodied_source.py": "63c1ccc1b4c1426109244f06d71c0a63a56ba8044ccc5eb0975abd905e1b6c74",
+      "scripts/eprop_actor_critic.py": "89b61335f96b13996b2ae1d51cb0923191ba74ac0d70515eb0e4ce1b5833dee2",
+      "scripts/ppo_feedforward_reference.py": "e52aa2ea0b787b5a9a4845dbbddfbcc3bd399f5fd3ff3a2663a8cd52246b3b2c",
+      "scripts/rate_rnn_actor_critic.py": "50f749b584be400071440e671f7b68144336a91a8abf378faec52975a5e39bab",
+      "scripts/recurrent_ppo.py": "fc66ac16f739bf1dae03794a9b6390e1e80eae74459e211694183124ef43fd88",
+      "scripts/spiking_bptt_actor_critic.py": "eac7e7a439af2bbbf0f22b3867c7fd52e455c01573b407a2d3769880069d8b72",
+      "scripts/tartarus_visual_env.py": "3f2a1f6a30471d11ebf9f297855273b2c8c153996c73cfac117321da7e15345e",
+      "scripts/wacv_embodied_belief_source.py": "47b8371dcc5847baafc5d63eda351b6cafa7a097f790b2996e658dc7de285ef8",
+      "scripts/wacv_embodied_long_control.py": "f4a763b68e1cf3da7c5138eeb37d169c167396d5f83010028c5b45e986cf9e15",
+      "scripts/wacv_embodied_source_cache.py": "ade8dd7ad3b9f0be9e1c811f0517bea8655c162c0fe2366863025fc53a7f2970",
+      "scripts/wacv_embodied_source_env.py": "c6d16d23f529bbbe4b1bb1dba12a9305c414817cecf83e975720f9609ea7067e",
+      "scripts/wacv_embodied_source_runner.py": "66593d29d02d29db7cad22654d50cf6392ab63cdfb3d8ffddac929aa3d56e219",
+      "scripts/wacv_embodied_spatial_source.py": "ed7c7f13b63d42cc88d40ec35810b7d794698a1ccffe755eff3daf1877bd92a3"
+     }
+    },
+    "script": "97cacb9542913e9f8fb4db7ad58b7647b524bcb8afd5cf1ab11c0796483639b2",
+    "parent_ppo": "fc66ac16f739bf1dae03794a9b6390e1e80eae74459e211694183124ef43fd88",
+    "data_manifest": "b7ac76769a0e026b9af9c4dcc0a2d0a9cf1f3eb71ea227a3fb8eeae4187b17c9"
+   },
+   "controls_runner": "260850244390a2944bfdb04cd1fd5de1583e0a60ecbeb6505f66d6ae320daf24",
+   "analysis": "80a4e61bda603f69fc6e4c2566541ce5d32f09c809900a50e147965302e8cb5f",
+   "runner": "5bbc6608e2e0f52dacb2ff5e038e09084953d90aedc413d864e8caa456323061"
+  },
+  "fresh_probe": {
+   "wrapper": "ec5aec3dec4d54fc4937b31d977da2fccb70568a37c1b03b0a6b30d36eb2fe73",
+   "protocol": "a62c78fa9ab9fbbd9d38d343fd97ebc8a8204bed01173a69b8ea28c272f9d8bc",
+   "addendum1": "4d4aadb7c7f8baaa889661e70f48855e2e7aab82adc42c2313783e18f847f467",
+   "manifest": "10b24bf228d7ec81d58a0c45ef5019c408a6c696ef5e3b8cdbc26167bddebda6",
+   "factorial": {
+    "wrapper": "e6542b6011e05349c979291ec26ac113556fe1186997389255ae0643b8fa650e",
+    "development": {
+     "protocol": "e5151bdfda9ea5d8a925fd9092de9539eb710c251d5af404ff96f061e8d87204",
+     "addendum": "113f90147944d69c22d08c5c696125706e853b7b61f022bc42cb65a09cf5c81f",
+     "addendum2": "97152d7984a5d2ac9d514cb2b6fb627c68ff3f0b9d30e4ccaa21447385d2e069",
+     "code": {
+      "scripts/wacv_continual_geometry_development_20261012.py": "34551621a8932c3ba332fc273c27f3bd2395ca49a37a18d506f2247ce334568c",
+      "scripts/wacv_continual_geometry_env_20261012.py": "3fa2fda20746d5e1c3c7751961452154e9a5c9747a2427dcbebf89e504beeb25",
+      "scripts/local_continual_actor_critic.py": "090493c6917e1ed0c9ac2edb03dd3d570cad3e320c8bb72a6b4d5dccb091100e",
+      "scripts/local_synaptic_protection_20261012.py": "381972dab10fa7b61d939c276c667800bb91dff1bc6d49719e465f152700d0f4",
+      "scripts/recurrent_ppo.py": "fc66ac16f739bf1dae03794a9b6390e1e80eae74459e211694183124ef43fd88",
+      "scripts/ppo_feedforward_reference.py": "e52aa2ea0b787b5a9a4845dbbddfbcc3bd399f5fd3ff3a2663a8cd52246b3b2c",
+      "scripts/ppo_replay_regularized_reference_20261012.py": "fb17a37d38086e0dd38bcf69f56c22bd30edfbf083a2e144046b03ed3ac65285"
+     },
+     "geometry": "f3199ea4098da983f8da90a60ba70df0d5397d1e25c59ced76e00138449ce9f4",
+     "source": {
+      "protocol": "2c82ae833c8129494b45d2b193182398f634abaac4233d88d8bc12d11a5db120",
+      "source": {
+       "protocol": "686d4d2e49e93c3502c37832991ee3b272081806b9845084c439a79cc826daa6",
+       "addendum": "b711f8f13e6bfdbee9181c718d09075ff9b08cdc350b2357492896207c505341",
+       "native_data": "ec35d0b3f507b783578a5fd4ad868cbaafe6502e16c24b88963bbbfec5d22212",
+       "parent": {
+        "protocol": "4cb5604f7b7047e5862313a28630d8fcdc34812dc7626e46865e26ce079dadf1",
+        "cache_manifest": "da705d96b206a75d37ad43ea61932e5a7cb9a6b3639c3aa7a2ec0c5a001e0411",
+        "cache_array": "da48dbd82d745c6e787f9c181d6725e4fe34d3e95f920c64908f217b1c11b6cc",
+        "code": {
+         "scripts/audit_wacv_embodied_source.py": "63c1ccc1b4c1426109244f06d71c0a63a56ba8044ccc5eb0975abd905e1b6c74",
+         "scripts/eprop_actor_critic.py": "89b61335f96b13996b2ae1d51cb0923191ba74ac0d70515eb0e4ce1b5833dee2",
+         "scripts/ppo_feedforward_reference.py": "e52aa2ea0b787b5a9a4845dbbddfbcc3bd399f5fd3ff3a2663a8cd52246b3b2c",
+         "scripts/rate_rnn_actor_critic.py": "50f749b584be400071440e671f7b68144336a91a8abf378faec52975a5e39bab",
+         "scripts/recurrent_ppo.py": "fc66ac16f739bf1dae03794a9b6390e1e80eae74459e211694183124ef43fd88",
+         "scripts/spiking_bptt_actor_critic.py": "eac7e7a439af2bbbf0f22b3867c7fd52e455c01573b407a2d3769880069d8b72",
+         "scripts/tartarus_visual_env.py": "3f2a1f6a30471d11ebf9f297855273b2c8c153996c73cfac117321da7e15345e",
+         "scripts/wacv_embodied_belief_source.py": "47b8371dcc5847baafc5d63eda351b6cafa7a097f790b2996e658dc7de285ef8",
+         "scripts/wacv_embodied_long_control.py": "f4a763b68e1cf3da7c5138eeb37d169c167396d5f83010028c5b45e986cf9e15",
+         "scripts/wacv_embodied_source_cache.py": "ade8dd7ad3b9f0be9e1c811f0517bea8655c162c0fe2366863025fc53a7f2970",
+         "scripts/wacv_embodied_source_env.py": "c6d16d23f529bbbe4b1bb1dba12a9305c414817cecf83e975720f9609ea7067e",
+         "scripts/wacv_embodied_source_runner.py": "66593d29d02d29db7cad22654d50cf6392ab63cdfb3d8ffddac929aa3d56e219",
+         "scripts/wacv_embodied_spatial_source.py": "ed7c7f13b63d42cc88d40ec35810b7d794698a1ccffe755eff3daf1877bd92a3"
+        }
+       },
+       "script": "97cacb9542913e9f8fb4db7ad58b7647b524bcb8afd5cf1ab11c0796483639b2",
+       "parent_ppo": "fc66ac16f739bf1dae03794a9b6390e1e80eae74459e211694183124ef43fd88",
+       "data_manifest": "b7ac76769a0e026b9af9c4dcc0a2d0a9cf1f3eb71ea227a3fb8eeae4187b17c9"
+      },
+      "runner": "d620db84b851098137ff39bf4b16f55702cee5176331635de5d763b953ad36d3",
+      "credit": "090493c6917e1ed0c9ac2edb03dd3d570cad3e320c8bb72a6b4d5dccb091100e",
+      "protection": "381972dab10fa7b61d939c276c667800bb91dff1bc6d49719e465f152700d0f4",
+      "acquisition_report": "65b51d682fe4cada6509987504348f26e5175b674c1b5bbd8eaebb3b3ae8d2dd",
+      "acquisition_audit": "a616a78d5c1157f9a61ff818319a69738f2be15eaa395b545677fcf98fb6ef30"
+     },
+     "ppo_report": "a7a906ae853952fabb5843737577b5509f227c83ed33adcf300e126b46e3f02d",
+     "ppo_audit": "dcc484fb8c8ca11459bf3b1b880cf9f4029ea4a28554716a3c1377df00c29eb0",
+     "ppo_tuning_report": "4b55c24bec3d48e03ed1004ed84960aa86e5bdbc82e68873df56037b782e402d",
+     "ppo_tuning_audit": "692d0c83c6cc157cb32d024ba8493f9387cad974eb821725f6788ff8d24db51b"
+    },
+    "seeds30_audit": "8a398fd5cb1e6370884185f88ebb97ffd9b8adcce1481f5496af7f5a9f5f1850"
+   },
+   "zero_shot_runner": "13d7a57bd3d673bc234210ad68e047ad5c355349009deb5b87f3c44368947f79",
+   "input_ablation": "01e55360147d62d3b46146cf776f83d66e4cbc0c96068b0c31f6c999145c50cf",
+   "alloptimal": "c330cc91d68eff9ead063b7de2dd2d722aad1c23c3bf22fd7a9c7392daebe6a0"
+  },
+  "metrics": "4257f5e54c0e25259ef64749f9ac7b270ccfe38783d2bbb1e8b2693f51a59c8d"
+ },
+ "arms": [
+  "human_bc",
+  "human_legal_uniform",
+  "rat_bc",
+  "rat_legal_uniform",
+  "cold_ppo"
+ ],
+ "seeds": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008,
+  1009,
+  1010,
+  1011,
+  1012,
+  1013,
+  1014,
+  1015,
+  1016,
+  1017,
+  1018,
+  1019,
+  1020,
+  1021,
+  1022,
+  1023,
+  1024,
+  1025,
+  1026,
+  1027,
+  1028,
+  1029
+ ],
+ "doses": {
+  "c010": 0.1,
+  "c002": 0.02
+ },
+ "change": "PPO learner reward = success - C*[move blocked]; observation, dynamics, BC, budget (524,288 frames), seeds unchanged",
+ "probe": "frozen, sampled actions, 16 fresh rooms x 30 trials, familiar goal (3,3), unchanged fresh-room probe",
+ "status": "post hoc robustness study requested after acceptance. The 16 rooms and the no-penalty outcomes of these seeds were already seen. Penalty sizes were fixed here before any penalty fit; none will be added or tuned.",
+ "primary": {
+  "dose": "c010",
+  "P1": "human_bc - human_legal_uniform, fresh-room success, paired t over 30 seeds, 95% CI",
+  "P2": "contact rate, penalty - no penalty, paired by seed, per arm (does the penalty remove bumping?)",
+  "reading": "choice advantage survives the penalty if P1 mean>0 and CI excludes 0; it is explained by wall bumping if P1 CI lies inside +-3 pp; otherwise inconclusive"
+ },
+ "secondary": [
+  "rat_bc - rat_legal_uniform",
+  "human_bc - cold_ppo",
+  "success, revisit rate, trapped: penalty - no penalty per arm",
+  "all of the above at c002",
+  "training-time bump rate"
+ ],
+ "multiplicity": "P1 unadjusted (single primary); Holm over the 5 per-arm P2 tests; secondary descriptive",
+ "device": "GPU 1 (RTX 3090) for every fit and probe, as the no-penalty cohort",
+ "exclusions": "none; failed or non-finite fits are reported and their seed dropped from paired contrasts, listed"
+}

@@ -1,0 +1,22 @@
+{
+ "written_utc": "2026-11-23T21:27:13Z",
+ "script_sha256": "a05d923af36880907f4595c31e921d3e7392f797876e6263f9850265f2633d41",
+ "design": "The goal-map circuit with SPIKING Kenyon cells under the wall-bump penalty: one fresh-room test (Claude; author\n2026-11-23: \"... and spiking activation\"; \"test the suggestions and the interesting spiking/dendrite/multi-synaptic papers\").\nDevelopment (v4n_bio_mechanisms_20261123, development rooms, habit circuit, penalty 0.10, 30 runs each; all seen before this file):\n  one spike per active cell (binary code)  moved/old trained 89.6/14.3 vs base 88.6/14.7, never-seen 35.1/12.3 vs 31.7/10.2\n  active dendrites on place belief, multi-synaptic gating, DLL plastic wiring: none improved the never-seen room\n  (26-32% moved goal); multi-synaptic traded new for old learning; DLL lowered new learning.\nSo the only change carried into the paper's best circuit is the one that was free: every active Kenyon cell emits ONE spike per\ndecision (code = 1[cell is among the k winners] / sqrt(k)); rank and rate are dropped. Everything else is\nv4n_wall_goalmap_claude_20261123 exactly (stage 8, nothing tuned, same penalty handling, probes, rooms, seeds).\nThe place-belief input and the goal map are unchanged (graded); the claim is about the Kenyon-cell layer only.\nOperation count per decision (reported, not a test): k active cells x 5 output synapses, additions only.\n  python scripts/v4n_wall_goalmap_spike_claude_20261123.py dry | prereg | queue W N | analyse\n",
+ "goalmap_script_sha256": "31d57b40bc721d2bc069eb5ad16c7877cbfbfec10c5cc8832cc115570bcd194f",
+ "goalmap_protocol_sha256": "db2b657236c03dfb1d60f782bae662997432041bd4dc5a912a0c98a7cb1b6748",
+ "goalmap_analysis_sha256": "a97b87e09db70b2bdf017249cd68d24cf41fe9055797a87d81724688521ffcb2",
+ "status": "post hoc. Seen before this registration: everything listed in the goal-map registration, the development table in the design text, the fresh-room penalised outcomes of the graded goal-map circuit (analysis hash above, if present), and this file's dry run (development rooms, DRY.json). No fresh-room outcome of the spiking circuit has been seen. Nothing is tuned.",
+ "primary": {
+  "arm": "bl8_none with spiking Kenyon cells",
+  "A": "vs PPO with the same penalty: four probes x two penalties, Holm over the 8; each holds if mean>0 and Holm p<0.05",
+  "B": "vs the graded goal-map circuit (same seeds, rooms): equivalence, TOST margin 5 pp, per probe and penalty (descriptive)"
+ },
+ "secondary": [
+  "bl8_inferred",
+  "blocked-move rates",
+  "active cells per decision and operation count",
+  "diverged runs"
+ ],
+ "exclusions": "none; failed units listed and dropped from paired contrasts",
+ "device": "CPU through scripts/v4n_wall_goalmap_gpu0_addendum_claude_20261124.py (GPU 1 hardware fault; CPU reproduced three GPU-1 units exactly, DEVICE_CHECK.json of the goal-map test); the dry run was on GPU 1 before the fault"
+}

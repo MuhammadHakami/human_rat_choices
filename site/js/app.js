@@ -20,13 +20,17 @@ async function kc(s) { return kcs[s] ??= await get(`kc/${s}.bin`, "arrayBuffer")
 const roomName = r => `room ${r.pair + 1}${r.stage}`;
 // Agents: the six frozen priors, plus the paper's agents after learning the moved goal (PPO; stage-3 brain circuit).
 const LEARN_PRIORS = ["human_bc", "human_legal_uniform", "cold_ppo"];
-const INFO = k => { if (!k.includes("@")) return PRIOR_INFO[k]; const [kind, p] = k.split("@"), from = PRIOR_INFO[p].short;
+// "<prior>_wall": the same agent trained with a wall-contact penalty of 0.02 per blocked move (supplement Sec. 25; data/wall.json).
+const PI = p => p.endsWith("_wall") ? (b => ({ ...b, label: `${b.label}, wall penalty`, short: `${b.short} +wall` }))(PRIOR_INFO[p.slice(0, -5)]) : PRIOR_INFO[p];
+const WALLED = m => { const [k, b] = m.includes("@") ? m.split("@") : [null, m]; return b.endsWith("_wall") || !D.W ? null : k ? (/^(bl3|ppo)$/.test(k) && D.W.learn_priors.includes(b) ? `${k}@${b}_wall` : null) : D.W.frozen_priors.includes(b) ? `${b}_wall` : null; };
+const PLAIN = m => m.replace(/_wall$/, "");
+const INFO = k => { if (!k.includes("@")) return PI(k); const [kind, p] = k.split("@"), from = PI(p).short;
   if (kind === "ppo") return { label: "PPO (backpropagation), learned the moved goal", short: "PPO", col: "#33383f", from };
   if (kind === "bl7") return { label: "mushroom body + hippocampal goal map (stage 7), learned the moved goal", short: "goal map", col: "#16a085", from };
   if (kind === "bl8") return { label: "goal map with inhibition of return at every visited place (stage 8), learned the moved goal", short: "goal map+IOR", col: "#0e7a63", from };
   if (kind === "bc0") return { label: "mushroom-body circuit, before learning", short: "mushroom body", col: COL.bio, from };
   return { label: "mushroom-body circuit (local plasticity), learned the moved goal", short: "mushroom body", col: COL.bio, from }; };
-const MODEL_OPTS = () => D.C.priors.map(p => [p, `${PRIOR_INFO[p].label} (frozen)`]).concat(LEARN_PRIORS.flatMap(p => [[`bl3@${p}`, `mushroom-body circuit after learning, from ${PRIOR_INFO[p].short}`], [`bl7@${p}`, `mushroom body + hippocampal goal map (stage 7) after learning, from ${PRIOR_INFO[p].short}`], ...(D.C.configs.bl8 ? [[`bl8@${p}`, `goal map + inhibition of return everywhere (stage 8) after learning, from ${PRIOR_INFO[p].short}`]] : []), [`ppo@${p}`, `PPO after learning, from ${PRIOR_INFO[p].short}`], [`bc0@${p}`, `mushroom-body circuit before learning, from ${PRIOR_INFO[p].short}`]]));
+const MODEL_OPTS = () => D.C.priors.map(p => [p, `${PRIOR_INFO[p].label} (frozen)`]).concat(!D.W ? [] : D.W.frozen_priors.map(p => [`${p}_wall`, `${PI(`${p}_wall`).label} (frozen)`]).concat(D.W.learn_priors.flatMap(p => [[`bl3@${p}_wall`, `mushroom-body circuit after learning, wall penalty, from ${PRIOR_INFO[p].short}`], [`ppo@${p}_wall`, `PPO after learning, wall penalty, from ${PRIOR_INFO[p].short}`]]))).concat(LEARN_PRIORS.flatMap(p => [[`bl3@${p}`, `mushroom-body circuit after learning, from ${PRIOR_INFO[p].short}`], [`bl7@${p}`, `mushroom body + hippocampal goal map (stage 7) after learning, from ${PRIOR_INFO[p].short}`], ...(D.C.configs.bl8 ? [[`bl8@${p}`, `goal map + inhibition of return everywhere (stage 8) after learning, from ${PRIOR_INFO[p].short}`]] : []), [`ppo@${p}`, `PPO after learning, from ${PRIOR_INFO[p].short}`], [`bc0@${p}`, `mushroom-body circuit before learning, from ${PRIOR_INFO[p].short}`]]));
 const learnedBins = {};
 const learnedBin = (k, p, s) => learnedBins[`${k}${p}${s}`] ??= get(`learned/${k}_${p}_${s}.bin`, "arrayBuffer");
 // Autoplay episodes: trained and never-seen rooms, moved and familiar goals, several seeds and starts.
@@ -39,10 +43,12 @@ const LINEUP = ["human_bc", "rat_bc", "bl3@human_bc", "ppo@human_bc"];
 // The paper's value for the same kind of condition (30 seeds), shown next to the browser's own measurement.
 function paperRef(key, room, goal, custom) {
   if (custom) return "paper: n/a (your own room or goal)";
-  const R = D.R, [kind, base] = key.includes("@") ? key.split("@") : [null, key], moved = goal === "moved";
+  const [kind, base0] = key.includes("@") ? key.split("@") : [null, key], moved = goal === "moved", wall = base0.endsWith("_wall"), base = PLAIN(base0);
+  if (wall && !kind) return moved ? "" : `supplement: ${D.W.frozen_familiar[base].toFixed(0)}% (30 seeds × 16 rooms)`;
+  const R = wall ? D.W : D.R, src = wall ? "supplement" : "paper";
   if (!kind || kind === "bc0") { const v = R.ood[moved ? "sample_moved" : "registered_sample_source"]?.[base]?.success; return v ? `paper: ${mean(v).toFixed(0)}% (30 seeds × 16 rooms)` : ""; }
-  const l = kind === "ppo" ? "ppo" : kind === "bl7" || kind === "bl8" ? `${kind}_none` : "bl3_none", k = room.stage === "A" ? (moved ? "new" : "familiar_trained_room") : (moved ? "moved_heldout_room" : "familiar_heldout_room");
-  const v = R.kpi[`${l}/${base}/${k}`]; return v ? `paper: ${v[0].toFixed(0)}% ± ${v[1].toFixed(0)} (30 seeds)` : "";
+  const l = kind === "ppo" ? "ppo" : kind === "bl7" || kind === "bl8" ? `${kind}_none` : wall ? "bl3" : "bl3_none", k = room.stage === "A" ? (moved ? "new" : "familiar_trained_room") : (moved ? "moved_heldout_room" : "familiar_heldout_room");
+  const v = R.kpi[`${l}/${base}/${k}`]; return v ? `${src}: ${v[0].toFixed(0)}% ± ${v[1].toFixed(0)} (30 seeds)` : "";
 }
 let rateJob = 0;
 let EP_RNG = rng((Date.now() % 1e9) >>> 0);
@@ -93,7 +99,7 @@ class Arena {
     Object.assign(S, { seed: ep.seed, room: D.E.rooms.findIndex(r => r.configuration === ep.cfg), goal: ep.goal, start: ep.start, rot: ep.rot }); this.walk = null;
     const r = this.room(), cap = document.querySelector(".hero-cap");
     if (cap) cap.innerHTML = `${fixed ? `episode ${this.trial + 1}/${HERO_EPISODES.length}` : `random episode ${this.trial - HERO_EPISODES.length + 1}`} · seed ${ep.seed} · ${roomName(r)} ${r.stage === "A" ? "(where the learners trained)" : "(never seen by any agent)"} · ` +
-      `${ep.goal === "moved" ? "goal moved" : "familiar goal (3,3)"} · start (${D.E.starts[ep.start]}) · ★ goal`;
+      `${ep.goal === "moved" ? "goal moved" : "familiar goal (3,3)"} · start (${D.E.starts[ep.start]}) · ★ goal${S.models.some(m => m.endsWith("_wall")) ? ` · agents trained with a wall-contact penalty of ${D.W.penalty} (supplement)` : ""}`;
   }
   renderSlots() {
     if (!this.slots) return; const S = this.s; this.slots.innerHTML = "";
@@ -106,10 +112,10 @@ class Arena {
     const rooms = D.E.rooms.map((r, i) => [i, `${roomName(r)}${r.stage === "B" ? " (never used for learning)" : ""}`]);
     const pills = h("span", { class: "pills" }), sync = () => { roomSel.querySelector("select").value = S.room; goalSel.querySelector("select").value = S.goal; startSel.querySelector("select").value = S.start;
       seedSel.querySelector("select").value = S.seed; texSel.querySelector("select").value = S.rot;
-      pills.querySelectorAll(".pill").forEach(x => { const sc = SCENARIOS[x.dataset.k], on = S.goal === sc.goal && S.room === sc.room(S.seed) && S.models.join() === sc.models.join(); x.classList.toggle("on", on); }); };   // the pill lights only when the room and goal are its own
+      pills.querySelectorAll(".pill").forEach(x => { const sc = SCENARIOS[x.dataset.k], on = S.goal === sc.goal && S.room === sc.room(S.seed) && S.models.map(PLAIN).join() === sc.models.join(); x.classList.toggle("on", on); }); };   // the pill lights only when the room and goal are its own
     this.syncControls = sync;
     for (const [k, sc] of Object.entries(SCENARIOS)) { const b = h("button", { "data-k": k, class: "pill" + (k === S.scenario ? " on" : ""), onclick: () => {
-      S.scenario = k; Object.assign(S, { models: sc.models.slice(), goal: sc.goal, room: sc.room(S.seed), start: sc.start }); this.walk = null; this.clickGoal = null;
+      S.scenario = k; Object.assign(S, { models: sc.models.map(m => S.wall ? WALLED(m) ?? m : m), goal: sc.goal, room: sc.room(S.seed), start: sc.start }); this.walk = null; this.clickGoal = null;
       pills.querySelectorAll(".pill").forEach(x => x.classList.remove("on")); b.classList.add("on"); this.renderSlots(); sync(); re(); } }, sc.label); pills.append(b); }
     const roomSel = sel("Room", rooms, S.room, v => { S.room = +v; this.walk = null; re(); }); let seedSel, texSel;
     const goalSel = sel("Goal", [["familiar", "familiar (3,3)"], ["moved", "moved"], ["click", "click a cell"]], S.goal, v => { S.goal = v; re(); });
@@ -123,7 +129,9 @@ class Arena {
     const speed = h("input", { type: "range", min: 1, max: 30, value: S.speed, oninput: () => S.speed = +speed.value });
     const editB = h("button", { class: "btn ghost", onclick: () => { S.edit = !S.edit; editB.textContent = S.edit ? "✓ done editing" : "✎ edit walls"; } }, "✎ edit walls");
     const beliefB = h("label", {}, h("input", { type: "checkbox", checked: "", onchange: e => { S.belief = e.target.checked; this.draw(); } }), "show place belief");
-    c.append(this.slots, h("label", {}, "Speed", speed), beliefB,
+    const wallB = !D.W ? "" : h("label", { title: "Swap each agent for the same agent trained with a cost of 0.02 for every move blocked by a wall (supplement Sec. 25). Same room, start and goal. Agents with no penalty version stay as they are." },
+      h("input", { type: "checkbox", onchange: e => { S.wall = e.target.checked; S.models = S.models.map(m => S.wall ? WALLED(m) ?? m : PLAIN(m)); this.renderSlots(); re(); } }), "trained with wall penalty");
+    c.append(this.slots, wallB, h("label", {}, "Speed", speed), beliefB,
       h("button", { class: "btn", onclick: () => this.playing = !this.playing }, "▶ / ❚❚"),
       h("button", { class: "btn ghost", onclick: () => { this.playing = false; this.tick(); } }, "step"),
       h("button", { class: "btn ghost", onclick: () => { this.trial++; re(); } }, "↺ new trial"),
@@ -499,11 +507,14 @@ function results() {
 
 // ---------------- boot ----------------
 (async () => {
-  const [E, C, R, A] = await Promise.all([get("env.json"), get("circuits.json"), get("results.json"), get("animals.json")]);
+  const [E, C, R, A, W] = await Promise.all([get("env.json"), get("circuits.json"), get("results.json"), get("animals.json"), get("wall.json").catch(() => null)]);   // wall.json is optional
+  D.W = W;
   Object.assign(D, { E: prepare(E), C, R, A });
   results(); animals();
   tiles(); proofList();
-  const hero = new Arena($("hero"), { autoplay: true }); hero.s.speed = 5; hero.nextEpisode(); await hero.reset(); hero.loop(); glossary();
+  const hero = new Arena($("hero"), { autoplay: true }); hero.s.speed = 5;
+  if (W) hero.s.models = LINEUP.map(m => WALLED(m) ?? m);          // top of the page: the four agents trained with the wall-contact penalty (supplement Sec. 25)
+  hero.nextEpisode(); await hero.reset(); hero.loop(); glossary();
   const show = architecture(); const play = new Arena($("play-agents"), { controls: $("play-controls"), onSelect: show }); await play.reset(); play.playing = true; play.loop();
   // Your turn: the paper's numbers for the same test, and a hand-off of the same room, goal and start to the Play arena.
   const you = playYourself($("you-box"), D, {

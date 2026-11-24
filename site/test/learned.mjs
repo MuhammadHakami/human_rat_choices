@@ -6,7 +6,7 @@ import { probe, frozenAgent, circuitAgent } from "../js/protocol.js";
 const D = new URL("../data/", import.meta.url), J = f => JSON.parse(readFileSync(new URL(f, D)));
 const bin = f => { const b = readFileSync(new URL(f, D)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
 const E = prepare(J("env.json")), C = J("circuits.json"), d = { ppo: [], bl3: [], bl7: [], bl8: [], "bl7 never-seen room": [], "bl8 never-seen room": [] };
-for (const L of C.learned) {
+for (const L of process.argv[2] === "wall" ? J("wall.json").learned : C.learned) {     // "wall": the wall-penalty agents (tools/build_site_wall.py)
   const room = E.rooms.find(r => r.configuration === 100 + 2 * L.pair), mk7 = () => circuitAgent(stage7(new Prior(bin(`models/${L.prior}_${L.seed}.bin`)), bin(`kc/${L.seed}.bin`), C.configs[L.kind], C.gate_half0, bin(`learned/${L.kind}_${L.prior}_${L.seed}.bin`)));
   if (L.kind === "bl7" || L.kind === "bl8") {                                           // stage 7 also in its never-seen room (fresh agent: episode state only)
     const u = E.rooms.find(r => r.configuration === 101 + 2 * L.pair), ju = probe(E, u, u.moved_goal, mk7(), 6 + L.seed).filter(e => e.success).length;

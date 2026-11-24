@@ -1,0 +1,91 @@
+{
+ "written_utc": "2026-11-18T09:23:12Z",
+ "script_sha256": "26fdb724907a1e34de30f32b66a2127db444c8ebff72e86c91ad46d39e0d219c",
+ "design": "Wall-bump penalty, second stage (Claude, GPU 1; author 2026-11-18: \"what about the PPO and the mushroom body\nbiologically plausible?\"). The two moved-goal learners of the paper and page, PPO and the stage-3 mushroom-body circuit\n(bl3, gate none, registered BEST config), are re-run from the wall-penalty source checkpoints\n(v4n_wall_penalty_20261117/{c010,c002}/cohort) instead of the no-penalty seeds30 cohort. The audited learner code is\nimported read-only. The ONLY changes: (1) the source checkpoint, (2) during learning the returned reward is\nsuccess - C * [the move was blocked], with the same C as the checkpoint. Observation (including its reward channel),\ndynamics, budgets, seeds, rooms, hyperparameters and probes are untouched; probe environments are never penalised.\nEvery final network (and, as dose \"none\", the saved no-penalty finals) is probed frozen with the unchanged 30-trial\nprobe in four conditions: moved / familiar goal x trained / never-seen paired room.\n  python scripts/v4n_wall_penalty_stage2_claude_20261118.py dry | prereg | queue W N | analyse\n",
+ "stage1_protocol_sha256": "6ccf58d4453ce94ca7218fd8af6b7faa64f033f6c067bc9e0795f9dbabc4e7a8",
+ "stage1_script_sha256": "c784cbcfbbf6df9454aec238c6c059540b4b3705f5755575fc4c0b010cae3c5d",
+ "learner_scripts": {
+  "v4n_moved_goal_learning_claude_20261031": "99023fe4242fe701c7c3810db1cb734080ac916bb33c73dc6639dac2ac7c7233",
+  "v4n_brainlike_claude_20261103": "6435833ebe582967b6bb72bb8837cee37d48c690d13cabf766ca069affbde8a6",
+  "v4n_brainlike3_claude_20261105": "3763980a6b606e943b3a6a4dcf99135822ab4422f1f235e076a7916d86576303",
+  "v4n_kpi_claude_20261031": "f3fd672b62d5a44ae141bd56deed28ce157f428dd56140965af2bac7ec5c998f"
+ },
+ "priors": [
+  "human_bc",
+  "human_legal_uniform",
+  "cold_ppo"
+ ],
+ "seeds": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008,
+  1009,
+  1010,
+  1011,
+  1012,
+  1013,
+  1014,
+  1015,
+  1016,
+  1017,
+  1018,
+  1019,
+  1020,
+  1021,
+  1022,
+  1023,
+  1024,
+  1025,
+  1026,
+  1027,
+  1028,
+  1029
+ ],
+ "doses": {
+  "c010": 0.1,
+  "c002": 0.02
+ },
+ "learners": [
+  "ppo",
+  "bl3"
+ ],
+ "bl3_cfg": {
+  "f": 0.02163221792715745,
+  "eta": 40.95072521419098,
+  "tau": 3.3569697156543135,
+  "lam": 0.943084449977178,
+  "rho": 1.4547399624987811,
+  "m": 1.0,
+  "R": 0,
+  "E": 4,
+  "T": 16,
+  "A": 1,
+  "O": 0,
+  "gate": "none",
+  "K": 2048,
+  "c": 7
+ },
+ "status": "post hoc robustness study. Seen before this registration: all no-penalty second-stage outcomes, all stage-1 penalty outcomes (fresh rooms, familiar goal), and the no-penalty finals of seed 1000 re-probed in the dry check. No penalised second-stage outcome has been seen. Penalty sizes are those of stage 1; nothing is tuned.",
+ "primary": {
+  "dose": "c010",
+  "P1": "bl3 - ppo, moved goal in the trained room, paired over 90 (prior, seed), 95% CI",
+  "reading": "the local-learning advantage survives the penalty if mean>0 and the CI excludes 0; reversed if mean<0 and the CI excludes 0; otherwise inconclusive",
+  "P2": "blocked-move rate, penalty - none, per learner and probe condition (Holm over 8)"
+ },
+ "secondary": [
+  "bl3 - ppo in the other three conditions",
+  "success penalty - none per learner and condition",
+  "human_bc - human_legal_uniform per learner (moved and familiar goal, trained room)",
+  "all of the above at c002",
+  "training-time bump rate",
+  "diverged runs (count as 0 goals, as registered for bl3)"
+ ],
+ "exclusions": "none; failed units are listed and their (prior, seed) dropped from paired contrasts",
+ "device": "GPU 1 for every run and probe"
+}

@@ -1,0 +1,29 @@
+[
+ {
+  "dose": "c010",
+  "arm": "bl8_none",
+  "prior": "human_bc",
+  "seed": 1000,
+  "same": true,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "ref_device": "cpu (GPU 1 fault, see ADDENDUM)"
+ },
+ {
+  "dose": "c002",
+  "arm": "bl8_inferred",
+  "prior": "human_legal_uniform",
+  "seed": 1001,
+  "same": true,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "ref_device": "cpu (GPU 1 fault, see ADDENDUM)"
+ },
+ {
+  "dose": "c010",
+  "arm": "bl8_inferred",
+  "prior": "cold_ppo",
+  "seed": 1002,
+  "same": true,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "ref_device": "cpu (GPU 1 fault, see ADDENDUM)"
+ }
+]

@@ -1,0 +1,104 @@
+[
+ {
+  "unit": [
+   "c010",
+   "bl8_none",
+   "human_bc",
+   1003
+  ],
+  "gpu1": [
+   30,
+   30,
+   30,
+   30
+  ],
+  "other": [
+   30,
+   30,
+   30,
+   30
+  ],
+  "gpu1_name": "NVIDIA GeForce RTX 3090",
+  "other_name": "cpu (GPU 1 fault, see ADDENDUM)",
+  "contact_gpu1": [
+   0.0333,
+   0.036,
+   0.137,
+   0.1255
+  ],
+  "contact_other": [
+   0.0333,
+   0.036,
+   0.137,
+   0.1255
+  ]
+ },
+ {
+  "unit": [
+   "c002",
+   "bl8_inferred",
+   "cold_ppo",
+   1010
+  ],
+  "gpu1": [
+   30,
+   24,
+   6,
+   10
+  ],
+  "other": [
+   30,
+   24,
+   6,
+   10
+  ],
+  "gpu1_name": "NVIDIA GeForce RTX 3090",
+  "other_name": "cpu (GPU 1 fault, see ADDENDUM)",
+  "contact_gpu1": [
+   0.025,
+   0.0667,
+   0.6512,
+   0.5758
+  ],
+  "contact_other": [
+   0.025,
+   0.0668,
+   0.6512,
+   0.5758
+  ]
+ },
+ {
+  "unit": [
+   "c010",
+   "bl8_none",
+   "human_legal_uniform",
+   1020
+  ],
+  "gpu1": [
+   30,
+   30,
+   28,
+   30
+  ],
+  "other": [
+   30,
+   30,
+   28,
+   30
+  ],
+  "gpu1_name": "NVIDIA GeForce RTX 3090",
+  "other_name": "cpu (GPU 1 fault, see ADDENDUM)",
+  "contact_gpu1": [
+   0.0,
+   0.0088,
+   0.2307,
+   0.1945
+  ],
+  "contact_other": [
+   0.0,
+   0.0088,
+   0.2307,
+   0.1945
+  ]
+ }
+]

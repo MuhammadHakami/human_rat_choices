@@ -1,0 +1,4 @@
+scripts/v4n_wsp_planner_claude_20261124.py
+scripts/v4n_wsp_goalmap_claude_20261124.py
+scripts/v4n_wsp_goalmap_analyse_addendum_claude_20261124.py
+scripts/v4n_gated_drive_dev_claude_20261124.py
