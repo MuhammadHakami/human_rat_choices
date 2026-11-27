@@ -5,6 +5,7 @@ import { fit, drawView, drawPooled, drawRoom, drawStrip, drawKC, drawPolicy, PRI
 import { bars, lines, scatter, heat, mean, minibars, geomap, dotpanels } from "./charts.js";
 import { $, h, sel, segment } from "./dom.js";
 import { playYourself } from "./you.js";
+import { memorySection } from "./memory.js";
 
 const REPO = "MuhammadHakami/human_rat_choices";                                       // set to the GitHub owner/repository
 const LINKS = { paper: "paper/vision4neuro_camera.pdf", supp: "paper/vision4neuro_camera_supp.pdf", code: `https://github.com/${REPO}`,
@@ -22,15 +23,16 @@ const roomName = r => `room ${r.pair + 1}${r.stage}`;
 const LEARN_PRIORS = ["human_bc", "human_legal_uniform", "cold_ppo"];
 // "<prior>_wall": the same agent trained with a wall-contact penalty of 0.02 per blocked move (supplement Sec. 25; data/wall.json).
 const PI = p => p.endsWith("_wall") ? (b => ({ ...b, label: `${b.label}, wall penalty`, short: `${b.short} +wall` }))(PRIOR_INFO[p.slice(0, -5)]) : PRIOR_INFO[p];
-const WALLED = m => { const [k, b] = m.includes("@") ? m.split("@") : [null, m]; return b.endsWith("_wall") || !D.W ? null : k ? (/^(bl3|ppo)$/.test(k) && D.W.learn_priors.includes(b) ? `${k}@${b}_wall` : null) : D.W.frozen_priors.includes(b) ? `${b}_wall` : null; };
-const PLAIN = m => m.replace(/_wall$/, "");
+const WALLED = m => { const [k, b] = m.includes("@") ? m.split("@") : [null, m]; return b.endsWith("_wall") || !D.W ? null : k ? (/^(bl3|ppo|bl8)$/.test(k) && D.W.learn_priors.includes(b) ? `${k === "bl8" ? "bl8s" : k}@${b}_wall` : null) : D.W.frozen_priors.includes(b) ? `${b}_wall` : null; };
+const PLAIN = m => m.replace(/_wall$/, "").replace(/^bl8s@/, "bl8@");   // bl8s: the stage-8 goal map with single-spike Kenyon cells, trained under the penalty
 const INFO = k => { if (!k.includes("@")) return PI(k); const [kind, p] = k.split("@"), from = PI(p).short;
   if (kind === "ppo") return { label: "PPO (backpropagation), learned the moved goal", short: "PPO", col: "#33383f", from };
   if (kind === "bl7") return { label: "mushroom body + hippocampal goal map (stage 7), learned the moved goal", short: "goal map", col: "#16a085", from };
   if (kind === "bl8") return { label: "goal map with inhibition of return at every visited place (stage 8), learned the moved goal", short: "goal map+IOR", col: "#0e7a63", from };
+  if (kind === "bl8s") return { label: "spiking goal-map circuit (stage 8, one spike per Kenyon cell), learned the moved goal", short: "spiking goal map", col: "#0e7a63", from };
   if (kind === "bc0") return { label: "mushroom-body circuit, before learning", short: "mushroom body", col: COL.bio, from };
   return { label: "mushroom-body circuit (local plasticity), learned the moved goal", short: "mushroom body", col: COL.bio, from }; };
-const MODEL_OPTS = () => D.C.priors.map(p => [p, `${PRIOR_INFO[p].label} (frozen)`]).concat(!D.W ? [] : D.W.frozen_priors.map(p => [`${p}_wall`, `${PI(`${p}_wall`).label} (frozen)`]).concat(D.W.learn_priors.flatMap(p => [[`bl3@${p}_wall`, `mushroom-body circuit after learning, wall penalty, from ${PRIOR_INFO[p].short}`], [`ppo@${p}_wall`, `PPO after learning, wall penalty, from ${PRIOR_INFO[p].short}`]]))).concat(LEARN_PRIORS.flatMap(p => [[`bl3@${p}`, `mushroom-body circuit after learning, from ${PRIOR_INFO[p].short}`], [`bl7@${p}`, `mushroom body + hippocampal goal map (stage 7) after learning, from ${PRIOR_INFO[p].short}`], ...(D.C.configs.bl8 ? [[`bl8@${p}`, `goal map + inhibition of return everywhere (stage 8) after learning, from ${PRIOR_INFO[p].short}`]] : []), [`ppo@${p}`, `PPO after learning, from ${PRIOR_INFO[p].short}`], [`bc0@${p}`, `mushroom-body circuit before learning, from ${PRIOR_INFO[p].short}`]]));
+const MODEL_OPTS = () => D.C.priors.map(p => [p, `${PRIOR_INFO[p].label} (frozen)`]).concat(!D.W ? [] : D.W.frozen_priors.map(p => [`${p}_wall`, `${PI(`${p}_wall`).label} (frozen)`]).concat(D.W.learn_priors.flatMap(p => [[`bl3@${p}_wall`, `mushroom-body circuit after learning, wall penalty, from ${PRIOR_INFO[p].short}`], [`bl8s@${p}_wall`, `spiking goal-map circuit (latest) after learning, wall penalty, from ${PRIOR_INFO[p].short}`], [`ppo@${p}_wall`, `PPO after learning, wall penalty, from ${PRIOR_INFO[p].short}`]]))).concat(LEARN_PRIORS.flatMap(p => [[`bl3@${p}`, `mushroom-body circuit after learning, from ${PRIOR_INFO[p].short}`], [`bl7@${p}`, `mushroom body + hippocampal goal map (stage 7) after learning, from ${PRIOR_INFO[p].short}`], ...(D.C.configs.bl8 ? [[`bl8@${p}`, `goal map + inhibition of return everywhere (stage 8) after learning, from ${PRIOR_INFO[p].short}`]] : []), [`ppo@${p}`, `PPO after learning, from ${PRIOR_INFO[p].short}`], [`bc0@${p}`, `mushroom-body circuit before learning, from ${PRIOR_INFO[p].short}`]]));
 const learnedBins = {};
 const learnedBin = (k, p, s) => learnedBins[`${k}${p}${s}`] ??= get(`learned/${k}_${p}_${s}.bin`, "arrayBuffer");
 // Autoplay episodes: trained and never-seen rooms, moved and familiar goals, several seeds and starts.
@@ -39,7 +41,7 @@ const HERO_EPISODES = [
   { seed: 1004, cfg: 108, goal: "moved", start: 3, rot: 2 }, { seed: 1001, cfg: 103, goal: "moved", start: 0, rot: 0 },
   { seed: 1002, cfg: 105, goal: "familiar", start: 4, rot: 1 }, { seed: 1003, cfg: 106, goal: "moved", start: 6, rot: 2 },
   { seed: 1004, cfg: 109, goal: "familiar", start: 8, rot: 0 }, { seed: 1000, cfg: 100, goal: "moved", start: 5, rot: 1 } ];
-const LINEUP = ["human_bc", "rat_bc", "bl3@human_bc", "ppo@human_bc"];
+const LINEUP = ["human_bc", "rat_bc", "bl8@human_bc", "ppo@human_bc"];   // the circuit shown by default is the latest one (goal map; with the wall penalty its spiking form)
 // The paper's value for the same kind of condition (30 seeds), shown next to the browser's own measurement.
 function paperRef(key, room, goal, custom) {
   if (custom) return "paper: n/a (your own room or goal)";
@@ -47,7 +49,7 @@ function paperRef(key, room, goal, custom) {
   if (wall && !kind) return moved ? "" : `supplement: ${D.W.frozen_familiar[base].toFixed(0)}% (30 seeds × 16 rooms)`;
   const R = wall ? D.W : D.R, src = wall ? "supplement" : "paper";
   if (!kind || kind === "bc0") { const v = R.ood[moved ? "sample_moved" : "registered_sample_source"]?.[base]?.success; return v ? `paper: ${mean(v).toFixed(0)}% (30 seeds × 16 rooms)` : ""; }
-  const l = kind === "ppo" ? "ppo" : kind === "bl7" || kind === "bl8" ? `${kind}_none` : wall ? "bl3" : "bl3_none", k = room.stage === "A" ? (moved ? "new" : "familiar_trained_room") : (moved ? "moved_heldout_room" : "familiar_heldout_room");
+  const l = kind === "ppo" ? "ppo" : kind === "bl8s" ? "bl8s" : kind === "bl7" || kind === "bl8" ? `${kind}_none` : wall ? "bl3" : "bl3_none", k = room.stage === "A" ? (moved ? "new" : "familiar_trained_room") : (moved ? "moved_heldout_room" : "familiar_heldout_room");
   const v = R.kpi[`${l}/${base}/${k}`]; return v ? `${src}: ${v[0].toFixed(0)}% ± ${v[1].toFixed(0)} (30 seeds)` : "";
 }
 let rateJob = 0;
@@ -82,7 +84,7 @@ class Arena {
     // their own room (seed % 8): measure each seed in its own trained room, or its own never-seen partner, as the paper does.
     const own = sd => D.E.rooms.find(q => q.configuration === 100 + 2 * (sd % 8) + (r.stage === "B")), lab = [];
     const jobs = this.agents.map((A, j) => {
-      const isLearned = A.learned || /^(bl3|bl7|bl8|ppo)@/.test(A.m);
+      const isLearned = A.learned || /^(bl3|bl7|bl8|bl8s|ppo)@/.test(A.m);
       if (!isLearned || custom) { lab[j] = A.learned ? "this run, this room" : "in this room"; return (A.learned ? [S.seed] : D.C.seeds).map(sd => ({ seed: sd, walk: this.walk, goal })); }
       lab[j] = r.stage === "A" ? "in each seed's trained room" : "in each seed's never-seen room";
       return (A.learned ? [S.seed] : D.C.seeds).map(sd => { const q = own(sd); return { seed: sd, walk: q.walkable, goal: S.goal === "moved" ? q.moved_goal : q.familiar_goal }; });
@@ -154,7 +156,7 @@ class Arena {
     this.agents = await Promise.all(S.models.map(async m => {
       const [kind, base] = m.includes("@") ? m.split("@") : [null, m];
       const P = kind === "ppo" ? new Prior(await learnedBin("ppo", base, seed)) : await prior(base, seed);
-      const L = kind === "bl7" || kind === "bl8" ? stage7(P, await kc(seed), D.C.configs[kind], half, await learnedBin(kind, base, seed)) : new Circuit(P, await kc(seed), D.C.configs[mine(m) ? this.learned.gate : "none"], half);
+      const L = kind === "bl7" || kind === "bl8" || kind === "bl8s" ? stage7(P, await kc(seed), kind === "bl8s" ? D.W.spiking_config : D.C.configs[kind], half, await learnedBin(kind, base, seed)) : new Circuit(P, await kc(seed), D.C.configs[mine(m) ? this.learned.gate : "none"], half);
       if (kind === "bl3") { const w = new Float32Array(await learnedBin("bl3", base, seed)); L.Wa.set(w.subarray(0, 4 * 2048)); L.Wv.set(w.subarray(4 * 2048)); }
       if (mine(m)) { L.Wa.set(this.learned.Wa); L.ctx = this.learned.ctx; }        // the learned synapses, in the final inferred context
       const env = new Env(D.E, { walkable: this.walk, goal }, 1, () => ({ spawn: start, rotation_index: S.rot }));
@@ -167,9 +169,9 @@ class Arena {
     this.cards = this.agents.map((A, j) => {
       const info = INFO(A.m), card = h("div", { class: "agent" + (j === this.sel && !this.autoplay ? " sel" : "") });
       const view = h("canvas", { class: "view" }), room = h("canvas", { class: "room" }), st = h("div", { class: "status" }), rate = h("div", { class: "rate" }, h("b", {}, "measuring…"), h("span", {}, ""));
-      const [kind] = A.m.includes("@") ? A.m.split("@") : [null], name = kind === "bl7" ? "hippocampal goal map" : kind === "bl8" ? "goal map + inhibition of return" : A.learned || kind === "bl3" || kind === "bc0" ? "mushroom-body circuit" : kind === "ppo" ? "PPO" : info.label;
-      const sub = A.learned ? "learned here, in your browser" : kind === "bl3" ? "learned the moved goal · local plasticity" : kind === "bl7" ? "goal stored on the place map · local plasticity" : kind === "bl8" ? "goal map · dopamine dip at every visited place" : kind === "ppo" ? "learned the moved goal · backpropagation" : kind === "bc0" ? "before learning" : "frozen · copies recorded actions · no reward learning";
-      const edited = this.walk.flat().join() !== this.room().walkable.flat().join(), isL = A.learned || /^(bl3|bl7|bl8|ppo)@/.test(A.m);
+      const [kind] = A.m.includes("@") ? A.m.split("@") : [null], name = kind === "bl7" ? "hippocampal goal map" : kind === "bl8" ? "goal map + inhibition of return" : kind === "bl8s" ? "spiking goal-map circuit" : A.learned || kind === "bl3" || kind === "bc0" ? "mushroom-body circuit" : kind === "ppo" ? "PPO" : info.label;
+      const sub = A.learned ? "learned here, in your browser" : kind === "bl3" ? "learned the moved goal · local plasticity" : kind === "bl7" ? "goal stored on the place map · local plasticity" : kind === "bl8" ? "goal map · dopamine dip at every visited place" : kind === "bl8s" ? "goal map · one spike per Kenyon cell · wall penalty" : kind === "ppo" ? "learned the moved goal · backpropagation" : kind === "bc0" ? "before learning" : "frozen · copies recorded actions · no reward learning";
+      const edited = this.walk.flat().join() !== this.room().walkable.flat().join(), isL = A.learned || /^(bl3|bl7|bl8|bl8s|ppo)@/.test(A.m);
       const rt = `${edited ? "edited" : isL && this.room().stage === "A" ? "trained" : "unseen"} · ${this.s.goal === "click" ? "custom" : this.s.goal}`;
       card.append(h("h3", { style: `color:${info.col}` }, this.autoplay ? info.short : name, h("span", { class: "rt" }, rt)), this.autoplay ? "" : h("div", { class: "sub" }, `${sub}${info.from ? ` · from ${info.from}` : ""} · seed ${this.s.seed}`), view, room, st, rate);
       card.onclick = () => { if (this.autoplay) return; this.sel = j; this.cards.forEach((c, k) => c.card.classList.toggle("sel", k === j)); this.onSelect?.(A); };
@@ -205,8 +207,9 @@ class Arena {
         ` · revisits ${revisits(A.result.path)}% · ${bumps(A.result.path)} wall bumps` : `move ${w.decisions} · ${bumps(w.path)} wall bumps<div class="pbar" style="color:${info.col}">${A.out.p.map(p => `<i style="--w:${(100 * p).toFixed(0)}%"></i>`).join("")}</div><div class="pbar-l"><span>S</span><span>N</span><span>E</span><span>W</span></div>`;
     });
   }
-  loop() { let acc = 0, last = performance.now(); this.visible = true;
-    new IntersectionObserver(es => { this.visible = es[0].isIntersecting; }).observe(this.host);
+  loop(...also) { let acc = 0, last = performance.now(); this.visible = true;      // also: other sections that show this arena's agents live
+    const seen = new Map(), io = new IntersectionObserver(es => { for (const e of es) seen.set(e.target, e.isIntersecting); this.visible = [...seen.values()].some(Boolean); });
+    for (const el of [this.host, ...also]) io.observe(el);
     const f = t => { acc += (t - last) / 1000 * this.s.speed; last = t;
       if ((this.playing ?? this.autoplay) && this.agents && this.visible && !document.hidden) while (acc >= 1) { acc -= 1; this.tick(); } else acc = Math.min(acc, 1);
       requestAnimationFrame(f); };
@@ -272,6 +275,7 @@ function architecture() {
       g.fillStyle = getComputedStyle(document.body).color; g.font = "11px Inter"; g.fillText(n, 2, y + 12); g.fillStyle = "rgba(128,128,128,.5)"; g.fillRect(z0, y - 2, 1, 20); });
     cv.val.textContent = `value V = ${o.v.toFixed(3)} · plastic part ${(o.lg.reduce((s, v, i) => s + Math.abs(v - base[i]), 0)).toFixed(3)}`;
     drawPolicy(cv.pol, o.p, A.a, INFO(A.m).col); const nx = o.p.indexOf(Math.max(...o.p)); cv.move.textContent = `most likely next: ${MOVE_NAMES[nx]} (${(100 * o.p[nx]).toFixed(0)}%)`;
+    const live = $("arch-live"); if (live) live.innerHTML = `<b>Live:</b> ${INFO(A.m).label} · seed ${A.seed} · ${A.done ? (A.result.success ? "reached the goal" : "time out") + ", next random room in a moment" : `move ${w.decisions}${A.a != null ? `, chose <b>${MOVE_NAMES[A.a]}</b>` : ""}`} · pick another agent by clicking its card in Play`;
     sameState(A);
   };
 }
@@ -507,19 +511,20 @@ function results() {
 
 // ---------------- boot ----------------
 (async () => {
-  const [E, C, R, A, W] = await Promise.all([get("env.json"), get("circuits.json"), get("results.json"), get("animals.json"), get("wall.json").catch(() => null)]);   // wall.json is optional
-  D.W = W;
+  const [E, C, R, A, W, MEM] = await Promise.all([get("env.json"), get("circuits.json"), get("results.json"), get("animals.json"), get("wall.json").catch(() => null), get("memory.json").catch(() => null)]);   // wall.json is optional
+  D.W = W; D.M = MEM;
   Object.assign(D, { E: prepare(E), C, R, A });
   results(); animals();
   tiles(); proofList();
   const hero = new Arena($("hero"), { autoplay: true }); hero.s.speed = 5;
   if (W) hero.s.models = LINEUP.map(m => WALLED(m) ?? m);          // top of the page: the four agents trained with the wall-contact penalty (supplement Sec. 25)
   hero.nextEpisode(); await hero.reset(); hero.loop(); glossary();
-  const show = architecture(); const play = new Arena($("play-agents"), { controls: $("play-controls"), onSelect: show }); await play.reset(); play.playing = true; play.loop();
+  const show = architecture(); const play = new Arena($("play-agents"), { controls: $("play-controls"), onSelect: show }); play.sel = 2; await play.reset(); play.playing = true; play.loop($("architecture"));   // the circuit is selected; Inside the model keeps the episodes running while it is on screen
   // Your turn: the paper's numbers for the same test, and a hand-off of the same room, goal and start to the Play arena.
   const you = playYourself($("you-box"), D, {
     ref: (room, goal) => ["human_bc", "bl7@human_bc", "ppo@human_bc"].map(k => `${INFO(k).short} ${paperRef(k, room, goal).replace(/^paper: /, "").replace(/ \(.*$/, "") || "–"}`).join(" · "),
     watch: ep => { play.trial++; play.applyEpisode({ seed: play.s.seed, cfg: ep.cfg, goal: ep.cond, start: ep.start, rot: ep.rot }); play.reset(); location.hash = "play"; } });
-  window.__arenas = { hero, play, you };                              // test handle (site/test/browser.mjs, mobile.mjs)
+  const memory = MEM ? memorySection(D, get) : null; if (memory) memory.reset(); else $("memory")?.remove();
+  window.__arenas = { hero, play, you, memory };                              // test handle (site/test/browser.mjs, mobile.mjs)
   const refitLab = learningLab(play); addEventListener("resize", () => requestAnimationFrame(refitLab)); reveal();
 })().catch(e => { console.error(e); document.body.insertAdjacentHTML("afterbegin", `<p style="padding:12px;background:#c0392b;color:#fff">Could not load the page data: ${e.message}</p>`); });

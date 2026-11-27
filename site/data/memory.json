@@ -1,0 +1,2899 @@
+{
+ "penalty": 0.1,
+ "rooms": [
+  {
+   "configuration": 100,
+   "pair": 0,
+   "stage": "A",
+   "walkable": [
+    [
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "familiar_goal": [
+    3,
+    3
+   ],
+   "moved_goal": [
+    6,
+    6
+   ]
+  },
+  {
+   "configuration": 101,
+   "pair": 0,
+   "stage": "B",
+   "walkable": [
+    [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ]
+   ],
+   "familiar_goal": [
+    3,
+    3
+   ],
+   "moved_goal": [
+    6,
+    6
+   ]
+  },
+  {
+   "configuration": 102,
+   "pair": 1,
+   "stage": "A",
+   "walkable": [
+    [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "familiar_goal": [
+    3,
+    3
+   ],
+   "moved_goal": [
+    6,
+    6
+   ]
+  },
+  {
+   "configuration": 103,
+   "pair": 1,
+   "stage": "B",
+   "walkable": [
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "familiar_goal": [
+    3,
+    3
+   ],
+   "moved_goal": [
+    5,
+    6
+   ]
+  },
+  {
+   "configuration": 104,
+   "pair": 2,
+   "stage": "A",
+   "walkable": [
+    [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1
+    ]
+   ],
+   "familiar_goal": [
+    3,
+    3
+   ],
+   "moved_goal": [
+    6,
+    6
+   ]
+  },
+  {
+   "configuration": 105,
+   "pair": 2,
+   "stage": "B",
+   "walkable": [
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "familiar_goal": [
+    3,
+    3
+   ],
+   "moved_goal": [
+    6,
+    6
+   ]
+  },
+  {
+   "configuration": 106,
+   "pair": 3,
+   "stage": "A",
+   "walkable": [
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1
+    ]
+   ],
+   "familiar_goal": [
+    3,
+    3
+   ],
+   "moved_goal": [
+    6,
+    7
+   ]
+  },
+  {
+   "configuration": 107,
+   "pair": 3,
+   "stage": "B",
+   "walkable": [
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "familiar_goal": [
+    3,
+    3
+   ],
+   "moved_goal": [
+    6,
+    6
+   ]
+  },
+  {
+   "configuration": 108,
+   "pair": 4,
+   "stage": "A",
+   "walkable": [
+    [
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1
+    ]
+   ],
+   "familiar_goal": [
+    3,
+    3
+   ],
+   "moved_goal": [
+    6,
+    6
+   ]
+  },
+  {
+   "configuration": 109,
+   "pair": 4,
+   "stage": "B",
+   "walkable": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ]
+   ],
+   "familiar_goal": [
+    3,
+    3
+   ],
+   "moved_goal": [
+    6,
+    7
+   ]
+  },
+  {
+   "configuration": 110,
+   "pair": 5,
+   "stage": "A",
+   "walkable": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "familiar_goal": [
+    3,
+    3
+   ],
+   "moved_goal": [
+    6,
+    6
+   ]
+  },
+  {
+   "configuration": 111,
+   "pair": 5,
+   "stage": "B",
+   "walkable": [
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "familiar_goal": [
+    3,
+    3
+   ],
+   "moved_goal": [
+    6,
+    6
+   ]
+  },
+  {
+   "configuration": 112,
+   "pair": 6,
+   "stage": "A",
+   "walkable": [
+    [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "familiar_goal": [
+    3,
+    3
+   ],
+   "moved_goal": [
+    6,
+    6
+   ]
+  },
+  {
+   "configuration": 113,
+   "pair": 6,
+   "stage": "B",
+   "walkable": [
+    [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "familiar_goal": [
+    3,
+    3
+   ],
+   "moved_goal": [
+    6,
+    6
+   ]
+  },
+  {
+   "configuration": 114,
+   "pair": 7,
+   "stage": "A",
+   "walkable": [
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "familiar_goal": [
+    3,
+    3
+   ],
+   "moved_goal": [
+    6,
+    6
+   ]
+  },
+  {
+   "configuration": 115,
+   "pair": 7,
+   "stage": "B",
+   "walkable": [
+    [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "familiar_goal": [
+    3,
+    3
+   ],
+   "moved_goal": [
+    6,
+    6
+   ]
+  }
+ ],
+ "config": {
+  "f": 0.034490381824082164,
+  "eta": 16.10185882043373,
+  "tau": 2.9152436708459804,
+  "lam": 0.956863787434449,
+  "rho": 1.1167992559470534,
+  "m": 1.0,
+  "R": 0,
+  "E": 8,
+  "T": 8,
+  "A": 1,
+  "g": 1.0,
+  "gate": "none",
+  "K": 2048,
+  "c": 7,
+  "kappa": 50.0,
+  "sigma": 0.75,
+  "gamma_h": 0.8,
+  "eta_g": 0.25,
+  "thr": 0.0,
+  "stp": 1,
+  "ior": 1,
+  "O": 0,
+  "eta_v": 0.10160572839005495,
+  "spike": 1
+ },
+ "cmm": {
+  "L": 8,
+  "M": 10,
+  "rho": 0.95,
+  "d": 0.5,
+  "beta": 10.0
+ },
+ "units": [
+  {
+   "arm": "ours",
+   "prior": "human_bc",
+   "seed": 1000,
+   "pair": 0,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 30,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "cmm",
+   "prior": "human_bc",
+   "seed": 1000,
+   "pair": 0,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 30,
+   "familiar_heldout_room": 28
+  },
+  {
+   "arm": "ours",
+   "prior": "human_legal_uniform",
+   "seed": 1000,
+   "pair": 0,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 30,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "cmm",
+   "prior": "human_legal_uniform",
+   "seed": 1000,
+   "pair": 0,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 30,
+   "familiar_heldout_room": 25
+  },
+  {
+   "arm": "ours",
+   "prior": "cold_ppo",
+   "seed": 1000,
+   "pair": 0,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 27,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "cmm",
+   "prior": "cold_ppo",
+   "seed": 1000,
+   "pair": 0,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 29,
+   "familiar_heldout_room": 17
+  },
+  {
+   "arm": "ours",
+   "prior": "human_bc",
+   "seed": 1001,
+   "pair": 1,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 28,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "cmm",
+   "prior": "human_bc",
+   "seed": 1001,
+   "pair": 1,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 30,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "ours",
+   "prior": "human_legal_uniform",
+   "seed": 1001,
+   "pair": 1,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 30,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "cmm",
+   "prior": "human_legal_uniform",
+   "seed": 1001,
+   "pair": 1,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 20,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "ours",
+   "prior": "cold_ppo",
+   "seed": 1001,
+   "pair": 1,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 30,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "cmm",
+   "prior": "cold_ppo",
+   "seed": 1001,
+   "pair": 1,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 15,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "ours",
+   "prior": "human_bc",
+   "seed": 1002,
+   "pair": 2,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 30,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "cmm",
+   "prior": "human_bc",
+   "seed": 1002,
+   "pair": 2,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 30,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "ours",
+   "prior": "human_legal_uniform",
+   "seed": 1002,
+   "pair": 2,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 30,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "cmm",
+   "prior": "human_legal_uniform",
+   "seed": 1002,
+   "pair": 2,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 30,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "ours",
+   "prior": "cold_ppo",
+   "seed": 1002,
+   "pair": 2,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 30,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "cmm",
+   "prior": "cold_ppo",
+   "seed": 1002,
+   "pair": 2,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 30,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "ours",
+   "prior": "human_bc",
+   "seed": 1003,
+   "pair": 3,
+   "moved_trained_room": 0,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 0,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "cmm",
+   "prior": "human_bc",
+   "seed": 1003,
+   "pair": 3,
+   "moved_trained_room": 0,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 0,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "ours",
+   "prior": "human_legal_uniform",
+   "seed": 1003,
+   "pair": 3,
+   "moved_trained_room": 0,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 0,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "cmm",
+   "prior": "human_legal_uniform",
+   "seed": 1003,
+   "pair": 3,
+   "moved_trained_room": 0,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 0,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "ours",
+   "prior": "cold_ppo",
+   "seed": 1003,
+   "pair": 3,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 28,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "cmm",
+   "prior": "cold_ppo",
+   "seed": 1003,
+   "pair": 3,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 30,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "ours",
+   "prior": "human_bc",
+   "seed": 1004,
+   "pair": 4,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 30,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "cmm",
+   "prior": "human_bc",
+   "seed": 1004,
+   "pair": 4,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 27,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "ours",
+   "prior": "human_legal_uniform",
+   "seed": 1004,
+   "pair": 4,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 30,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "cmm",
+   "prior": "human_legal_uniform",
+   "seed": 1004,
+   "pair": 4,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 30,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "ours",
+   "prior": "cold_ppo",
+   "seed": 1004,
+   "pair": 4,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 30,
+   "familiar_heldout_room": 30
+  },
+  {
+   "arm": "cmm",
+   "prior": "cold_ppo",
+   "seed": 1004,
+   "pair": 4,
+   "moved_trained_room": 30,
+   "familiar_trained_room": 30,
+   "moved_heldout_room": 28,
+   "familiar_heldout_room": 30
+  }
+ ],
+ "table": {
+  "none/ours": {
+   "moved_trained_room": [
+    93.3,
+    0.0,
+    0.0
+   ],
+   "familiar_trained_room": [
+    100.0,
+    0.0,
+    0.0
+   ],
+   "moved_heldout_room": [
+    92.6,
+    0.0,
+    0.0
+   ],
+   "familiar_heldout_room": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  "none/rep": {
+   "moved_trained_room": [
+    93.2,
+    -0.1,
+    0.2
+   ],
+   "familiar_trained_room": [
+    100.0,
+    0.0,
+    0.0
+   ],
+   "moved_heldout_room": [
+    87.9,
+    -4.7,
+    5.3
+   ],
+   "familiar_heldout_room": [
+    95.6,
+    -4.4,
+    4.2
+   ]
+  },
+  "none/rep_d0": {
+   "moved_trained_room": [
+    93.3,
+    0.0,
+    0.0
+   ],
+   "familiar_trained_room": [
+    100.0,
+    0.0,
+    0.0
+   ],
+   "moved_heldout_room": [
+    90.8,
+    -1.8,
+    2.0
+   ],
+   "familiar_heldout_room": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  "none/rep_M45": {
+   "moved_trained_room": [
+    93.3,
+    0.0,
+    0.0
+   ],
+   "familiar_trained_room": [
+    100.0,
+    0.0,
+    0.0
+   ],
+   "moved_heldout_room": [
+    93.2,
+    0.7,
+    0.8
+   ],
+   "familiar_heldout_room": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  "none/rep_L1": {
+   "moved_trained_room": [
+    93.3,
+    0.0,
+    0.0
+   ],
+   "familiar_trained_room": [
+    12.0,
+    -88.0,
+    9.1
+   ],
+   "moved_heldout_room": [
+    93.3,
+    0.8,
+    0.9
+   ],
+   "familiar_heldout_room": [
+    11.9,
+    -88.1,
+    9.1
+   ]
+  },
+  "none/rep_sync": {
+   "moved_trained_room": [
+    90.0,
+    -3.3,
+    6.8
+   ],
+   "familiar_trained_room": [
+    100.0,
+    0.0,
+    0.0
+   ],
+   "moved_heldout_room": [
+    86.3,
+    -6.2,
+    6.9
+   ],
+   "familiar_heldout_room": [
+    96.7,
+    -3.3,
+    2.9
+   ]
+  },
+  "none/add1": {
+   "moved_trained_room": [
+    90.0,
+    -3.3,
+    6.8
+   ],
+   "familiar_trained_room": [
+    100.0,
+    0.0,
+    0.0
+   ],
+   "moved_heldout_room": [
+    90.0,
+    -2.6,
+    5.5
+   ],
+   "familiar_heldout_room": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  "none/add3": {
+   "moved_trained_room": [
+    93.3,
+    0.0,
+    0.0
+   ],
+   "familiar_trained_room": [
+    100.0,
+    0.0,
+    0.0
+   ],
+   "moved_heldout_room": [
+    91.6,
+    -1.0,
+    1.8
+   ],
+   "familiar_heldout_room": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  "none/stm": {
+   "moved_trained_room": [
+    86.0,
+    -7.3,
+    7.5
+   ],
+   "familiar_trained_room": [
+    37.9,
+    -62.1,
+    14.4
+   ],
+   "moved_heldout_room": [
+    54.6,
+    -38.0,
+    10.6
+   ],
+   "familiar_heldout_room": [
+    47.7,
+    -52.3,
+    12.4
+   ]
+  },
+  "inferred/ours": {
+   "moved_trained_room": [
+    93.3,
+    0.0,
+    0.0
+   ],
+   "familiar_trained_room": [
+    99.7,
+    0.0,
+    0.0
+   ],
+   "moved_heldout_room": [
+    86.8,
+    0.0,
+    0.0
+   ],
+   "familiar_heldout_room": [
+    95.3,
+    0.0,
+    0.0
+   ]
+  },
+  "inferred/rep": {
+   "moved_trained_room": [
+    89.3,
+    -4.0,
+    6.8
+   ],
+   "familiar_trained_room": [
+    99.4,
+    -0.2,
+    1.2
+   ],
+   "moved_heldout_room": [
+    77.4,
+    -9.3,
+    9.0
+   ],
+   "familiar_heldout_room": [
+    89.3,
+    -6.0,
+    4.9
+   ]
+  },
+  "inferred/rep_d0": {
+   "moved_trained_room": [
+    86.7,
+    -6.7,
+    9.5
+   ],
+   "familiar_trained_room": [
+    100.0,
+    0.3,
+    0.7
+   ],
+   "moved_heldout_room": [
+    81.4,
+    -5.3,
+    10.4
+   ],
+   "familiar_heldout_room": [
+    97.4,
+    2.1,
+    2.7
+   ]
+  },
+  "inferred/rep_M45": {
+   "moved_trained_room": [
+    86.7,
+    -6.7,
+    9.5
+   ],
+   "familiar_trained_room": [
+    100.0,
+    0.3,
+    0.7
+   ],
+   "moved_heldout_room": [
+    83.9,
+    -2.9,
+    11.3
+   ],
+   "familiar_heldout_room": [
+    96.8,
+    1.4,
+    2.3
+   ]
+  },
+  "inferred/rep_L1": {
+   "moved_trained_room": [
+    90.0,
+    -3.3,
+    6.8
+   ],
+   "familiar_trained_room": [
+    15.2,
+    -84.4,
+    10.8
+   ],
+   "moved_heldout_room": [
+    90.2,
+    3.4,
+    8.7
+   ],
+   "familiar_heldout_room": [
+    15.0,
+    -80.3,
+    11.2
+   ]
+  },
+  "inferred/rep_sync": {
+   "moved_trained_room": [
+    90.0,
+    -3.3,
+    6.8
+   ],
+   "familiar_trained_room": [
+    100.0,
+    0.3,
+    0.7
+   ],
+   "moved_heldout_room": [
+    82.3,
+    -4.4,
+    7.8
+   ],
+   "familiar_heldout_room": [
+    92.4,
+    -2.9,
+    2.5
+   ]
+  },
+  "inferred/add1": {
+   "moved_trained_room": [
+    93.3,
+    0.0,
+    0.0
+   ],
+   "familiar_trained_room": [
+    99.7,
+    0.0,
+    0.0
+   ],
+   "moved_heldout_room": [
+    85.7,
+    -1.1,
+    4.6
+   ],
+   "familiar_heldout_room": [
+    95.9,
+    0.6,
+    2.2
+   ]
+  },
+  "inferred/add3": {
+   "moved_trained_room": [
+    90.0,
+    -3.3,
+    6.8
+   ],
+   "familiar_trained_room": [
+    99.6,
+    -0.1,
+    0.2
+   ],
+   "moved_heldout_room": [
+    82.2,
+    -4.6,
+    7.9
+   ],
+   "familiar_heldout_room": [
+    97.1,
+    1.8,
+    2.2
+   ]
+  },
+  "inferred/stm": {
+   "moved_trained_room": [
+    91.1,
+    -2.2,
+    9.7
+   ],
+   "familiar_trained_room": [
+    83.8,
+    -15.9,
+    3.0
+   ],
+   "moved_heldout_room": [
+    42.3,
+    -44.4,
+    11.6
+   ],
+   "familiar_heldout_room": [
+    71.3,
+    -24.0,
+    6.8
+   ]
+  }
+ },
+ "source": "scripts/v4n_biocmm_claude_20261125.py (development rooms, 10 seeds x 3 priors, 30 runs per arm; not a registered test)"
+}

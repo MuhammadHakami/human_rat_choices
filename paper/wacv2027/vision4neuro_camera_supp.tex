@@ -1592,4 +1592,26 @@ penalty & circuit (spiking Kenyon cells) & moved & old & moved & old\\\midrule
  & gated $\kappa=10$, transformer in probes & 92.7 & 88.2 & 57.3 & 82.4\\\bottomrule
 \end{tabular}\label{tab:fourprops}\end{table}
 
+\paragraph{The circuit as a layered model (description only; no new experiment).}
+\Cref{tab:layers} restates the goal-map circuit in the encoder, neck and head terms of deep-learning
+architectures~\cite{lin2017fpn}. Nothing is changed or retrained: the table names each existing part, the standard
+component it corresponds to, and how it learns. Only the encoder was ever trained by backpropagation, before the circuit
+was attached; every later change is local.
+
+\begin{table}[h]\centering\small
+\caption{The spiking goal-map circuit as a layered model. Settings are those of the registered ungated circuit
+(\cref{tab:fourprops}).}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+part & in the circuit & deep-learning counterpart & learning\\\midrule
+stem & pooled $64\times64$ view, contact, reward, last action and the visually derived place belief (252 inputs) & input embedding & none\\
+encoder & the prior's two 64-unit layers & frozen pretrained backbone & imitation, then PPO, before the circuit; frozen after\\
+neck & 2,048 Kenyon cells, each reading 7 encoder units; the top 3.4\% emit one spike; the place belief is passed alongside & fixed random projection with a $k$-sparse activation~\cite{makhzani2013ksparse} & none (fixed wiring)\\
+head & four action cells and one value cell, linear & actor--critic head & three-factor rule: eligibility trace times a broadcast TD error, online, no batches\\
+memory & goal memory on the $10\times10$ place lattice & external episodic memory & one reward-gated Hebbian write\\
+planner & recurrent wavefront over the lattice; links depressed after a bump; unrewarded goals inhibited & value-iteration module~\cite{tamar2016vin} & none (fixed recurrence, proved in Lean)\\
+fusion & planner drive added to the action logits with weight $\kappa=50$ & late fusion on logits & none\\
+gate (optional) & inferred latent-cause gate on the head & context-dependent gating~\cite{masse2018xdg} & inferred online, no cue\\
+replay & awake reverse replay of rewarded episodes & experience replay~\cite{lin1992} & the head's own rule\\\bottomrule
+\end{tabularx}\label{tab:layers}\end{table}
+
 \end{document}

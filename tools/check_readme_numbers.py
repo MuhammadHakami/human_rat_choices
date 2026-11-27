@@ -26,6 +26,7 @@ bl7 = J("data/audit/v4n_brainlike7_20261107/analysis.json")["none"]
 bl8 = J("data/audit/v4n_brainlike8_20261108/analysis.json")["none"]
 shared = J("data/audit/v4n_shared_mazes_20261107/analysis.json")
 brain = J("data/audit/v4n_brain_mazes_20261107/analysis.json")["families"]
+spike = J("data/audit/v4n_wall_goalmap_spike_20261123/analysis.json")["c010"]["means"]["bl8_none"]
 site = J("site/data/results.json")
 macros = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{([^}]*)\}", (R / "paper/wacv2027/camera_numbers.tex").read_text()))
 pp = lambda c: 100 * c / 30  # fresh-room contrasts are successes out of 30 trials
@@ -63,6 +64,10 @@ CHECKS = [  # (label, formatted value, in paper too?)
     ("goal map, new goal (%)", f(shared["agents"]["bl7/human_bc"]["moved"][0], 0), True),
     ("human hippocampus ↔ human-trained hidden (ρ beyond space)", f(brain["human/all/frozen/human_bc/hidden"]["partial"][0], 2), True),
     ("… ↔ view", f(site["brain_rosetta"]["towns_human"]["fam"]["frozen/human_bc"]["partial"][0][4], 2), True),
+    ("spiking goal map, new goal, trained room (%)", f(spike["moved_trained_room"]), True),
+    ("… old goal, trained room (%)", f(spike["familiar_trained_room"]), True),
+    ("… new goal, never-seen room (%)", f(spike["moved_heldout_room"]), True),
+    ("… old goal, never-seen room (%)", f(spike["familiar_heldout_room"]), True),
     ("seeds", str(len(J("data/wacv/seeds30/preregistration.json")["seeds"])), True),
     ("fresh rooms", str(len(J("site/data/env.json")["rooms"])), True),
 ]

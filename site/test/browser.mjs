@@ -53,4 +53,10 @@ try {
   await ev(`[...document.querySelectorAll('#you-box .row button')].find(b => b.textContent.includes('watch')).click()`); await sleep(2500);
   console.log("hand-off to Play:", await ev(`(() => { const P = window.__arenas.play, Y = window.__arenas.you.state().ep; return JSON.stringify({ sameRoom: P.room().configuration === Y.cfg, goal: P.s.goal === Y.cond, start: P.s.start === Y.start, hash: location.hash }); })()`));
   await ev(`document.querySelector('[data-link=code]').href`).then(h => console.log("code link:", h));
+  // Inside the model must stay live when only it is on screen: the selected agent keeps deciding and random episodes follow each other.
+  await ev(`(() => { const P = window.__arenas.play; P.s.cycle = true; P.playing = true; })()`);                    // the page's defaults (an earlier step switched auto-cycle off)
+  await ev(`document.querySelector('#architecture').scrollIntoView()`); await sleep(1500);
+  const live = []; for (let k = 0; k < 6; k++) { live.push(await ev(`document.querySelector('#arch-live').textContent + ' | room ' + window.__arenas.play.s.room + ' resets ' + window.__arenas.play.resets`)); await sleep(4000); }
+  console.log("inside the model, live:", new Set(live).size, "distinct states in 24 s;", live[0], "->", live.at(-1)); await shot("8_model_live", "#architecture");
+  if (new Set(live).size < 3) errors.push("Inside the model is static");
 } finally { console.log("errors:", JSON.stringify(errors)); ws?.close(); chrome.kill(); }

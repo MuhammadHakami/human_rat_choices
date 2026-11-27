@@ -58,6 +58,8 @@ The paper's weights, renderer, place-belief filter and circuit, ported to JavaSc
 
 **Your turn**: the task with the agents' information (camera, bump, last move, place belief; 45 moves) in the paper's four tests; the goal is shown only where the agents learned it. Keys or a thumb pad; the reveal scores you against the paper's agents.
 
+**Memory over time** (development study, not a registered test): our goal memory and the Continuous Memory Machine's memory rebuilt with local rules, side by side in the same spiking circuit, deciding live in looped random episodes; each shows its recalled goal field, planning map, slots or dips, short-term delay line and the drive behind every move. Weights from `tools/build_site_memory.py`; no CMM code is used.
+
 Also live: *Inside the model*, *Learn & forget*, *Humans vs rats*, *Same state, different choices*, every chart with every seed, *Asked in review*.
 
 <br clear="right">
@@ -131,6 +133,8 @@ Stage-2/3 commands assert the registered device (`CUDA_VISIBLE_DEVICES=1`). On t
 | browser = Python: one episode, 64 learning steps | `node site/test/parity.mjs` | `parity ok` (≤ 3e-6) |
 | 100 reference episodes, step by step | `python tools/golden_many.py && node site/test/parity_many.mjs` | `parity_many ok` |
 | learned agents vs their records | `node site/test/learned.mjs` | CIs through 0; stages 7–8 `0.0 pp` |
+| wall-penalty agents and the spiking goal map vs their records | `node site/test/learned.mjs wall` | CIs through 0; spiking goal map `0.0 pp` |
+| memory section (ours and local-rule CMM) vs their records | `node site/test/memory.mjs` | `memory ok`; trained rooms `0.0 pp` |
 | frozen agents vs their records | `node site/test/frozen.mjs REF.json` (`{arm: {seed: successes/30}}`) | CI through 0 |
 | never-seen rooms leak nothing | `node site/test/leakage.mjs` | cue rows identical (`0.00e+0`) |
 | path length, move budget | `node site/test/efficiency.mjs` | `… 14 (budget 45)` |

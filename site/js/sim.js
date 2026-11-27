@@ -199,7 +199,8 @@ export class Circuit {
     const thr = Float64Array.from(cand).sort()[K - this.k], top = [];                               // k-th largest, no full argsort
     for (let j = 0; j < K && top.length < this.k; j++) if (cand[j] >= thr && cand[j] > 0) top.push(j);
     let n = 0; for (const j of top) n += pre[j] * pre[j]; n = Math.sqrt(n) + 1e-6;
-    return { i: top, v: top.map(j => pre[j] / n), pre };
+    if (this.c.spike) n = Math.sqrt(top.length) + 1e-6;                                             // one spike per winner: 1/sqrt(k), rank and rate dropped (v4n_wall_goalmap_spike_claude_20261123.spike_code)
+    return { i: top, v: top.map(j => this.c.spike ? 1 / n : pre[j] / n), pre };
   }
   forward(x) {
     const { h1, h } = this.prior.body(x), z = this.code(h), { lg, v } = this.prior.heads(h); let vv = v;
@@ -326,6 +327,45 @@ export class Hippo {
     this.prev = Float32Array.from(x); return this.D = D;
   }
 }
+// ---------- CMM memory adapted to local rules (scripts/v4n_biocmm_claude_20261125.HippoC, arm "rep") ----------
+// L long-term slots over the place cells (C, strengths s; written at reward during learning, frozen here), a delay line of the
+// last M believed places (STM), a per-episode copy e of the strengths that a dopamine dip lowers at each visited place (d),
+// attention over slots by softmax(beta e/max e), and the read-out field inhibited by the STM trace rho^lag. Same wavefront and drive.
+export class HippoC extends Hippo {
+  constructor(cfg, mc, C, s) { super(cfg, new Float64Array(100)); Object.assign(this, { mc, C, s }); this.L = s.length; this.stm = []; this.e = Float64Array.from(s); this.reset(); }
+  trace() { const h = new Float64Array(100), M = this.stm.length;
+    for (let lag = 0; lag < M; lag++) { const K = kern(this.stm[M - 1 - lag], this.sig), w = this.mc.rho ** lag; for (let x = 0; x < 100; x++) h[x] = Math.max(h[x], w * K[x]); }
+    return h; }
+  attn() { const e = this.e, m = Math.max(0, ...e); if (!(m > 0)) return new Float64Array(this.L);
+    const a = Float64Array.from(e, v => v > 0 ? Math.exp(this.mc.beta * (v / m - 1)) : 0), z = a.reduce((p, q) => p + q); return a.map(v => v / z); }
+  field() { const a = this.attn(), f = new Float64Array(100); if (!a.some(v => v > 0)) return f; const t = this.trace();
+    for (let l = 0; l < this.L; l++) { const w = a[l] * this.e[l]; if (w) for (let x = 0; x < 100; x++) f[x] += w * this.C[l * 100 + x]; }
+    return f.map((v, x) => v * (1 - t[x])); }
+  reset() { if (!this.C) return; this.stm = []; this.e = Float64Array.from(this.s); this.open = Uint8Array.from(OPEN0); this.Ge = this.field(); this.v = wave(this.open, this.Ge, this.gam); }
+  drive(x) {
+    if (this.prev && this.prev.every((y, i) => y === x[i])) return this.D;
+    const b = x.subarray(150, 250); let c = 0; for (let s = 1; s < 100; s++) if (b[s] > b[c]) c = s;
+    if (x[146] + x[147] + x[148] + x[149] === 0) { this.reset(); this.stm = [c]; }
+    else {
+      if (x[144] > .5) { let a = 0; for (let q = 1; q < 4; q++) if (x[146 + q] > x[146 + a]) a = q; this.open[c * 4 + a] = 0; }
+      this.stm = this.stm.concat(c).slice(-this.mc.M);
+      for (let l = 0; l < this.L; l++) this.e[l] *= 1 - this.mc.d * this.C[l * 100 + c];
+      this.Ge = this.field(); this.v = wave(this.open, this.Ge, this.gam);
+    }
+    const v = this.v, D = new Float64Array(4);
+    if (Math.max(...v) > 0) {
+      const q = [0, 1, 2, 3].map(a => { let s = 0; for (let y = 0; y < 100; y++) s += b[y] * (this.open[y * 4 + a] ? v[NXT[y * 4 + a]] : v[y]); return s; }), qm = Math.max(...q);
+      for (let a = 0; a < 4; a++) D[a] = Math.max(Math.log(Math.max(q[a], 1e-12) / qm) / -Math.log(this.gam), -10);
+    }
+    this.prev = Float32Array.from(x); return this.D = D;
+  }
+}
+// learned/mem_cmm_<prior>_<seed>.bin: the same 4 x 2148 synapses, then the slots C (L x 100) and strengths s (L).
+export function stageCMM(prior, kcBuf, cfg, mc, half0, buf) {
+  const L = stage7(prior, kcBuf, cfg, half0, buf.slice(0, 8592 * 4)), w = new Float32Array(buf, 8592 * 4), n = w.length / 101;
+  L.hippo = new HippoC(cfg, mc, Float64Array.from(w.subarray(0, 100 * n)), Float64Array.from(w.subarray(100 * n))); return L;
+}
+export { NXT, wave };
 // learned/bl7_<prior>_<seed>.bin: KC + place -> action synapses (4 x 2148, rows [2048 KC | 100 place]), then the goal map G (100).
 export function stage7(prior, kcBuf, cfg, half0, buf) {
   const w = new Float32Array(buf), L = new Circuit(prior, kcBuf, cfg, half0); L.Wb = new Float64Array(400);

@@ -10,6 +10,7 @@ async function agent(key, seed, learnedWa) {                     // same constru
   const [kind, base] = key.includes("@") ? key.split("@") : [null, key];
   if (kind === "ppo") return frozenAgent(new Prior(await get(`learned/ppo_${base}_${seed}.bin`, "arrayBuffer")));
   const P = new Prior(await get(`models/${base}_${seed}.bin`, "arrayBuffer"));
+  if (kind === "bl8s") return circuitAgent(stage7(P, await get(`kc/${seed}.bin`, "arrayBuffer"), (await get("wall.json")).spiking_config, C.gate_half0, await get(`learned/bl8s_${base}_${seed}.bin`, "arrayBuffer")));
   if (kind === "bl7" || kind === "bl8") return circuitAgent(stage7(P, await get(`kc/${seed}.bin`, "arrayBuffer"), C.configs[kind], C.gate_half0, await get(`learned/${kind}_${base}_${seed}.bin`, "arrayBuffer")));
   if (kind !== "bl3" && !learnedWa) return frozenAgent(P);       // frozen prior (= the circuit before learning)
   const L = new Circuit(P, await get(`kc/${seed}.bin`, "arrayBuffer"), C.configs[learnedWa?.gate ?? "none"], C.gate_half0);

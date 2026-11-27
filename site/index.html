@@ -11,7 +11,7 @@
 </head>
 <body>
 <nav class="top"><a href="#top" class="brand"><span class="dot h"></span><span class="dot r"></span>Same States, Different Choices</a>
-  <span class="navlinks"><a href="#play">Play</a><a href="#you">Your turn</a><a href="#architecture">Model</a><a href="#learn">Learn &amp; forget</a><a href="#animals">Humans vs rats</a><a href="#results">Evidence</a><a href="#review">Review</a><a href="#cite">Cite</a></span></nav>
+  <span class="navlinks"><a href="#play">Play</a><a href="#you">Your turn</a><a href="#architecture">Model</a><a href="#memory">Memory</a><a href="#learn">Learn &amp; forget</a><a href="#animals">Humans vs rats</a><a href="#results">Evidence</a><a href="#review">Review</a><a href="#cite">Cite</a></span></nav>
 
 <header id="top" class="hero">
   <div class="hero-in">
@@ -33,7 +33,7 @@
 <section class="tiles" id="tiles"></section>
 
 <section id="play">
-  <div class="sec-head"><h2>Play</h2><p>The paper's own weights: frozen networks that copy human or rat habits, and three learners of the moved goal (mushroom-body circuit, hippocampal goal map, PPO). Pick a scenario or a <b>random episode</b>; <b>click a cell</b> to move the goal or edit walls.
+  <div class="sec-head"><h2>Play</h2><p>The paper's own weights: frozen networks that copy human or rat habits, and three learners of the moved goal (mushroom-body circuit, hippocampal goal map, PPO). The circuit shown by default is the latest one, the goal map; tick <b>trained with wall penalty</b> for its spiking form (one spike per Kenyon cell, penalty 0.02). Pick a scenario or a <b>random episode</b>; <b>click a cell</b> to move the goal or edit walls.
     <br><span class="note">Why agents repeat: frozen networks, PPO and the mushroom-body circuit have no memory within an episode, so a habit pointing into a wall bumps until time runs out (Lean: <code>trapped_forever</code>). The goal maps keep a within-episode map; <span id="play-stage8-note">stage 8's dopamine dip at every visited place removed stage 7's loops (old goal, never-seen room: 73 → 100%).</span></span></p></div>
   <div class="controls" id="play-controls"></div>
   <div class="agents" id="play-agents"></div>
@@ -46,7 +46,8 @@
 </section>
 
 <section id="architecture">
-  <div class="sec-head"><h2>Inside the model</h2><p>The selected agent, layer by layer, at its current step. <b>Click a block</b> for details.</p></div>
+  <div class="sec-head"><h2>Inside the model</h2><p>The selected agent, layer by layer, deciding live in random rooms, goals and starts. <b>Click a block</b> for details.</p></div>
+  <p class="note" id="arch-live"></p>
   <div class="arch" id="arch"></div>
   <div class="arch-detail" id="arch-detail"></div>
   <h3 class="gl-head">Same state, different choices <span>the six frozen networks, given exactly the selected agent's current input</span></h3>
@@ -55,6 +56,23 @@
   <p class="note">Same view, same place belief, same contact: the networks differ only in the choices they imitated. The caption is the paper's Rosetta template for this state (what is visible and where the curtain is); it is shown for you and never given to a network.</p>
   <h3 class="gl-head">The circuit in brain terms <span>every mechanism, from the Kenyon cells to the goal map, is a documented brain mechanism you can look up</span></h3>
   <div class="glossary" id="glossary"></div>
+</section>
+
+<section id="memory">
+  <div class="sec-head"><h2>Memory over time</h2><p>Two memories inside the same spiking mushroom-body circuit, deciding live in looped random rooms, goals and starts.
+    Left, <b style="color:#0e7a63">our goal memory</b>: one map on the place cells, a dopamine dip at every visited place. Right, the memory of the
+    <a href="https://github.com/SakanaAI/continuous-memory-machines" target="_blank" rel="noopener">Continuous Memory Machine</a> (Sakana AI), rebuilt with
+    <b>local rules only</b>: long-term slots written at reward, a short-term delay line of recent places, attention over slots and a slot dip. Neither uses backpropagation.</p></div>
+  <div class="controls" id="mem-controls"></div>
+  <p class="note" id="mem-cap"></p>
+  <div class="mlanes" id="mem-lanes"></div>
+  <p class="note">Each circuit learned the moved goal with its own memory (same prior, seed and rooms; wall penalty 0.10). Every move is drawn from habit + 50 × memory drive, where the drive is minus the extra steps a move costs on the recalled map (0 for the best move).
+    Move log: <i class="mk m"></i> the memory's preferred move, <i class="mk h"></i> the habit's, <i class="mk x"></i> neither, red outline: a bump.</p>
+  <div class="mres"><div id="mem-chart" class="chartbox"></div>
+    <figcaption><b>Measured, 30 runs per memory</b> (10 seeds × 3 priors, development rooms, penalty 0.10). <span class="seg" id="mem-base"></span><br><span class="seg" id="mem-probe"></span><br>
+      Error bar: 95% CI of the paired difference from ours; dashed line: ours. No CMM variant beats ours. With a whole-episode short-term memory and no slot dip it ties ours, because it then works like ours.
+      A 10-step window and the slot dip cost 4 to 9 points in never-seen rooms; one slot forgets the old goal; the short-term time trace adds nothing; without long-term memory never-seen rooms collapse.
+      Development study, not a registered test; the original CMM, trained end to end by backpropagation through time, was not run.</figcaption></div>
 </section>
 
 <section id="learn">
@@ -81,7 +99,7 @@
     <figure><div id="r-shared" class="chartbox"></div><figcaption><b>On the animals' own mazes.</b> <span class="seg" id="r-shared-seg"></span>
       <span class="clue">Layouts 6–25 of de Cothi et al., walked by both species and seen by no network (imitation used layouts 1–5). Humans 97%, rats 85%; frozen human-trained 57%, rat-trained 55%; after learning a moved goal, PPO 10%, the mushroom-body circuit 16%, the hippocampal goal map 66% (70% with the goal moved). Descriptive, 30 seeds; the agents are small and memoryless, as the paper's limitations say.</span></figcaption></figure>
     <figure><div id="r-keep" class="chartbox"></div><figcaption><b>Keep vs learn.</b> Top right is best; mushroom-body circuits in purple, the goal map in teal.
-      <span class="clue">Locality alone does not protect the old goal: <i>local+replay</i> learns the new goal (100%) and keeps 3% of the old. Supplying the missing context does: an inferred gate keeps 43%, the gated circuit 37%, and a goal written on the place map keeps 100% while learning 92% (stage 8, with a dopamine dip at every visited place: 97%). Forgetting here is a missing context, not a missing capacity. <b>All four properties on one circuit:</b> with single-spike Kenyon cells and a wall-contact penalty of 0.10, the goal-map circuit reaches the moved goal in 98.9% and the old goal in 99.0% of trials in the trained room, and 90.6% and 98.9% in a never-seen room, 44–81 pp above PPO (registered, fresh rooms, 90 runs each; supplement). With the context gate it reaches 96.7 / 99.7 / 87.8 / 98.0% once the place map weighs as much as in the ungated circuit. A hand-written looped transformer planner (LoopedWSP) over the same place map did not beat the circuit's own wavefront (−12 to −16 pp on the moved goal in never-seen rooms).</span></figcaption></figure>
+      <span class="clue">Locality alone does not protect the old goal: <i>local+replay</i> learns the new goal (100%) and keeps 3% of the old. Supplying the missing context does: an inferred gate keeps 43%, the gated circuit 37%, and a goal written on the place map keeps 100% while learning 92% (stage 8, with a dopamine dip at every visited place: 97%). Forgetting here is a missing context, not a missing capacity. <b>All four properties on one circuit:</b> with single-spike Kenyon cells and a wall-contact penalty of 0.10, the goal-map circuit reaches the moved goal in 98.9% and the old goal in 99.0% of trials in the trained room, and 90.6% and 98.9% in a never-seen room, 44–81 pp above PPO (registered, fresh rooms, 90 runs each; supplement). At the penalty of 0.02 used by the agents on this page it reaches 97.8 / 100 / 90.1 / 100%. With the context gate it reaches 96.7 / 99.7 / 87.8 / 98.0% once the place map weighs as much as in the ungated circuit. A hand-written looped transformer planner (LoopedWSP) over the same place map did not beat the circuit's own wavefront (−12 to −16 pp on the moved goal in never-seen rooms).</span></figcaption></figure>
     <figure><div id="r-forget" class="chartbox"></div><figcaption><b>Forgetting</b> <span class="seg" id="r-forget-seg"></span>
       <span class="clue">Three priors per learner (grey scratch, light blue legal, blue human). Human-choice priors keep more of the old goal under PPO (+13 pp vs legal, post hoc). Switch to <i>new goal, unseen room</i>: the goal map reaches the moved goal in a room it never trained in 83% of trials (stage 8: 89%; PPO 28%, mushroom-body circuit 20%), and switch to <i>old goal, unseen room</i>: stage 7 73%, stage 8 100%. What is new there is the walls, not the goal: the old goal is the same cell in every room and the moved goal lies 0–1 cell from the remembered one. A goal ≥4 cells from every remembered place is reached in 5% of trials (chance), 100% once the memory is re-centred on it; routes are 1.7× the shortest, not optimal. The goal lives on its place belief, not in its views.</span></figcaption></figure>
     <figure><div id="r-curves" class="chartbox"></div><figcaption><b>Continual learning</b> <span class="seg" id="r-curve-seg"></span> ◯ = mushroom-body circuit at the end

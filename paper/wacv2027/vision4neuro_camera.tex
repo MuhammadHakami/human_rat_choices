@@ -39,6 +39,7 @@ geometry.} One view (or its caption) predicts the next move, yet views do not gi
 cannot match views to actions; it does match networks trained on the same choices, and human-choice networks are the
 most cortex-like. The choices, not the views, carry the route. Rat choices are learnable yet no better than legal
 actions ($+0.9$ pp, $[-2.7,4.4]$). Coverage-matched legal labels are a necessary baseline for demonstration priors.
+Project page with code, weights and in-browser agents: \href{https://muhammadhakami.github.io/human_rat_choices/}{\nolinkurl{muhammadhakami.github.io/human_rat_choices}}.
 \end{abstract}
 
 \begin{figure*}[t]
@@ -284,7 +285,7 @@ without measuring them for the learners. We now measure all four on the same age
 \section{Discussion and limitations}
 At the same states, human choices make frozen visual agents better navigators in unseen rooms with the familiar
 goal, partly by looping less. \MGdiscussion\ The same fact explains forgetting and geometry: views hold the move but not the route, so two goals
-in the same views collide unless a context signal separates them. A goal map supplies the route: with a goal memory and a fixed wavefront over its place belief, the circuit (single-spike Kenyon cells, wall-contact penalty) reaches 91--99\% on both goals in trained and never-seen rooms, $+44$ to $+81$ pp over PPO (registered, fresh rooms; supplement; operation counts, no energy claim). A random-legal-label control costs one extra run and should accompany any demonstration prior.
+in the same views collide unless a context signal separates them. A goal map supplies the route: with a goal memory and a fixed wavefront over its place belief, the circuit (single-spike Kenyon cells, wall-contact penalty) reaches 91--99\% on both goals in trained and never-seen rooms, $+44$ to $+81$ pp over PPO (registered, fresh rooms; operation counts, no energy claim; the supplement lays the circuit out as encoder, neck, head, memory and planner). A random-legal-label control costs one extra run and should accompany any demonstration prior.
 \textbf{Limitations.} Rats (physical maze) and humans (VR) differ in species, apparatus and coverage: a dataset
 contrast. Views are reconstructed without touch or smell; the belief is near exact and fails under dimming; the
 policy is small, memoryless and below the animals ($\approx$92\% within ten trials, Fig.~\ref{fig:ood}b). Local
