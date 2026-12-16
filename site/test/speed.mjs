@@ -1,4 +1,4 @@
-// Time one full learning run of the brain circuit and its four probes (node site/test/speed.mjs [prior] [seed] [gate]).
+// Time one full learning run of the brain circuit and its four probes (bun site/test/speed.mjs [prior] [seed] [gate]).
 import { readFileSync } from "node:fs";
 import { Prior, Circuit, Latent, prepare } from "../js/sim.js";
 import { learn, probeCircuit, probe, frozenAgent } from "../js/protocol.js";

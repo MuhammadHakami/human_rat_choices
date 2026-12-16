@@ -1,5 +1,5 @@
 // Memory section: our goal memory and the CMM memory (data/memory.json) in the browser code against the recorded 30-trial probes,
-// moved goal in the trained and the never-seen room:  node site/test/memory.mjs
+// moved goal in the trained and the never-seen room:  bun site/test/memory.mjs
 import { readFileSync } from "node:fs";
 import { Prior, stage7, stageCMM, prepare } from "../js/sim.js";
 import { probe, circuitAgent } from "../js/protocol.js";

@@ -1,6 +1,6 @@
 // Replays the Python reference episodes from tools/golden_many.py in the browser code (sim.js), step by step:
 // observations, logits, end of episode and success must match for every shown agent, room and goal.
-//   python tools/golden_many.py --cohort ... --learned-root ...   then   node site/test/parity_many.mjs [outputs/golden_many.json]
+//   python tools/golden_many.py --cohort ... --learned-root ...   then   bun site/test/parity_many.mjs [outputs/golden_many.json]
 import { readFileSync } from "node:fs";
 import { Env, Prior, Circuit, stage7, prepare } from "../js/sim.js";
 

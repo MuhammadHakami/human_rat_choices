@@ -24,3 +24,7 @@ data/wacv/seeds30/cohort/*/seed*/checkpoint_source.pt
 CLAUDE.md
 CLAUDE.local.md
 .claude/
+# poster intermediates: renders and data pulled from the records
+poster/build/
+# talk intermediates
+talk/build/

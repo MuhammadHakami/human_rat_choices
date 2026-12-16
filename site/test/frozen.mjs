@@ -1,5 +1,5 @@
 // Frozen priors in the browser vs the paper's records: 16 fresh rooms x 30 trials, familiar goal, per seed.
-//   node site/test/frozen.mjs REF.json   (REF: {arm: {seed: mean successes out of 30}})
+//   bun site/test/frozen.mjs REF.json   (REF: {arm: {seed: mean successes out of 30}})
 import { readFileSync } from "node:fs";
 import { Prior, prepare } from "../js/sim.js";
 import { probe, frozenAgent } from "../js/protocol.js";

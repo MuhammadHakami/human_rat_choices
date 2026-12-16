@@ -1,0 +1,4 @@
+{
+ "written_utc": "2026-12-16T20:50:09Z",
+ "what": "analyse() crashed before printing any summary (KeyError: first record was a patient). scripts/v4n_brain_geometry_analyse_claude_20261216.py calls it unchanged with the records read rats first. No statistic, rule or exclusion changed. Per-recording lines had been seen in run.log."
+}

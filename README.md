@@ -60,6 +60,16 @@ The paper's weights, renderer, place-belief filter and circuit, ported to JavaSc
 
 **Memory over time** (development study, not a registered test): our goal memory and the Continuous Memory Machine's memory rebuilt with local rules, side by side in the same spiking circuit, deciding live in looped random episodes; each shows its recalled goal field, planning map, slots or dips, short-term delay line and the drive behind every move. Weights from `tools/build_site_memory.py`; no CMM code is used.
 
+**What each agent is thinking** (development analysis, pre-registered): the goal-map circuit, the human-trained and rat-trained networks and classical PPO in one live episode; each agent's inner state is mapped into the text space of the [Platonic JEPA](https://github.com/galilai-group/platonic-reasoning) by one ridge map fitted on 100 moments, and read as descriptions of where it is, what is ahead, where the goal is and its next move, drawn against the truth. In never-seen rooms every network's next move reads out above the best constant guess; no agent's goal direction does. Maps from `tools/build_site_platonic.py` The same section tests what each agent *uses*, in the four-level design of Yang & Liu (2026): recognition (wall ahead), behavior (open moves), decision (next move) and prediction (best move to the goal). Each level's subspace of the hidden layer is erased and compared with 20 matched random subspaces; the goal is steered to a new cell; history is removed. In the circuit, erasing any level of the hidden layer does nothing beyond random, while silencing its memory stops it reaching the goal and moving its memory sends it to the new goal; no network can be steered that way. Three of the four registered predictions failed, and the page says so. Readers can erase a level or move the circuit's memory live. GPU twin of the page simulator: `tools/twin.py` (`python tools/twin.py parity DIR` checks it against bun traces from `tools/twin_export.mjs`); study: `tools/levels_study.py`; page data: `tools/build_site_levels.py`.
+
+**Checked against real brains** (pre-registered 2026-12-16, one development rat excluded): public recordings from 7 rats on a W-track ([DANDI 000978](https://dandiarchive.org/dandiset/000978)) and 11 patients in virtual towns ([Zenodo 8058006](https://zenodo.org/records/8058006)), both CC BY 4.0; the agents retrace the same steps. The circuit's place map is more like the recorded hippocampus than its Kenyon-cell habits: ρ 0.55 vs 0.16 in rat CA1 (+0.39 [0.17, 0.60]), 0.28 vs 0.17 in patients (+0.11 [0.05, 0.18]). The *Thinking* reader, unchanged, puts rat CA1 cells into words on unseen trips: arm 61%, direction 52%, reward near 73% (chance 25, 25, 50). Not held, one of two primaries: the rat's next turn (55%) was not separable from the circuit's (52%). In rats an untrained network ties with the map (0.47), and the map is hand-built, so a match is a check, not a discovery.
+
+![Seven rats' CA1 cells and our place map recover the track; habit cells do not](assets/page_brain_draw.png)
+
+**A scanned fly in ARC-AGI-3** (pre-registered 2026-12-10): [NeuroMechFly](https://doi.org/10.1038/s41592-024-02497-y), a body built from a scan of a real fly, walks real [ARC-AGI-3](https://arcprize.org/arc-agi/3) levels compiled to 3-D MuJoCo physics. Its odour memory is the mushroom body as wired in [FlyWire](https://flywire.ai); five spiking wall neurons behind its 2 × 721-ommatidia compound eyes stand in for a map. Six recorded episodes play with the eyes, the wall neurons and the odour drive in step. On 23 layouts its eyes never trained on, it solves 55 of 69 runs seeing the walls, 56 of 69 given the map and 56 of 69 with no wall sense: seeing cuts how often it heads for a wall (0.7 against 2.4 per 100 decisions) but does not raise the solve rate, because food odour does not enter walls. When the odour reaches it less than half as often, the seeing fly still solves 55 of 69 runs while the fly given the map drops to 46 and the fly with no wall sense to 45; why it beats the map was not tested. A Claude Sonnet agent harness solved 0 of the 3 levels it was given. Limits: position and heading are read from the simulator, the wall neurons are our own model and not wiring from the brain scan, goals are set by a fixed rule and not by the game's win condition. Where it fails: on the seven far-goal layouts of the 13 trained controllers, with the goal six plume lengths away and an aversive odour in between, the fly solves 3 of 21 runs seeing and 3 of 21 given the map, below the best controller steering by the same odour (2 of 7 layouts); that pre-registered prediction failed. Data from `tools/build_site_fly.py` (records in the embodiome repository).
+
+**Poster and talk**: [`poster/poster.pdf`](poster/poster.pdf) (48 × 24 in) and [`talk/talk.pptx`](talk/talk.pptx), built by `poster/build.py` and `talk/build.py`.
+
 Also live: *Inside the model*, *Learn & forget*, *Humans vs rats*, *Same state, different choices*, every chart with every seed, *Asked in review*.
 
 <br clear="right">
@@ -100,7 +110,7 @@ python scripts/v4n_camera_numbers_claude.py                       # -> paper/wac
 for f in story kpi showcase learning diag; do python scripts/figs/fig_camera_${f}_claude.py; done; python scripts/figs/fig_view_route_claude.py
 bash scripts/build_v4n_camera.sh                                  # -> both PDFs (pdflatex + bibtex)
 (cd proofs && lake build) && (cd proofs_ml && lake exe cache get && lake build)   # Lean 4: 11 theorems, no sorry
-python tools/build_site_data.py && bash tools/build_site.sh && python -m http.server -d _site 8000   # the project page
+python tools/build_site_data.py && bash tools/build_site.sh && bun tools/serve.ts _site 8000   # the project page
 ```
 
 ### 2 · Train (GPU)
@@ -118,6 +128,7 @@ python tools/build_site_data.py && bash tools/build_site.sh && python -m http.se
 | **brain circuit, stages 1–8** (Optuna on dev rooms, one test per winner) | `v4n_brainlike{,2,…,8}_claude_*.py check · prereg · search W TRIALS · best · test W N · analyse` | test 20–40 min |
 | the animals' own layouts 6–25 | `v4n_shared_mazes_claude_20261107.py check · prereg · run W N · analyse` | 1.5 h |
 | recorded brains on the same states (sources in each PROTOCOL.json) | `v4n_brain_{mazes,arenas}_claude_*.py check · prereg · collect · analyse` · `v4n_brain_rosetta_claude_20261108.py prereg · analyse` | CPU |
+| which part resembles which brain; the reader on rat cells (GPU; `platonic-jepa-wiki-bert-l` in `../external_repos/hf/`) | `v4n_brain_geometry_claude_20261216.py check · prereg · run`, then `v4n_brain_geometry_analyse_claude_20261216.py` | 10 min |
 | Rosetta geometry and retrieval (`setup.sh --rosetta`) | `v4n_rosetta_matched_claude_20261031.py check · prereg · moments · features · analyse · closed W N` · `v4n_rosetta_brains_claude_20261103.py prereg · collect · features · jobs W · summary` | |
 
 Stage-2/3 commands assert the registered device (`CUDA_VISIBLE_DEVICES=1`). On the same GPU model a re-run reproduces the records exactly.
@@ -128,19 +139,27 @@ Stage-2/3 commands assert the registered device (`CUDA_VISIBLE_DEVICES=1`). On t
 |---|---|---|
 | each study's self-test | `python scripts/<study>.py check` | `check ok` |
 | a re-run equals the shipped records | `mv data/audit/v4n_brainlike_20261103/test /tmp/shipped && CUDA_VISIBLE_DEVICES=0 python scripts/v4n_brainlike_claude_20261103.py test 0 1 && python tools/compare_records.py /tmp/shipped data/audit/v4n_brainlike_20261103/test` | `identical 90  different 0` |
-| README ↔ records ↔ paper | `python tools/check_readme_numbers.py` | `33/33` |
+| README ↔ records ↔ paper | `python tools/check_readme_numbers.py` | `37/37` |
 | theorems | `lake build` in `proofs/`, `proofs_ml/` | no `sorry` |
-| browser = Python: one episode, 64 learning steps | `node site/test/parity.mjs` | `parity ok` (≤ 3e-6) |
-| 100 reference episodes, step by step | `python tools/golden_many.py && node site/test/parity_many.mjs` | `parity_many ok` |
-| learned agents vs their records | `node site/test/learned.mjs` | CIs through 0; stages 7–8 `0.0 pp` |
-| wall-penalty agents and the spiking goal map vs their records | `node site/test/learned.mjs wall` | CIs through 0; spiking goal map `0.0 pp` |
-| memory section (ours and local-rule CMM) vs their records | `node site/test/memory.mjs` | `memory ok`; trained rooms `0.0 pp` |
-| frozen agents vs their records | `node site/test/frozen.mjs REF.json` (`{arm: {seed: successes/30}}`) | CI through 0 |
-| never-seen rooms leak nothing | `node site/test/leakage.mjs` | cue rows identical (`0.00e+0`) |
-| path length, move budget | `node site/test/efficiency.mjs` | `… 14 (budget 45)` |
-| why agents loop (stage-8 diagnosis) | `node site/test/loops.mjs` | trapped %, bumps per kind |
-| the page in a browser | `node site/test/browser.mjs http://localhost:8000/` | `errors: []` |
-| the page on a phone (390 px), *Your turn* by taps | `node site/test/mobile.mjs http://localhost:8000/` | `overflowing elements: []`, `"success":true` |
+| browser = Python: one episode, 64 learning steps | `bun site/test/parity.mjs` | `parity ok` (≤ 3e-6) |
+| 100 reference episodes, step by step | `python tools/golden_many.py && bun site/test/parity_many.mjs` | `parity_many ok` |
+| learned agents vs their records | `bun site/test/learned.mjs` | CIs through 0; stages 7–8 `0.0 pp` |
+| wall-penalty agents and the spiking goal map vs their records | `bun site/test/learned.mjs wall` | CIs through 0; spiking goal map `0.0 pp` |
+| memory section (ours and local-rule CMM) vs their records | `bun site/test/memory.mjs` | `memory ok`; trained rooms `0.0 pp` |
+| thinking section: browser readout vs the Python record | `bun site/test/platonic.mjs` | `20000/20000`, `platonic ok` |
+| fly section: recordings whole, bars = their dots = runs solved | `bun site/test/fly.mjs` | `fly data ok` |
+| medicine section: live damage demo vs the registered records | `bun site/test/lesion.mjs` | `damage demo ok` |
+| medicine section in a browser, desktop and phone | `bun site/test/lesion_browser.mjs http://localhost:8000/` | `medicine section live ok` |
+| biology section and medicine pictures vs the records | `bun site/test/bio.mjs` | `bio ok` |
+| real-brain section vs the registered analysis, with the failed prediction | `bun site/test/brain.mjs` | `brain ok` |
+| map-damage study: rerun and score | `bun tools/lesion_study.mjs test`, then `python tools/lesion_analysis.py` | P1–P4 `True` |
+| frozen agents vs their records | `bun site/test/frozen.mjs REF.json` (`{arm: {seed: successes/30}}`) | CI through 0 |
+| never-seen rooms leak nothing | `bun site/test/leakage.mjs` | cue rows identical (`0.00e+0`) |
+| path length, move budget | `bun site/test/efficiency.mjs` | `… 14 (budget 45)` |
+| why agents loop (stage-8 diagnosis) | `bun site/test/loops.mjs` | trapped %, bumps per kind |
+| the page in a browser | `bun site/test/browser.mjs http://localhost:8000/` | `errors: []` |
+| fly section in a browser: video, eyes, wall neurons in step | `bun site/test/fly_browser.mjs http://localhost:8000/` | `fly section live ok` |
+| the page on a phone (390 px), *Your turn* by taps | `bun site/test/mobile.mjs http://localhost:8000/` | `overflowing elements: []`, `"success":true` |
 
 `tests.yml` runs the CPU checks on every push; `pages.yml` builds `site/` into the `gh-pages` branch that GitHub Pages serves.
 

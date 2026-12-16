@@ -1,7 +1,7 @@
 // Loop diagnosis (stage-8 study, 2026-11-08): why do the bio-plausible agents sometimes loop in new scenarios? Replays the page's step-exact port of the paper's agents
 // (stage-7 goal map, stage-3 mushroom-body circuit, PPO) through the 30-trial probe in trained and never-seen rooms, moved and
 // familiar goals, and decomposes every decision into habit (prior + KC + place synapses) and goal-map drive.
-//   node site/test/loops.mjs [kinds=bl8,bl7,bl3,ppo] [seeds=1000,1001,1002,1003,1004]
+//   bun site/test/loops.mjs [kinds=bl8,bl7,bl3,ppo] [seeds=1000,1001,1002,1003,1004]
 import { readFileSync } from "node:fs";
 const SITE = new URL("../", import.meta.url).href;
 const { Env, Prior, Circuit, stage7, prepare, rng, pick, softmax, bfs, MOVES } = await import(SITE + "js/sim.js");

@@ -10,9 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: node site/test/parity.mjs              # JS vs Python: views, belief, logits, circuit synapses
-      - run: node site/test/efficiency.mjs          # path lengths and the 45-move budget
-      - run: node site/test/leakage.mjs             # never-seen rooms share no layout information with training
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.3.9 }
+      - run: bun site/test/parity.mjs              # JS vs Python: views, belief, logits, circuit synapses
+      - run: bun site/test/platonic.mjs            # Platonic readout: browser = Python record, step by step
+      - run: bun site/test/fly.mjs                 # fly section: recordings whole, charted numbers consistent
+      - run: bun site/test/bio.mjs                 # biology section: lit cells recomputed from the shipped circuit
+      - run: bun site/test/brain.mjs               # real-brain section: numbers equal the registered analysis
+      - run: bun site/test/lesion.mjs              # medicine section: the live damage demo equals the registered records
+      - run: bun site/test/efficiency.mjs          # path lengths and the 45-move budget
+      - run: bun site/test/leakage.mjs             # never-seen rooms share no layout information with training
       - run: python3 tools/check_readme_numbers.py  # README <-> records <-> paper

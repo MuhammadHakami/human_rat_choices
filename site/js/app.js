@@ -6,6 +6,11 @@ import { bars, lines, scatter, heat, mean, minibars, geomap, dotpanels } from ".
 import { $, h, sel, segment } from "./dom.js";
 import { playYourself } from "./you.js";
 import { memorySection } from "./memory.js";
+import { medicineSection } from "./medicine.js";
+import { biologySection } from "./biology.js";
+import { brainSection } from "./brain.js";
+import { thinkingSection } from "./thinking.js";
+import { flySection } from "./fly.js";
 
 const REPO = "MuhammadHakami/human_rat_choices";                                       // set to the GitHub owner/repository
 const LINKS = { paper: "paper/vision4neuro_camera.pdf", supp: "paper/vision4neuro_camera_supp.pdf", code: `https://github.com/${REPO}`,
@@ -511,8 +516,8 @@ function results() {
 
 // ---------------- boot ----------------
 (async () => {
-  const [E, C, R, A, W, MEM] = await Promise.all([get("env.json"), get("circuits.json"), get("results.json"), get("animals.json"), get("wall.json").catch(() => null), get("memory.json").catch(() => null)]);   // wall.json is optional
-  D.W = W; D.M = MEM;
+  const [E, C, R, A, W, MEM, PL, LV, LVS, FLY, LES, BIO, BRN] = await Promise.all([get("env.json"), get("circuits.json"), get("results.json"), get("animals.json"), get("wall.json").catch(() => null), get("memory.json").catch(() => null), get("platonic/platonic.json").catch(() => null), get("levels.json").catch(() => null), get("levels_subspaces.json").catch(() => null), get("fly/fly.json").catch(() => null), get("lesion.json").catch(() => null), get("bio.json").catch(() => null), get("brain.json").catch(() => null)]);   // wall.json is optional
+  D.W = W; D.M = MEM; D.P = PL; D.LV = LV; D.LVS = LVS;
   Object.assign(D, { E: prepare(E), C, R, A });
   results(); animals();
   tiles(); proofList();
@@ -525,6 +530,11 @@ function results() {
     ref: (room, goal) => ["human_bc", "bl7@human_bc", "ppo@human_bc"].map(k => `${INFO(k).short} ${paperRef(k, room, goal).replace(/^paper: /, "").replace(/ \(.*$/, "") || "–"}`).join(" · "),
     watch: ep => { play.trial++; play.applyEpisode({ seed: play.s.seed, cfg: ep.cfg, goal: ep.cond, start: ep.start, rot: ep.rot }); play.reset(); location.hash = "play"; } });
   const memory = MEM ? memorySection(D, get) : null; if (memory) memory.reset(); else $("memory")?.remove();
-  window.__arenas = { hero, play, you, memory };                              // test handle (site/test/browser.mjs, mobile.mjs)
+  const thinking = PL ? thinkingSection(D, get) : null; if (thinking) thinking.reset(); else $("platonic")?.remove();
+  const fly = FLY ? flySection(FLY, get) : null; if (!fly) $("fly")?.remove();
+  const medicine = LES && W ? medicineSection(D, LES, get) : null; if (!medicine) $("medicine")?.remove();
+  if (BIO) biologySection(BIO); else $("biology")?.remove();
+  if (BRN) brainSection(BRN); else $("brain")?.remove();
+  window.__arenas = { hero, play, you, memory, thinking, fly, medicine };                              // test handle (site/test/browser.mjs, mobile.mjs)
   const refitLab = learningLab(play); addEventListener("resize", () => requestAnimationFrame(refitLab)); reveal();
 })().catch(e => { console.error(e); document.body.insertAdjacentHTML("afterbegin", `<p style="padding:12px;background:#c0392b;color:#fff">Could not load the page data: ${e.message}</p>`); });

@@ -1,4 +1,4 @@
-// Path efficiency audit (stage-8 study, 2026-11-08): node site/test/efficiency.mjs
+// Path efficiency audit (stage-8 study, 2026-11-08): bun site/test/efficiency.mjs
 // Path efficiency of the goal maps in never-seen rooms: decisions / shortest path, bumps, and the 45-move budget vs the longest shortest path.
 import { readFileSync } from "node:fs";
 const S = new URL("../", import.meta.url).href;

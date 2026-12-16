@@ -11,7 +11,7 @@
 </head>
 <body>
 <nav class="top"><a href="#top" class="brand"><span class="dot h"></span><span class="dot r"></span>Same States, Different Choices</a>
-  <span class="navlinks"><a href="#play">Play</a><a href="#you">Your turn</a><a href="#architecture">Model</a><a href="#memory">Memory</a><a href="#learn">Learn &amp; forget</a><a href="#animals">Humans vs rats</a><a href="#results">Evidence</a><a href="#review">Review</a><a href="#cite">Cite</a></span></nav>
+  <span class="navlinks"><a href="#play">Play</a><a href="#you">Your turn</a><a href="#architecture">Model</a><a href="#memory">Memory</a><a href="#platonic">Thinking</a><a href="#brain">Brains</a><a href="#fly">Fly</a><a href="#biology">Biology</a><a href="#medicine">Medicine</a><a href="#learn">Learn &amp; forget</a><a href="#animals">Humans vs rats</a><a href="#results">Evidence</a><a href="#review">Review</a><a href="#cite">Cite</a></span></nav>
 
 <header id="top" class="hero">
   <div class="hero-in">
@@ -75,6 +75,90 @@
       Development study, not a registered test; the original CMM, trained end to end by backpropagation through time, was not run.</figcaption></div>
 </section>
 
+<section id="platonic">
+  <div class="sec-head"><h2>What each agent is thinking</h2><p>Each agent's inner state, read in words. One linear map per agent, fitted on 100 moments, carries the state into the text space of the
+    <a href="https://github.com/galilai-group/platonic-reasoning" target="_blank" rel="noopener">Platonic JEPA</a>, a language encoder that never saw these agents; the nearest descriptions are its thoughts.</p></div>
+  <div class="controls" id="pl-controls"></div>
+  <p class="note" id="pl-cap"></p>
+  <div class="pllanes" id="pl-lanes"></div>
+  <p class="note plkey"><i class="k fill"></i> read from inside <i class="k true"></i> true <i class="k pol"></i> the policy <i class="k made"></i> the move made <span class="hit">green</span> / <span class="miss">red</span>: read right / wrong</p>
+  <div class="controls"><span class="seg" id="pl-int"></span></div>
+  <p class="note">Erase one level from every agent's hidden layer, or silence the circuit's memory, and watch the same episode again. Click the circuit's room to move its memory of the goal.</p>
+  <h3 class="lvh">Readable is not the same as used</h3>
+  <div id="lv-matrix" class="chartbox"></div>
+  <p class="note"><b>readable</b>: the Platonic readout, points above the best guess. <b>used</b>: erasing that level, harm beyond 20 matched random subspaces. Filled: above zero beyond the 95% CI. Never-seen rooms, moved goal, 5 seeds.</p>
+  <div class="lvtwo"><figure><div id="lv-steer" class="chartbox"></div><figcaption><b>Where the goal lives.</b> Reach a new goal. <i>memory</i>: the circuit's goal map moved there. <i>steer</i>: a network's hidden layer pushed along its L4 forecast. <i>random</i>: an equal push in a random direction.</figcaption></figure>
+    <figure><div id="lv-time" class="chartbox"></div><figcaption><b>What history does.</b> Change when the agent keeps nothing but the current view.</figcaption></figure></div>
+  <p class="note">Pre-registered (Yang &amp; Liu 2026 four-level design). Held: the circuit's goal lives in its memory, not its hidden layer. Failed: wall erasure in networks, network steering, amnesia sparing walls. Development analysis.</p>
+</section>
+<section id="brain">
+  <div class="sec-head"><h2>Checked against real brains</h2><p>Recordings from rats on a real track and from patients in virtual towns. Our agents retrace the same steps, then we compare.</p></div>
+  <h3 class="lvh">One reader, two minds</h3>
+  <p class="note">The reader from the section above, unchanged. It learns from 100 labelled moments, then puts a rat's brain cells into words on trips it never saw.</p>
+  <div class="brlive"><figure><div id="br-track"></div><figcaption id="br-step"></figcaption></figure>
+    <figure><div id="br-cells"></div><figcaption>35 cells in the rat's hippocampus</figcaption></figure>
+    <div class="brsay"><b>The rat's cells say</b><div id="br-rat"></div><b>Our circuit says</b><div id="br-cir"></div></div>
+    <figure><div id="br-read"></div><figcaption>Read right, 7 rats, unseen trips</figcaption></figure></div>
+  <div class="controls"><button class="btn ghost" id="br-play">pause</button><button class="btn ghost" id="br-back">step</button><button class="btn ghost" id="br-next">next trip</button></div>
+  <h3 class="lvh">Each one draws the track</h3>
+  <p class="note">We keep only how alike any two places look to each system, and from that alone predict where each of the 17 spots is. The rats' cells get the track back. So does our place map. The habit cells and the network trained on human choices do not. Averages over 7 rats and 30 trained copies of each network. Score: 1 is perfect, 0 is no better than the middle of the track.</p>
+  <div id="br-draw" class="brdraw"></div>
+  <h3 class="lvh">The borrowed part is the part that looks like a hippocampus</h3>
+  <div id="br-sim" class="brsim"></div>
+  <p class="note">Each small dot is one rat or one patient, bars are 95% intervals. The place map beats the habit cells in both species, by 0.39 in rats and 0.11 in people. In rats an untrained network comes close enough to tie, so a match alone is not proof of a good model. We built the place map by hand from what is known about place cells.</p>
+  <p class="note">Written down before the run on 7 rats and 11 patients, after a trial on one other rat. Seven of eight predictions held. The failed one was a main one: we expected the rat's next turn to be readable and our circuit's to stay at chance. The rat read 55%, the circuit 52%, too close to call. The patients' recordings could not be read in words. Recordings: <a href="https://dandiarchive.org/dandiset/000978" target="_blank" rel="noopener">Shin and Jadhav</a> and <a href="https://zenodo.org/records/8058006" target="_blank" rel="noopener">Seger, Lega and Ekstrom</a>, both CC BY 4.0.</p>
+</section>
+<section id="fly">
+  <div class="sec-head"><h2>A scanned fly in ARC-AGI-3</h2><p>The body is <a href="https://doi.org/10.1038/s41592-024-02497-y" target="_blank" rel="noopener">NeuroMechFly</a>, built from a scan of a real fly.
+    Its odour memory is the mushroom body as wired in the <a href="https://flywire.ai" target="_blank" rel="noopener">FlyWire</a> brain scan. The worlds are
+    <a href="https://arcprize.org/arc-agi/3" target="_blank" rel="noopener">ARC-AGI-3</a> levels built in 3-D physics. It gets no map: <b>spiking neurons behind its own compound eyes</b> tell it where the walls are.</p></div>
+  <div class="controls" id="fly-controls"></div>
+  <p class="note" id="fly-cap"></p>
+  <div class="flystage" id="fly-stage">
+    <figure><canvas id="fly-arc"></canvas><figcaption>the level in ARC-AGI-3</figcaption></figure>
+    <figure><canvas id="fly-over"></canvas><figcaption>the same level in 3-D, from above: its path</figcaption></figure>
+    <figure class="wide"><video id="fly-video" muted playsinline loop preload="metadata"></video><figcaption>the fly walking it (MuJoCo physics, recorded)</figcaption></figure>
+    <figure><canvas id="fly-zoom"></canvas><figcaption>wall neurons: <b style="color:#c0392b">wall</b> / <b style="color:#0e7a63">open</b></figcaption></figure>
+  </div>
+  <div class="flysense">
+    <figure><canvas id="fly-eyes"></canvas><figcaption>what its eyes see · orange rings: OFF spikes · arrows: optic flow · circle: looming</figcaption></figure>
+    <figure><canvas id="fly-mb"></canvas><figcaption>smell to action</figcaption></figure>
+  </div>
+  <figure class="flytime"><canvas id="fly-time"></canvas><figcaption>The whole episode. Red: a wall neuron fires (pale: no wall was there). Grey line: a wall it missed. Click to jump.</figcaption></figure>
+  <h3 class="lvh" id="fly-h">Measured on ARC-AGI-3 levels its eyes never trained on</h3>
+  <div class="flyres"><figure><div id="fly-chart" class="chartbox"></div><figcaption><b>Solved.</b> Three flies that differ in one thing: how they know where the walls are.</figcaption></figure>
+    <figure><div id="fly-chart2" class="chartbox"></div><figcaption id="fly-c2"><b>Thin plume.</b> Odour reaches it less than half as often.</figcaption></figure>
+    <figure><div id="fly-chart3" class="chartbox"></div><figcaption id="fly-c3"><b>What seeing changes.</b> How often it heads for a wall.</figcaption></figure></div>
+  <div class="flyres two"><figure><div id="fly-chart4" class="chartbox"></div><figcaption id="fly-c4"><b>Where it fails.</b> Seven layouts with the goal six plume lengths away and an aversive odour in between, against the best of 13 trained controllers steering by the same odour.</figcaption></figure>
+    <figure><div id="fly-llm"></div><figcaption><b>Against a language model.</b> A Claude Sonnet agent harness was given three of these levels. * the fly's wall neurons were fitted on this level.</figcaption></figure></div>
+  <p class="note" id="fly-note"></p>
+</section>
+<section id="biology">
+  <div class="sec-head"><h2>What each brain part adds</h2><p>Add one part at a time. In the red steps, learning is local: a synapse uses its own two cells and a shared dopamine signal.</p></div>
+  <div id="bio-ladder" class="bioladder"></div>
+  <p class="note">Average of four tests, shown as four small bars: new and old goal, trained and never-seen room. 90 runs per step. The parts work together: the place map without its within-trial memory falls to 8% for the new goal in an unseen room. The visual front end was trained by imitation with backpropagation, then frozen, for every step. The last step was also trained with a small penalty for bumping walls. With that same penalty, one spike per cell does as well as graded activity.</p>
+  <div id="life"><h3 class="lvh">One life, eight goals</h3>
+  <p class="note" id="life-cap">The goal moves seven times and nobody tells the learner. Then each is asked for all eight. Coloured paths arrive, grey never do. This is one life, the one closest to the average.</p>
+  <div id="life-rooms"></div>
+  <div class="mdtwo"><figure><div id="life-chart"></div><figcaption>Share of all goals so far still reached, after each new goal. 24 lives in 8 rooms, 95% bands.</figcaption></figure><figure><div class="lfread"><div><b style="color:#c8402f">81% against 34%</b>of all eight goals, brain-like circuit against PPO with replay. The gap is 46.5 points, 95% interval 41 to 52.</div><div><b>Curiosity finds them</b>The map alone stalls on goals far from its memories. A novelty signal that fades with familiarity, as dopamine does, lifts new goals by 33 points. We added it after pilot runs and before this test.</div><div><b>It does not learn faster with age</b>Goals 6 to 8 took about 545 moves longer than goals 2 to 4, and it still forgets: 78% of old goals remain. We tested for faster learning, and it went the other way.</div></div></figure></div></div>
+</section>
+<section id="medicine">
+  <div class="sec-head"><h2>What medicine can use</h2><p>Damage the map and watch the agent get lost. Nothing is retrained; only a share of its cells falls silent.</p></div>
+  <div class="controls"><label class="mdslide">Cells silenced <input type="range" id="md-share" min="0" max="100" step="5" value="20"> <b id="md-pct">20%</b></label><span class="seg" id="md-part"></span>
+    <button class="btn ghost" id="md-new">other cells</button><button class="btn ghost" id="md-next">next room</button></div>
+  <div class="mdtwo"><figure><canvas id="md-room"></canvas><figcaption><i class="mdk a"></i> arrives <i class="mdk b"></i> never arrives <i class="mdk c"></i> silent map cell. <span id="md-cap"></span></figcaption></figure>
+    <figure><div class="mdnums"><div><b id="md-goals"></b>trials reach the goal</div><div><b id="md-back"></b>of moves step back</div></div><div id="md-curve" class="chartbox"></div>
+      <figcaption><b style="color:#c8402f">Map damaged</b>, <b>habit damaged</b> (grey). All 12 test agents, 95% intervals. Predictions were written down before the run and all four held: at 5% loss the agents already step back more, while goals fall 4 points. Losing every habit cell costs no goals.</figcaption></figure></div>
+  <h3 class="lvh">Five places it could help</h3>
+  <div class="mdcards">
+    <div class="mdcard"><div class="mdp" id="mdp-0"></div><i>Memory clinics</i><h3>Getting lost can be an early sign</h3><p>In 71 healthy adults, larger VR path-integration errors at the start went with faster thinning of cortex a year later (<a href="https://doi.org/10.1186/s13195-026-02056-x" target="_blank" rel="noopener">Kawabata 2026</a>). In people who worry about their memory, the error behaves like a leaking memory (<a href="https://doi.org/10.1126/sciadv.adw6404" target="_blank" rel="noopener">Segen 2025</a>).</p><p class="ours"><b>Here:</b> One measure, steps back, read the same way in people, rats and models.</p></div>
+    <div class="mdcard"><div class="mdp" id="mdp-1"></div><i>Animal models</i><h3>Which rat result will hold in a patient?</h3><p>Alzheimer mice and patients showed similar deficits in matched water mazes (<a href="https://doi.org/10.1172/jci78464" target="_blank" rel="noopener">Possin 2016</a>). In a rat copy of a human path-integration test, Alzheimer-model rats performed like healthy ones (<a href="https://doi.org/10.1002/hipo.70090" target="_blank" rel="noopener">Duncan 2026</a>).</p><p class="ours"><b>Here:</b> Same mazes, same learner: people&rsquo;s choices transferred, rats&rsquo; did not. Test the species before trusting it.</p></div>
+    <div class="mdcard"><div class="mdp" id="mdp-2"></div><i>Learning from clinicians</i><h3>Copy the expert, or just the case?</h3><p>A robot that learned from demonstrations did a gallbladder step on 8 of 8 organs outside the body (<a href="https://doi.org/10.1126/scirobotics.adt5254" target="_blank" rel="noopener">Kim 2025</a>). Treatment models can also copy harmful habits that standard scores miss (<a href="https://arxiv.org/abs/2608.11410" target="_blank" rel="noopener">2026 preprint</a>).</p><p class="ours"><b>Here:</b> Keep the cases, replace the decisions. What is left is what the expert taught.</p></div>
+    <div class="mdcard"><div class="mdp" id="mdp-3"></div><i>Implants and wearables</i><h3>Learn the patient, keep the old skill</h3><p>Spiking chips detect seizures from EEG (<a href="https://doi.org/10.1038/s41598-025-99272-6" target="_blank" rel="noopener">Bartels 2025</a>), and some adapt to one patient on the chip (<a href="https://doi.org/10.1101/2025.09.22.25336341" target="_blank" rel="noopener">2025 preprint</a>). The <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/marketing-submission-recommendations-predetermined-change-control-plan-artificial-intelligence" target="_blank" rel="noopener">FDA guidance</a> asks makers to plan and test each update.</p><p class="ours"><b>Here:</b> Local rules and one spike per cell: 99% reach a new goal and 99% still reach the old one. PPO: 55% and 28%.</p></div>
+    <div class="mdcard"><div class="mdp" id="mdp-4"></div><i>Fewer animals</i><h3>A body in silico</h3><p>In March 2026 the FDA drafted <a href="https://www.fda.gov/news-events/press-announcements/fda-releases-draft-guidance-alternatives-animal-testing-drug-development" target="_blank" rel="noopener">guidance on validating alternatives</a> to animal tests. Fly eyes already serve to screen genes that change Alzheimer protein damage (<a href="https://doi.org/10.1093/g3journal/jkad132" target="_blank" rel="noopener">Yang 2023</a>).</p><p class="ours"><b>Here:</b> A scanned fly that finds walls with its own simulated eyes. A test body, not yet a disease model.</p></div>
+  </div>
+  <p class="note"><b>What this is not.</b> The damage is done to a model, not seen in patients, and nothing here diagnoses anyone. Cells are silenced at random, which is not how Alzheimer&rsquo;s disease spreads: in <a href="https://doi.org/10.1038/s41467-022-28551-x" target="_blank" rel="noopener">one early mouse model</a> grid cells failed first and place cells held. <a href="https://doi.org/10.1038/297681a0" target="_blank" rel="noopener">Rats with hippocampal damage</a> do lose place navigation. People were in VR and rats in a real maze. We have not measured energy on a chip.</p>
+</section>
 <section id="learn">
   <div class="sec-head"><h2>Learn &amp; forget</h2><p>The goal moves. The mushroom-body circuit learns it with <b>local plasticity only</b>, with and without the
     <b class="g">latent-cause gate</b>. Watch what happens to the old goal.</p></div>

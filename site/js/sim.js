@@ -169,7 +169,7 @@ export class Prior {                                                  // frozen 
     const h1 = new Float32Array(64), h = new Float32Array(64);
     for (let j = 0; j < 64; j++) { let s = this.b1[j]; for (let i = 0; i < 252; i++) s += this.W1[j * 252 + i] * x[i]; h1[j] = Math.tanh(s); }
     for (let j = 0; j < 64; j++) { let s = this.b2[j]; for (let i = 0; i < 64; i++) s += this.W2[j * 64 + i] * h1[i]; h[j] = Math.tanh(s); }
-    return { h1, h };
+    return { h1, h: this.hook ? this.hook(h) : h };                    // hook: a live intervention on the hidden layer (thinking.js); none by default
   }
   heads(h) {
     const lg = new Float64Array(4); let v = this.bv[0];

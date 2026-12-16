@@ -1,5 +1,5 @@
 // The learned agents the page shows (PPO, the stage-3 brain circuit and the stage-7 goal map after learning the moved goal) against the paper's
-// recorded probes (moved goal, trained room, 30 trials):  node site/test/learned.mjs
+// recorded probes (moved goal, trained room, 30 trials):  bun site/test/learned.mjs
 import { readFileSync } from "node:fs";
 import { Prior, Circuit, stage7, prepare } from "../js/sim.js";
 import { probe, frozenAgent, circuitAgent } from "../js/protocol.js";

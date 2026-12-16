@@ -1,5 +1,5 @@
 // Memory section in headless Chrome: both lanes decide live, episodes loop, no page errors.
-//   python -m http.server -d site 8792 &  node site/test/memory_browser.mjs http://127.0.0.1:8792/ OUT_DIR
+//   bun tools/serve.ts site 8792 &  bun site/test/memory_browser.mjs http://127.0.0.1:8792/ OUT_DIR
 import { spawn } from "node:child_process";
 import { writeFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";

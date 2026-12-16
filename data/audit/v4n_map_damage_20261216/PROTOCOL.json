@@ -1,0 +1,26 @@
+{
+ "registered_utc": "2026-12-16T17:10:25Z",
+ "question": "If the circuit's place map loses cells, with nothing retrained, does getting lost show first as steps back, and is it specific to the map?",
+ "scope": "A model experiment. No patients, no animals, no disease mechanism; random silencing of map cells is a stand-in for cell loss, not a model of Alzheimer's disease.",
+ "pilot": "seed 1000 (3 agents), seen before registration, excluded from the test",
+ "test": "shipped spiking goal-map agents, seeds 1001-1004 x 3 priors = 12 agents; trained and unseen room, old and new goal, 30 trials each; shares 0-100%; 5 random damage draws per share (1 at 0% and 100%); CPU",
+ "measures": {
+  "goals": "trials that reach the goal, % (mean over the four probes and draws, per agent)",
+  "steps_back": "moves onto a cell already visited in the trial / all real moves (wall bumps removed), %, as measured in the 18 people and 9 rats"
+ },
+ "unit": "agent (n = 12), paired with its own intact run, mean and 95% t interval; sensitivity: the four seed means (n = 4)",
+ "predictions": {
+  "P1": "map 100% lost: goals fall by at least 50 points, interval excludes 0",
+  "P2": "habit 100% lost: goals fall by less than 10 points (upper end of the interval)",
+  "P3": "map 5% lost: steps back rise (interval above 0) while goals fall by less than 5 points on average",
+  "P4": "at 20, 30, 40, 60 and 80% lost: steps back higher with map damage than with habit damage, every interval above 0"
+ },
+ "sha256": {
+  "tools/lesion_study.mjs": "f3dc86d5963807a3879e39013b02341e69cf3b27d7dc47e259349512b7d505b5",
+  "site/js/lesion.js": "2f4f6b348187b3f71a801fda7a0c8ae7ee5aae378c1f24afb2ba43de5b2c19ef",
+  "site/js/sim.js": "0803996cf9b9288ac2b0dc6c42fa1253efe0d8c0bc6b4b0da603c9336bd95334",
+  "site/js/protocol.js": "31c5749214b40376871f134ab582f938f13bd0095e45243de6ee857c28f116e0",
+  "site/data/wall.json": "70d6e9c8334fc7e9da18e2edfbeed6c968b293e9c8f70aadc73b465fe2b683ff"
+ },
+ "pilot_sha256": "20533933d7b1dac3d544a9cf6f45f91c00732216db98248d2c8756e9c34a7c06"
+}

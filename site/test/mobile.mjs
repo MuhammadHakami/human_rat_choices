@@ -1,5 +1,5 @@
 // The page at phone width (390 x 844) in headless Chrome: no horizontal overflow, and "Your turn" is playable by taps.
-//   bash tools/build_site.sh && python -m http.server -d _site 8791 &  node site/test/mobile.mjs http://127.0.0.1:8791/ OUT_DIR
+//   bash tools/build_site.sh && bun tools/serve.ts _site 8791 &  bun site/test/mobile.mjs http://127.0.0.1:8791/ OUT_DIR
 import { spawn } from "node:child_process";
 import { writeFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";

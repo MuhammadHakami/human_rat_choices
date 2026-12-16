@@ -1,0 +1,12 @@
+// The brain section against the registered analysis: every number shown, the example chosen by rule, and the failed prediction stated.  bun site/test/brain.mjs
+import { readFileSync } from "node:fs"; import assert from "node:assert"; import { armOf, drawing, truth } from "../js/brain.js";
+const J = f => JSON.parse(readFileSync(new URL(f, import.meta.url))), B = J("../data/brain.json"), A = J("../../data/audit/v4n_brain_geometry_20261216/analysis.json"), html = readFileSync(new URL("../index.html", import.meta.url), "utf8"), near = (a, b) => assert(Math.abs(a - b) < 6e-4, `${a} ${b}`);
+for (const b of ["CA1", "PFC", "hippocampus"]) for (const [s, d] of Object.entries(B.sim[b].systems)) { near(d.ci[0], A[`${b}/rho/${s}`].mean); near(d.gap[1], A[`${b}/map-minus/${s}`].lo); assert.equal(d.each.length, b === "hippocampus" ? 11 : 7); }
+for (const a of ["arm", "heading", "well", "turn"]) for (const s of ["CA1", "circuit"]) near(B.read.rat[s][a][0], A[`rat/read/${s}/${a}`].mean);
+assert.equal(A.verdicts.P2, false); assert.equal(Object.values(A.verdicts).filter(Boolean).length, 7); assert(html.includes("Seven of eight predictions held"));
+assert(html.includes(`by ${A["CA1/map-minus/Kenyon cells"].mean.toFixed(2)} in rats and ${A["hippocampus/map-minus/Kenyon cells"].mean.toFixed(2)} in people`)); assert(html.includes(`The rat read ${A["rat/read/CA1/turn"].mean.toFixed(0)}%, the circuit ${A["rat/read/circuit/turn"].mean.toFixed(0)}%`));
+assert(A["CA1/map-minus/untrained"].lo < 0 && html.includes("an untrained network comes close enough to tie"));
+const by = {}; for (const r of B.rats) (by[r.id.split("_")[0]] ??= []).push(r.r2); const m = Object.entries(by).map(([k, v]) => [k, v.reduce((a, b) => a + b) / v.length]).sort((a, b) => a[1] - b[1]); assert.equal(m.length, 7); assert.equal(m[3][0], B.example.id);
+for (const T of B.trips) { const n = T.cell.length; for (const w of ["CA1", "circuit", "truth"]) for (const a of ["arm", "heading", "well"]) assert.equal(T[w][a].length, n); assert.deepEqual(T.truth.arm, T.cell.map(armOf)); assert(T.act.every(v => v.length === B.example.units)); }
+assert(B.group.CA1.r2 > .8 && B.group["place map"].r2 > .8 && B.group["Kenyon cells"].r2 < .1 && B.group["human-trained"].r2 < 0); assert.equal(B.example.keys.length, 17); assert(drawing(B.example.keys, truth(B.example.keys), "t").includes("<circle"));
+console.log("brain ok: 7 rats, 11 patients, example", B.example.id, B.trips.length, "trips");

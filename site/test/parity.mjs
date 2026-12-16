@@ -1,5 +1,5 @@
 // Checks site/js/sim.js against the Python reference traces in site/data/golden.json (written by tools/build_site_data.py).
-//   node site/test/parity.mjs
+//   bun site/test/parity.mjs
 import { readFileSync } from "node:fs";
 import { Env, Prior, Circuit, prepare } from "../js/sim.js";
 
