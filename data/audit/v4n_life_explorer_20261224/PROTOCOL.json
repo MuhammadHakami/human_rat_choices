@@ -1,0 +1,27 @@
+{
+ "registered_utc": "2026-12-24T12:42:43Z",
+ "question": "In the registered life study later goals took 1.4 times longer. With the explorer, what makes a goal slower to find with age, and does learning how much to trust old places remove it?",
+ "pilot": "agent human_bc_wall 1000 only (pilot_*.txt). A first version had two flaws that made the first goals slow and so faked a large speed-up with age (348 to 53 moves): the search never started with an empty map, and places found empty were checked again on every try. Both were fixed before this protocol. Corrected pilot, moves to find goals 1 to 8: room 51 72 61 80 97 135 204 185; room+trust 51 72 61 60 47 72 54 58; explorer 50 74 74 100 116 98 156 141",
+ "test": "the 14 other agents, 15 rooms each that they did not learn in, 2 lives per room, 8 goals per life; the same rooms, goals and random numbers in all arms",
+ "arms": [
+  "explorer",
+  "room",
+  "room+trust"
+ ],
+ "unit": "agent; 95% t interval over 14 agents",
+ "measures": "early = mean moves until found, goals 2 to 4; late = goals 6 to 8 (the life study's contrast); recall = each of the eight goals asked again at the end, 6 tries of 45 moves, old places first",
+ "predictions": {
+  "P1": "PRIMARY: (late minus early) is smaller with trust than without (room+trust minus room): interval below 0",
+  "P2": "without trust later goals are slower: room, late minus early, interval above 0",
+  "P3": "with trust the slowdown is gone: late over early, upper bound below 1.15",
+  "P4": "recall is not paid for it: room+trust minus room, lower bound above -5 points"
+ },
+ "not_claimed": "that it learns faster with age: goals are placed at random, so nothing about the next goal can be learned from the last",
+ "sha256": {
+  "tools/life_explorer.mjs": "b8e6ac41b20e1fc3151ec18aad7be23c864c87aa2b95381f34f330ac2040e554",
+  "tools/life_explorer.py": "e847151f5908910a2959bed9170d112c979914cbe825753132e8ce52bfd95f6e",
+  "site/js/sim.js": "0803996cf9b9288ac2b0dc6c42fa1253efe0d8c0bc6b4b0da603c9336bd95334",
+  "site/js/protocol.js": "31c5749214b40376871f134ab582f938f13bd0095e45243de6ee857c28f116e0",
+  "site/data/wall.json": "70d6e9c8334fc7e9da18e2edfbeed6c968b293e9c8f70aadc73b465fe2b683ff"
+ }
+}

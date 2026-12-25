@@ -1,5 +1,5 @@
 // The page at phone width (390 x 844) in headless Chrome: no horizontal overflow, and "Your turn" is playable by taps.
-//   bash tools/build_site.sh && bun tools/serve.ts _site 8791 &  bun site/test/mobile.mjs http://127.0.0.1:8791/ OUT_DIR
+//   bun tools/serve.ts site 8791 &  bun site/test/mobile.mjs http://127.0.0.1:8791/ OUT_DIR      (site, not _site: the test imports js/sim.js, which the built page bundles; #haze is a clipped backdrop)
 import { spawn } from "node:child_process";
 import { writeFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -21,7 +21,7 @@ try {
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });   // headless windows cannot be narrower than 500 px
   await send("Page.navigate", { url }); await sleep(6000);
   console.log("viewport:", await ev(`innerWidth + "x" + innerHeight`), "page width:", await ev(`document.documentElement.scrollWidth`));
-  console.log("overflowing elements:", await ev(`JSON.stringify([...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('.navlinks, pre, select')).slice(0, 8).map(e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : '') + ' ' + Math.round(e.getBoundingClientRect().right)))`));
+  console.log("overflowing elements:", await ev(`JSON.stringify([...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('.navlinks, pre, select, #haze')).slice(0, 8).map(e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : '') + ' ' + Math.round(e.getBoundingClientRect().right)))`));
   await shot("m0_hero", "#top"); await shot("m1_play", "#play");
   console.log("pad buttons ≥ 44 px:", await ev(`[...document.querySelectorAll('.dpad button')].every(b => b.getBoundingClientRect().width >= 44 && b.getBoundingClientRect().height >= 44)`));
   await shot("m2_you", "#you");

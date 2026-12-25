@@ -1,7 +1,7 @@
 // "Checked against real brains": one reader for a rat's CA1 cells and for our circuit, what each system draws when only its geometry is kept,
 // and how alike each one is to recorded hippocampus in rats and people. Data: data/brain.json (tools/build_site_brain.py); checked by site/test/brain.mjs.
 import { $, h, segment } from "./dom.js";
-const ARM = ["#1b6ca8", "#7d3c98", "#f08a12", "#5b5f66"], MAP = "#c8402f", NAME = { CA1: "a rat's CA1 cells", "place map": "our place map", "Kenyon cells": "our habit cells", "human-trained": "human-choice network", PPO: "PPO", untrained: "untrained network", "rat-trained": "rat-choice network", camera: "camera pixels" };
+const ARM = ["#d9a514", "#d77aa0", "#6aa84f", "#5b5f66"], MAP = "#a25ddc", RATS = "#c0392b", NAME = { CA1: "a rat's CA1 cells", "place map": "our place map", "Kenyon cells": "our habit cells", "human-trained": "human-choice network", PPO: "PPO", untrained: "untrained network", "rat-trained": "rat-choice network", camera: "camera pixels" };
 export const armOf = k => Math.floor(k / 10) === 6 ? 3 : k % 10 === 2 ? 0 : k % 10 === 4 ? 1 : 2;
 const svg = (w, hh, s, label) => `<svg viewBox="0 0 ${w} ${hh}" role="img" aria-label="${label}">${s}</svg>`;
 
@@ -32,7 +32,7 @@ export function simChart(S, title, sub, w = 470) {
 function readTable(B) {
   const A = [["arm", "which arm", 25], ["heading", "which way", 25], ["well", "reward near or far", 50]]; let s = "";
   A.forEach(([a, t, ch], i) => { const y = 24 + i * 58; s += `<text x="0" y="${y - 6}" class="ml" style="font-weight:700">${t}</text>`;
-    [["CA1", "rat", MAP], ["circuit", "circuit", "#8c9098"]].forEach(([k, n, c], j) => { const v = B.read.rat[k][a][0]; s += `<rect x="62" y="${y + j * 18}" width="${v * 2.9}" height="14" rx="3" fill="${c}"/><text x="56" y="${y + 11 + j * 18}" text-anchor="end" class="ma">${n}</text><text x="${68 + v * 2.9}" y="${y + 12 + j * 18}" class="ml">${v.toFixed(0)}%</text>`; });
+    [["CA1", "rat", RATS], ["circuit", "circuit", MAP]].forEach(([k, n, c], j) => { const v = B.read.rat[k][a][0]; s += `<rect x="62" y="${y + j * 18}" width="${v * 2.9}" height="14" rx="3" fill="${c}"/><text x="56" y="${y + 11 + j * 18}" text-anchor="end" class="ma">${n}</text><text x="${68 + v * 2.9}" y="${y + 12 + j * 18}" class="ml">${v.toFixed(0)}%</text>`; });
     s += `<line x1="${62 + ch * 2.9}" x2="${62 + ch * 2.9}" y1="${y - 3}" y2="${y + 35}" stroke="#222" stroke-width="1.5" stroke-dasharray="3 3"/>`; });
   $("br-read").innerHTML = svg(400, 200, s + `<text x="62" y="194" class="ma">dashed: chance</text>`, "Share read right, rat cells and circuit");
 }
@@ -41,8 +41,8 @@ function replay(B) {
   const st = { trip: 0, k: 0, play: !matchMedia("(prefers-reduced-motion: reduce)").matches }, P = k => [30 + (k % 10 - 2) * 45, 30 + (Math.floor(k / 10) - 2) * 45], keys = B.example.keys, AT = Object.keys(B.sentences);
   const draw = () => { const T = B.trips[st.trip], k = st.k, [x, y] = P(T.cell[k]); let s = "";
     for (const q of keys) for (const d of [1, 10]) if (keys.includes(q + d) && (d === 10 || Math.floor(q / 10) === 6)) { const a = P(q), b = P(q + d); s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${ARM[Math.floor(q / 10) === 6 ? 3 : armOf(q)]}" stroke-opacity=".28" stroke-width="22" stroke-linecap="round"/>`; }
-    s += `<path d="M${T.cell.slice(0, k + 1).map(c => P(c).join(" ")).join("L")}" fill="none" stroke="${MAP}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="10" fill="${MAP}" stroke="#fff" stroke-width="3"/>`; $("br-track").innerHTML = svg(240, 240, s, "The rat on the track");
-    const n = T.act[k].length, cols = 7; $("br-cells").innerHTML = svg(cols * 26, Math.ceil(n / cols) * 26, T.act[k].map((v, i) => `<circle cx="${(i % cols) * 26 + 13}" cy="${Math.floor(i / cols) * 26 + 13}" r="${4 + v * .85}" fill="${v ? MAP : "var(--line)"}" fill-opacity="${v ? .25 + v / 12 : 1}"/>`).join(""), `${n} CA1 cells, bigger is more active`);
+    s += `<path d="M${T.cell.slice(0, k + 1).map(c => P(c).join(" ")).join("L")}" fill="none" stroke="${RATS}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="10" fill="${MAP}" stroke="#fff" stroke-width="3"/>`; $("br-track").innerHTML = svg(240, 240, s, "The rat on the track");
+    const n = T.act[k].length, cols = 7; $("br-cells").innerHTML = svg(cols * 26, Math.ceil(n / cols) * 26, T.act[k].map((v, i) => `<circle cx="${(i % cols) * 26 + 13}" cy="${Math.floor(i / cols) * 26 + 13}" r="${4 + v * .85}" fill="${v ? RATS : "var(--line)"}" fill-opacity="${v ? .25 + v / 12 : 1}"/>`).join(""), `${n} CA1 cells, bigger is more active`);
     for (const [id, w] of [["br-rat", "CA1"], ["br-cir", "circuit"]]) $(id).replaceChildren(...AT.map(a => { const r = T[w][a][k], ok = r === T.truth[a][k]; return h("div", { class: `brs ${ok ? "ok" : "no"}` }, B.sentences[a][r], h("i", {}, ok ? "✓" : "✗")); }));
     $("br-step").textContent = `trip ${T.trip + 1} of the day · step ${k + 1} of ${T.cell.length}`; };
   const tick = () => { if (!st.play || document.hidden) return; st.k++; if (st.k >= B.trips[st.trip].cell.length) { st.k = 0; st.trip = (st.trip + 1) % B.trips.length; } draw(); };

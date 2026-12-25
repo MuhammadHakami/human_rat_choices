@@ -28,3 +28,6 @@ CLAUDE.local.md
 poster/build/
 # talk intermediates
 talk/build/
+
+# the 80 MB vector poster; poster/poster_flat.pdf is the print copy
+poster/poster.pdf

@@ -1,0 +1,67 @@
+{
+ "registered_utc": "2026-12-24T12:36:04Z",
+ "question": "The shipped agents find 5% of goals four or more cells from every remembered goal. Does one added part, a novelty signal on the same map that takes over when the remembered places prove empty, let them find such goals, without losing the old ones?",
+ "motivation": "data/audit v4n_brainlike8 diagnosis/leakage_after_test.txt (5.3%); a Lean proof that such a search stands on any reachable goal within |S| x unseen places moves (proofs_ml/ProofsML/Explore.lean, explorer_finds) if the agent knows where it is and always climbs",
+ "pilot": {
+  "agent": "human_bc_wall 1000 only",
+  "found_percent_within_1_3_8_tries": {
+   "far": {
+    "shipped": [
+     7.3,
+     14.7,
+     25.3
+    ],
+    "explorer": [
+     30.7,
+     73.3,
+     100.0
+    ],
+    "explorer+wire": [
+     34.7,
+     82.0,
+     100.0
+    ]
+   },
+   "old": {
+    "shipped": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "explorer": [
+     98.0,
+     100.0,
+     100.0
+    ],
+    "explorer+wire": [
+     98.7,
+     100.0,
+     100.0
+    ]
+   }
+  },
+  "tried": "first version: a constant tiny novelty (no effect), then six strengths (0.2 to 0.001; 20 to 37% on the first try, the strongest losing old goals); then this rule, run once, kept as is"
+ },
+ "test": "the 14 other shipped spiking goal-map agents, 15 rooms each that they did not learn in, one far goal and the old goal per room, 10 sequences of up to 8 tries of 45 moves; the goal stays put within a sequence, starts are drawn anew, novelty starts fresh with each sequence; nothing is retrained",
+ "arms": {
+  "shipped": "the stage-8 agent",
+  "explorer": "plus novelty",
+  "explorer+wire": "plus novelty and the registered eye-to-map wire",
+  "ppo": "the same prior's PPO agent"
+ },
+ "unit": "agent, mean over its rooms and sequences; 95% t interval over 14 agents",
+ "predictions": {
+  "P1": "PRIMARY: far goals found within 3 tries, explorer+wire minus shipped: interval above 0, and explorer+wire at 60% or more",
+  "P2": "far goals within 8 tries, explorer+wire: 90% or more",
+  "P3": "old goal on the first try, explorer+wire minus shipped: lower bound above -3 points",
+  "P4": "the eyes help the search: explorer+wire minus explorer, far goals within 3 tries, interval above 0"
+ },
+ "limits": "CPU simulation; rooms are shared between agents; far goals exclude start cells; the place filter is the shipped one, so the agent can be wrong about where it is",
+ "sha256": {
+  "tools/explorer.mjs": "57acc0896720a8386c05d868545ccbb29c0fb2eefa821300666d737222769302",
+  "tools/explorer.py": "633fee7ed47178934875af92fee5d260b324a72f8f1b4c48340f76b73f9475f7",
+  "site/js/sim.js": "0803996cf9b9288ac2b0dc6c42fa1253efe0d8c0bc6b4b0da603c9336bd95334",
+  "site/js/protocol.js": "31c5749214b40376871f134ab582f938f13bd0095e45243de6ee857c28f116e0",
+  "site/data/wall.json": "70d6e9c8334fc7e9da18e2edfbeed6c968b293e9c8f70aadc73b465fe2b683ff"
+ }
+}

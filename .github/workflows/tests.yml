@@ -17,6 +17,7 @@ jobs:
       - run: bun site/test/fly.mjs                 # fly section: recordings whole, charted numbers consistent
       - run: bun site/test/bio.mjs                 # biology section: lit cells recomputed from the shipped circuit
       - run: bun site/test/brain.mjs               # real-brain section: numbers equal the registered analysis
+      - run: bun site/test/layers.mjs              # layer and wire panels: numbers equal the records
       - run: bun site/test/lesion.mjs              # medicine section: the live damage demo equals the registered records
       - run: bun site/test/efficiency.mjs          # path lengths and the 45-move budget
       - run: bun site/test/leakage.mjs             # never-seen rooms share no layout information with training

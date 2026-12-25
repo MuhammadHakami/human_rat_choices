@@ -6,7 +6,7 @@ import { damage, lose, stepsBack } from "./lesion.js";
 import { fit, drawRoom } from "./viz.js";
 import { $, h, segment } from "./dom.js";
 
-const MAP = "#c8402f", HABIT = "#7a7f87", LOST = "#8c9098", SEEDS = [1003, 1001, 1002, 1004], PLACES = [["unseen", "old"], ["trained", "new"], ["unseen", "new"], ["trained", "old"]];
+const MAP = "#a25ddc", HABIT = "#7a7f87", LOST = "#8c9098", SEEDS = [1003, 1001, 1002, 1004], PLACES = [["unseen", "old"], ["trained", "new"], ["unseen", "new"], ["trained", "old"]];
 
 // one condition: three agents (one per prior) x 30 trials; the same seeds as the registered study, so the page reproduces its records
 export async function runDamage(E, C, W, bin, { seed, where, goal, part, share, draw }) {
@@ -40,7 +40,7 @@ export function medicineSection(D, T, get) {
   function draw() {
     if (!last) return; const w = cv.clientWidth; if (!w) return; const g = fit(cv, w, w), c = w / 10, R = last, n = R.eps.length;
     drawRoom(cv, R.room.walkable, {});
-    g.fillStyle = "rgba(118,96,170,.42)"; for (const s of R.gone) if (R.room.walkable[Math.floor(s / 10)][s % 10]) g.fillRect((s % 10) * c, Math.floor(s / 10) * c, c - 1, c - 1);
+    g.fillStyle = "rgba(240,170,60,.55)"; for (const s of R.gone) if (R.room.walkable[Math.floor(s / 10)][s % 10]) g.fillRect((s % 10) * c, Math.floor(s / 10) * c, c - 1, c - 1);
     g.lineWidth = Math.max(1, c * .035); g.lineJoin = "round"; g.globalAlpha = .75;
     [...R.eps.keys()].sort((a, b) => R.eps[a].success - R.eps[b].success).forEach(i => { const e = R.eps[i], dx = ((i * 37 % n) / n - .5) * c * .66, dy = ((i * 61 % n) / n - .5) * c * .66; g.strokeStyle = e.success ? MAP : LOST; g.beginPath();
       e.path.forEach(([r, q], j) => g[j ? "lineTo" : "moveTo"](q * c + c / 2 + dx, r * c + c / 2 + dy)); g.stroke(); });

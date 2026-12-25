@@ -1,0 +1,23 @@
+{
+ "registered_utc": "2026-12-24T13:05:56Z",
+ "question": "The circuit has only seen a simulated maze. Can its eye, with a local learning rule, tell from real photographs that the way is blocked, and does the sparse Kenyon-cell layer read them better than a plain linear unit?",
+ "data": "TUM RGB-D freiburg2_pioneer_slam, CC BY 4.0",
+ "teaching": {
+  "views": 2679,
+  "blocked": 0.1448301605076521
+ },
+ "test": {
+  "views": 1190,
+  "note": "the last 40% of the drive after a gap of 5 s; none of its labels or scores has been looked at"
+ },
+ "seen_before": "a first registration (void_first/) was withdrawn before its test was run: its pilot had one blocked picture in 90 and could measure nothing. exploration_teaching_part_only.py then compared, inside the first 60% of the drive only and in five contiguous folds, three distances (1.5, 2, 2.5 m) and three readers. At 1.5 m: linear 65.7% balanced accuracy, AUC 74; sparse 70.2%, AUC 84. The sparse cells were ahead at every distance",
+ "unit": "blocks of 5 s of the test drive; mean over 10 runs with their own wiring and lesson order; 95% bootstrap over blocks",
+ "predictions": {
+  "P1": "PRIMARY: sparse cells, unseen part: ranking (AUC) with an interval above 60",
+  "P2": "sparse cells: balanced accuracy with an interval above 50%",
+  "P3": "sparse minus linear, AUC: above 0 (interval reported)",
+  "P4": "sparse cells above the same reader taught with shifted outcomes, AUC, interval of the difference above 0"
+ },
+ "limits": "one hall and one robot, and the later part can show objects seen earlier; it reads one fact from a picture and does not steer the robot",
+ "sha256": "e9fa20ba440966cb8ad8f8cc21a6652957df102358ae1cc04ccc8916afb47a79"
+}

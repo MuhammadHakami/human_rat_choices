@@ -6,7 +6,7 @@ import { fit, drawRoom, PRIOR_INFO } from "./viz.js";
 import { bars } from "./charts.js";
 import { $, h, sel, segment } from "./dom.js";
 
-const ARM = { ours: { t: "Our goal memory", col: "#0e7a63", sub: "one goal map on the place cells · dopamine dip at every visited place" },
+const ARM = { ours: { t: "Our goal memory", col: "#a25ddc", sub: "one goal map on the place cells · dopamine dip at every visited place" },
   cmm: { t: "CMM memory, local rules", col: "#b5651d", sub: "8 long-term slots · 10-step short-term delay line · slot dip · attention" } };
 const LBL = { ours: "ours", rep: "CMM", rep_d0: "CMM\nno dip", rep_M45: "CMM\nfull STM", rep_L1: "CMM\n1 slot", rep_sync: "CMM\n+sync", add1: "ours\n+trace 1", add3: "ours\n+trace 3", stm: "no long-\nterm mem." };
 const PROBES = [["moved_heldout_room", "moved goal, never-seen room"], ["familiar_heldout_room", "old goal, never-seen room"], ["moved_trained_room", "moved goal, trained room"], ["familiar_trained_room", "old goal, trained room"]];
@@ -115,7 +115,7 @@ export function memorySection(D, get) {
   // the measured comparison, 30 runs per memory
   const R = { base: "none", probe: PROBES[0][0] };
   const chart = () => { const T = M.table, o = T[`${R.base}/ours`][R.probe][0];
-    bars($("mem-chart"), Object.keys(LBL).map(a => { const [m, d, ci] = T[`${R.base}/${a}`][R.probe]; return { label: LBL[a], col: a === "ours" ? ARM.ours.col : a.startsWith("add") ? "#5fa894" : a === "stm" ? "#8c8c8c" : ARM.cmm.col, m, h: a === "ours" ? 0 : ci }; }),
+    bars($("mem-chart"), Object.keys(LBL).map(a => { const [m, d, ci] = T[`${R.base}/${a}`][R.probe]; return { label: LBL[a], col: a === "ours" ? ARM.ours.col : a.startsWith("add") ? "#cda6ee" : a === "stm" ? "#8c8c8c" : ARM.cmm.col, m, h: a === "ours" ? 0 : ci }; }),
       { ylabel: "goal reached (%)", ymin: 0, ymax: 100, ref: o, refLabel: "ours", w: 620, h: 260, mb: 40, mr: 40 }); };
   segment($("mem-base"), [["none", "ungated"], ["inferred", "latent-cause gate"]], R.base, v => { R.base = v; chart(); });
   segment($("mem-probe"), PROBES, R.probe, v => { R.probe = v; chart(); });

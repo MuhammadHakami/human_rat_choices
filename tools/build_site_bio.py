@@ -12,7 +12,7 @@ ablation = row(J(A / "v4n_brainlike7_20261107/analysis.json")["ablation"]["means
 img = lambda f: "data:image/png;base64," + base64.b64encode((R / "poster/build" / f).read_bytes()).decode()
 out = dict(keys=KEYS, ladder=ladder, ablation=ablation, events=dict(cells=sp["active_cells_per_decision"], additions=sp["synaptic_events_per_decision"], dense=sp["dense_hidden_macs_per_decision"]), kc=J(R / "poster/build/kc.json"),
            back=P["back"], damage_back=[c[0] for c in D8["curves"]["map"]["steps_back"]], shares=D8["shares"], gain=P["gain"], rooms={s: [round(a - b, 1) for a, b in zip(P["rooms"][f"{s}_bc"], P["rooms"][f"{s}_legal_uniform"])] for s in ("human", "rat")},
-           choice=P["choice"], view=img("view_human.png"), fly={k: P["fly"]["0.15"][k] for k in ("vision", "map", "blind")})
+           choice=P["choice"], view=img("view_human.png"), fly={k: P["fly"]["0.15"][k] for k in ("vision", "map", "blind")}, flywall={k: round(P["flywall"]["0.35"][k][0], 2) for k in ("vision", "map", "blind")}, flyruns=P["fly"]["0.15"]["n"]["vision"])
 L = A / "v4n_lifelong_goals_20261216"
 if (L / "analysis.json").exists():
     a = J(L / "analysis.json"); units = [J(f) for f in sorted((L / "curious").glob("*/seed????.json"))]; m = a["all"]["curious"][-1][0]; mr = a["all"]["ppo_replay"][-1][0]

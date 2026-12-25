@@ -29,10 +29,10 @@ export function truth(walk, pos, heading, goal, move) {
 // The agents of the section and their anchors (internal state): frozen and PPO networks give both hidden layers;
 // the goal-map circuit gives its hidden layer, Kenyon-cell code, the goal field recalled now and its memory drive.
 export const AGENTS = [
-  { key: "bl8@human_bc", name: "Goal-map circuit", sub: "bio-plausible · local plasticity", col: "#0e7a63" },
+  { key: "bl8@human_bc", name: "Goal-map circuit", sub: "bio-plausible · local plasticity", col: "#a25ddc" },
   { key: "human_bc", name: "Human-trained", sub: "copies human actions", col: "#1b6ca8" },
   { key: "rat_bc", name: "Rat-trained", sub: "copies rat actions", col: "#c0392b" },
-  { key: "ppo@cold_ppo", name: "Classical PPO", sub: "backprop · no demonstrator", col: "#6b7480" } ];
+  { key: "ppo@cold_ppo", name: "Classical PPO", sub: "backprop · no demonstrator", col: "#00938a" } ];
 export async function build(key, seed, get, C) {
   const [kind, base] = key.includes("@") ? key.split("@") : [null, key], bin = f => get(f, "arrayBuffer");
   if (kind === "ppo") { const P = new Prior(await bin(`learned/ppo_${base}_${seed}.bin`)); return { P, act: frozenAgent(P), feat: o => cat([o.h1, o.h]) }; }

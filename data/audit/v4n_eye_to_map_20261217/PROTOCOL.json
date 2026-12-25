@@ -1,0 +1,22 @@
+{
+ "written_utc": "2026-12-16T23:31:20Z",
+ "question": "A linear reader finds the wall ahead in the eye (about 100%) but not in the goal map (chance). Does wiring the eye to the map help in never-seen rooms?",
+ "motivated_by": "talk/layers.json, descriptive, 5 human_bc agents, seen before this protocol",
+ "pilot": "agent human_bc seed 1000, seen: a raw-pixel delta rule failed (hit rate about 1%), light adaptation added, then 12 settings tried; kept the one with fewest bumps (8,192 babbling moves, rate .03, sure 1). Pilot result: bumps per trial 2.21 to 1.51, arrivals 99.3 to 99.6%. An oracle wire gave 1.38.",
+ "test": "the other 14 shipped spiking goal-map agents (human_bc seeds 1001-1004, human_legal_uniform and cold_ppo seeds 1000-1004). Each in the 15 rooms it did not learn in, old and new goal, 30 trials each, four arms, same random numbers.",
+ "unit": "agent mean, 95% t interval over 14 agents; primary also over the 5 seeds",
+ "predictions": {
+  "P1": "PRIMARY wire minus none, wall bumps per trial: interval below 0, over agents and over seeds",
+  "P2": "moves per trial: interval below 0",
+  "P3": "arrivals: lower bound of the difference above -2 points",
+  "P4": "wire has fewer bumps than sham: interval below 0"
+ },
+ "disclosed": "CPU; babbling happens only in the agent's own training room; the wire acts only when the agent has a heading and has not just bumped; the map closes the link for the rest of the trial, as after a bump; rooms are shared between agents.",
+ "sha256": {
+  "tools/eye_to_map.mjs": "2ef3f04132bd4ebdd88cb4c1bb1ddafa4c31412af7ae71fcfe79f5114cf34f73",
+  "tools/eye_to_map.py": "235dcf04c40d411f412d43a12efee612b5398be58fec58dc969299606e885c4c",
+  "site/js/sim.js": "0803996cf9b9288ac2b0dc6c42fa1253efe0d8c0bc6b4b0da603c9336bd95334",
+  "site/js/protocol.js": "31c5749214b40376871f134ab582f938f13bd0095e45243de6ee857c28f116e0",
+  "site/data/wall.json": "70d6e9c8334fc7e9da18e2edfbeed6c968b293e9c8f70aadc73b465fe2b683ff"
+ }
+}

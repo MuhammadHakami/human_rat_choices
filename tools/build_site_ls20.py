@@ -1,0 +1,8 @@
+"""The page's numbers for the locksmith level (site/data/fly/ls20.json), from the registered study in the embodiome repository (data/audit/fly_arc_ls20_20261225).   python tools/build_site_ls20.py"""
+import json
+from pathlib import Path
+R = Path(__file__).resolve().parents[1]; S = Path.home() / "Documents/papers/embodiome/data/audit/fly_arc_ls20_20261225"; J = lambda n: json.loads((S / n).read_text()); A, B, P, X = J("analysis.json"), J("brain.json"), J("PROTOCOL.json"), J("results.json")
+hz = lambda w, k: [b["tests"][k]["mn9_hz"] for b in B if b["wiring"] == w]; full = [x for x in X if x["fly"] == "full"]; ok = [x for x in full if x["solved"]]; best = min(ok, key=lambda x: x["moves"])
+o = dict(registered=P["registered_utc"], best=A["best"], allowed=P["level"]["allowed"], flies={f: dict(solved=v["solved"], runs=v["runs"], turned=v["turned_key"], ate=v["ate_first"], walls=round(v["walls"], 1), moves=v["moves"]) for f, v in A["flies"].items()}, walls=[round(v, 1) for v in A["wall_headings_full_minus_blind"]], verdicts=A["verdicts"], shown=dict(seed=best["seed"], moves=best["moves"], seconds=round(best["seconds"], 1)),
+         mn9=dict(on=round(sum(x["mn9_hz_on_sugar"] for x in full) / len(full)), off=round(sum(x["mn9_hz_without_sugar"] for x in full) / len(full), 2), false_meals=sum(x["feeds_without_sugar"] for x in X)), brain={"smell": hz("scanned", "smell"), "sugar": hz("scanned", "sugar"), "sugar and bitter": hz("scanned", "smell+sugar+bitter"), "sugar, wiring shuffled": hz("receivers shuffled", "sugar")}, neurons=138639)
+(R / "site/data/fly/ls20.json").write_text(json.dumps(o, separators=(",", ":"))); print(json.dumps(o, indent=1)[:1800])

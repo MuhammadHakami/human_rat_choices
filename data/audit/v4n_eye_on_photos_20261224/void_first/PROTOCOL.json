@@ -1,0 +1,34 @@
+{
+ "registered_utc": "2026-12-24T13:04:09Z",
+ "question": "The circuit has only ever seen a simulated maze. Can the same eye, with the same local learning rule, tell from real photographs that the way ahead is blocked?",
+ "data": "TUM RGB-D freiburg2_pioneer_slam, CC BY 4.0, every third picture that has a depth reading",
+ "pictures": 795,
+ "teaching": {
+  "pictures": 535,
+  "blocked": 0.14018691588785046
+ },
+ "test": {
+  "pictures": 239,
+  "note": "the last 40% of the drive, after a gap of 5 s; its labels have not been looked at"
+ },
+ "blocked": "the nearest tenth of the depth readings in the middle of the picture, above the floor, is closer than 1.5 m",
+ "pilot": {
+  "note": "inside the teaching part only: taught on its first 70%, read on the rest, 3 lesson orders",
+  "balanced_accuracy": [
+   50.0,
+   46.06741573033708,
+   48.87640449438202
+  ]
+ },
+ "fixed": "REACH, the crop and the split were set before any score; lessons and rate are the registered wire's",
+ "controls": {
+  "shifted": "the same lessons with the teacher shifted by half the teaching part, so that pictures and outcomes no longer belong together"
+ },
+ "unit": "blocks of 5 s of the test drive; mean over 10 lesson orders; 95% bootstrap over blocks",
+ "predictions": {
+  "P1": "PRIMARY: balanced accuracy on the unseen part above 50%, interval above 60%",
+  "P2": "higher than the shifted control, interval of the difference above 0"
+ },
+ "limits": "one hall, one robot; the later part can pass places seen earlier; it reads one fact from a picture, it does not steer the robot",
+ "sha256": "9c21c4569020010de5600f785511e69b3bfed7f4c1270cfe0df6eb27da7982b9"
+}

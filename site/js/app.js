@@ -9,8 +9,11 @@ import { memorySection } from "./memory.js";
 import { medicineSection } from "./medicine.js";
 import { biologySection } from "./biology.js";
 import { brainSection } from "./brain.js";
+import { layersSection } from "./layers.js";
+import { mountHaze } from "./haze.js";
 import { thinkingSection } from "./thinking.js";
-import { flySection } from "./fly.js";
+import { flySection, locksmith } from "./fly.js";
+import { levelWall } from "./levels.js";
 
 const REPO = "MuhammadHakami/human_rat_choices";                                       // set to the GitHub owner/repository
 const LINKS = { paper: "paper/vision4neuro_camera.pdf", supp: "paper/vision4neuro_camera_supp.pdf", code: `https://github.com/${REPO}`,
@@ -31,10 +34,10 @@ const PI = p => p.endsWith("_wall") ? (b => ({ ...b, label: `${b.label}, wall pe
 const WALLED = m => { const [k, b] = m.includes("@") ? m.split("@") : [null, m]; return b.endsWith("_wall") || !D.W ? null : k ? (/^(bl3|ppo|bl8)$/.test(k) && D.W.learn_priors.includes(b) ? `${k === "bl8" ? "bl8s" : k}@${b}_wall` : null) : D.W.frozen_priors.includes(b) ? `${b}_wall` : null; };
 const PLAIN = m => m.replace(/_wall$/, "").replace(/^bl8s@/, "bl8@");   // bl8s: the stage-8 goal map with single-spike Kenyon cells, trained under the penalty
 const INFO = k => { if (!k.includes("@")) return PI(k); const [kind, p] = k.split("@"), from = PI(p).short;
-  if (kind === "ppo") return { label: "PPO (backpropagation), learned the moved goal", short: "PPO", col: "#33383f", from };
-  if (kind === "bl7") return { label: "mushroom body + hippocampal goal map (stage 7), learned the moved goal", short: "goal map", col: "#16a085", from };
-  if (kind === "bl8") return { label: "goal map with inhibition of return at every visited place (stage 8), learned the moved goal", short: "goal map+IOR", col: "#0e7a63", from };
-  if (kind === "bl8s") return { label: "spiking goal-map circuit (stage 8, one spike per Kenyon cell), learned the moved goal", short: "spiking goal map", col: "#0e7a63", from };
+  if (kind === "ppo") return { label: "PPO (backpropagation), learned the moved goal", short: "PPO", col: "#00938a", from };
+  if (kind === "bl7") return { label: "mushroom body + hippocampal goal map (stage 7), learned the moved goal", short: "goal map", col: "#b985e6", from };
+  if (kind === "bl8") return { label: "goal map with inhibition of return at every visited place (stage 8), learned the moved goal", short: "goal map+IOR", col: "#a25ddc", from };
+  if (kind === "bl8s") return { label: "spiking goal-map circuit (stage 8, one spike per Kenyon cell), learned the moved goal", short: "spiking goal map", col: "#a25ddc", from };
   if (kind === "bc0") return { label: "mushroom-body circuit, before learning", short: "mushroom body", col: COL.bio, from };
   return { label: "mushroom-body circuit (local plasticity), learned the moved goal", short: "mushroom body", col: COL.bio, from }; };
 const MODEL_OPTS = () => D.C.priors.map(p => [p, `${PRIOR_INFO[p].label} (frozen)`]).concat(!D.W ? [] : D.W.frozen_priors.map(p => [`${p}_wall`, `${PI(`${p}_wall`).label} (frozen)`]).concat(D.W.learn_priors.flatMap(p => [[`bl3@${p}_wall`, `mushroom-body circuit after learning, wall penalty, from ${PRIOR_INFO[p].short}`], [`bl8s@${p}_wall`, `spiking goal-map circuit (latest) after learning, wall penalty, from ${PRIOR_INFO[p].short}`], [`ppo@${p}_wall`, `PPO after learning, wall penalty, from ${PRIOR_INFO[p].short}`]]))).concat(LEARN_PRIORS.flatMap(p => [[`bl3@${p}`, `mushroom-body circuit after learning, from ${PRIOR_INFO[p].short}`], [`bl7@${p}`, `mushroom body + hippocampal goal map (stage 7) after learning, from ${PRIOR_INFO[p].short}`], ...(D.C.configs.bl8 ? [[`bl8@${p}`, `goal map + inhibition of return everywhere (stage 8) after learning, from ${PRIOR_INFO[p].short}`]] : []), [`ppo@${p}`, `PPO after learning, from ${PRIOR_INFO[p].short}`], [`bc0@${p}`, `mushroom-body circuit before learning, from ${PRIOR_INFO[p].short}`]]));
@@ -333,14 +336,14 @@ function learningLab(play) {
     for (const [g, col] of [["none", "#8c8c8c"], ["inferred", COL.bio]]) for (const [k, l, dash] of [["new", "new goal", ""], ["old", "old goal", "5 3"]])
       ser.push({ label: `${l}${g === "inferred" ? ", gated" : ""}`, col, dash, x: probes[g].map(p => p.frames || 1), y: probes[g].map(p => [p[k], 0]) });
     const pc = D.R.curves[`ppo/${S.prior}`], po = D.R.kpi[`ppo/${S.prior}/familiar_trained_room`];
-    if (pc) ser.push({ label: "PPO new goal (paper, 30 seeds)", col: "#33383f", dash: "2 2", x: pc.x.map(x => x || 1), y: pc.y });
-    if (po) ser.push({ label: "PPO old goal kept (paper)", col: "#33383f", open: true, x: [D.E.budget], y: [po] });
+    if (pc) ser.push({ label: "PPO new goal (paper, 30 seeds)", col: "#00938a", dash: "2 2", x: pc.x.map(x => x || 1), y: pc.y });
+    if (po) ser.push({ label: "PPO old goal kept (paper)", col: "#00938a", open: true, x: [D.E.budget], y: [po] });
     lines($("learn-chart"), ser, { xmin: 0, xmax: D.E.budget, ymin: 0, ymax: 100, ylabel: "probe success (%)", xlabel: "interactions (16 animals); the goal moves at 2,048", w: 640, h: 300 });
   };
   const ref = g => { const K = D.R.kpi, l = g === "none" ? "bl3_none" : "bl2_inferred", m = k => mean(["cold_ppo", "human_legal_uniform", "human_bc"].map(p => K[`${l}/${p}/${k}`][0]));
     return `paper, 30 seeds × 3 priors: new goal ${m("new").toFixed(0)}%, old goal kept ${m("familiar_trained_room").toFixed(0)}%`; };
   for (const g of ["none", "inferred"]) lanes[g].stat.textContent = ref(g);
-  chart(); $("learn-note").innerHTML = "Both circuits start from the same prior and see the same rooms; probes are frozen 30-trial tests. One run varies a lot, so press ▶ again or change the seed. On average the gate keeps more of the old goal and learns the new one more slowly. Dark dotted line: PPO (backprop) learning the same goal, from the paper's 30 seeds.";
+  chart(); $("learn-note").innerHTML = "Both circuits start from the same prior and see the same rooms; probes are frozen 30-trial tests. One run varies a lot, so press ▶ again or change the seed. On average the gate keeps more of the old goal and learns the new one more slowly. Teal dotted line: PPO (backprop) learning the same goal, from the paper's 30 seeds.";
   function run() {
     const r = room(), u = unseen(), runSeed = Date.now() % 100000; loadB.disabled = true;
     for (const g of ["none", "inferred"]) {
@@ -368,7 +371,7 @@ function tiles() {
   const T = [
     ["+9.9 pp", "success in unseen rooms, human choices vs legal moves", "#results", [["human", m("human_bc", "success"), COL.human], ["legal", m("human_legal_uniform", "success"), COL.legal_h]], 60, "%"],
     ["−8.2 pp", "fewer revisits: the human habit of not going back", "#animals", [["human", m("human_bc", "revisit"), COL.human], ["legal", m("human_legal_uniform", "revisit"), COL.legal_h]], 80, "%"],
-    ["+12.4 pp", "moved goal: mushroom-body circuit vs PPO, no backpropagation", "#learn", [["MB circuit", K("bl3_none", "new"), COL.bio], ["PPO", K("ppo", "new"), "#8c8c8c"]], 100, "%"],
+    ["+12.4 pp", "moved goal: mushroom-body circuit vs PPO, no backpropagation", "#learn", [["MB circuit", K("bl3_none", "new"), COL.bio], ["PPO", K("ppo", "new"), "#00938a"]], 100, "%"],
     ["43%", "of the old goal kept with the latent-cause gate (4.7% without it)", "#results", [["gate", 43, COL.bio], ["none", 4.7, "#8c8c8c"]], 100, "%"],
     ["75%", "of next moves predicted from one view (majority 47%), yet the route is not", "#results", [["view", 75, COL.human], ["majority", 47, "#8c8c8c"]], 100, "%"],
     ["0.06", "unpaired alignment of networks trained on the same choices (chance 0.5)", "#results", [["matched", .06, COL.human], ["chance", .5, "#8c8c8c"]], .6, ""],
@@ -416,7 +419,11 @@ function proofList() {
     ["wave_ascent", "the hippocampal goal map has no trap: away from a remembered goal some open neighbour is always better, in any room (Mathlib)"],
     ["greedy_reaches_source", "climbing the goal map reaches a remembered goal within 100 steps (Mathlib)"],
     ["visited_not_source", "a dopamine dip at a visited place removes its expectation exactly (stage 8, Mathlib)"],
-    ["visited_has_better_neighbour", "so at any visited cell some open neighbour is strictly better: the goal map can never prefer to stay (Mathlib)"]];
+    ["visited_has_better_neighbour", "so at any visited cell some open neighbour is strictly better: the goal map can never prefer to stay (Mathlib)"],
+    ["explorer_finds", "the search cannot miss: any goal it can reach is found within places × unseen places moves, if the agent knows where it is (Mathlib)"],
+    ["fear_turns_back", "the fly turns back: a step closer to both smells scores worse exactly when the feared one is stronger (Mathlib)"],
+    ["fly_solves_level_1", "the fly's 18 moves are a legal walk from the start to the exit of the real level, within its 50"],
+    ["no_shorter_walk", "and no walk through that level is shorter"]];
   for (const [n, t] of P) { const e = h("div", { class: "proof", onclick: () => e.classList.toggle("on") }, h("code", {}, n), h("span", {}, t), h("pre", {}, D.R.proofs[n])); $("proof-list").append(e); }
 }
 
@@ -460,11 +467,11 @@ function results() {
   segment($("r-shared-seg"), [["familiar", "familiar goal"], ["moved", "moved goal"], ["revisit", "revisits"]], "familiar", k => {
     const an = sp => k === "moved" ? null : SAN[sp][k === "familiar" ? "success" : "revisit"];
     const G = [["humans\n(recorded)", COL.human, an("human"), .5], ["rats\n(recorded)", COL.rat, an("rat"), .5], ["human-\ntrained", COL.human, SA["frozen/human_bc"][k]], ["rat-\ntrained", COL.rat, SA["frozen/rat_bc"][k]],
-      ["PPO\nlearned", "#33383f", SA["ppo/human_bc"][k]], ["MB\ncircuit", COL.bio, SA["bl3/human_bc"][k]], ["goal\nmap", "#16a085", SA["bl7/human_bc"][k]]];
+      ["PPO\nlearned", "#00938a", SA["ppo/human_bc"][k]], ["MB\ncircuit", COL.bio, SA["bl3/human_bc"][k]], ["goal\nmap", "#b985e6", SA["bl7/human_bc"][k]]];
     bars($("r-shared"), G.filter(g => g[2]).map(([label, col, v, alpha]) => ({ label, col, m: v[0], h: v[1], alpha })), { ylabel: k === "revisit" ? "moves revisiting a cell (%)" : "success (%)", ymax: 100, mb: 52 }); });
   const L = Object.keys(R.nice).filter(l => l !== "before"), PR = ["cold_ppo", "human_legal_uniform", "human_bc"], bio = l => l.startsWith("bl");
   const lm = (l, key) => { const v = PR.map(p => R.kpi[`${l}/${p}/${key}`]?.[0]).filter(x => x != null); return v.length ? mean(v) : null; };
-  const colOf = l => l === "bl7_none" ? "#16a085" : l === "bl8_none" ? "#0e7a63" : bio(l) ? COL.bio : l === "G2" ? COL.rat : "#7a7a7a", short = l => SHORT[l] ?? R.nice[l];
+  const colOf = l => l === "bl7_none" ? "#b985e6" : l === "bl8_none" ? "#a25ddc" : bio(l) ? COL.bio : l === "ppo" ? "#00938a" : l === "G2" ? "#00655f" : "#7a7a7a", short = l => SHORT[l] ?? R.nice[l];
   scatter($("r-keep"), L.filter(l => lm(l, "new") != null).map(l => ({ x: lm(l, "new"), y: lm(l, "familiar_trained_room"), col: colOf(l), label: short(l), text: short(l), dy: DY[l] ?? 3 })),
     { xmin: 0, xmax: 100, ymin: 0, ymax: 100, xlabel: "new goal, trained room (%)", ylabel: "old goal kept (%)" });
   segment($("r-forget-seg"), [["familiar_trained_room", "old goal, trained room"], ["familiar_heldout_room", "old goal, unseen room"], ["moved_heldout_room", "new goal, unseen room"]], "familiar_trained_room", key => {
@@ -477,7 +484,7 @@ function results() {
   segment($("r-snn-seg"), [["priors", "frozen priors"], ["learned", "after learning: PPO vs local rules"]], "priors", v => {
     if (v === "priors") return lines($("r-snn"), PR.map(p => { const T = [1, 2, 4, 8, 16, 32].filter(t => R.snn[`${p}/T${t}`]); return { label: PRIOR_INFO[p].label, col: PRIOR_INFO[p].col, x: T.map(t => R.snn[`${p}/T${t}`].synops / 1000), y: T.map(t => R.snn[`${p}/T${t}`].success) }; }),
       { xmin: 1, xmax: 1000, xlog: true, ymin: 0, ymax: 100, ylabel: "success (%)", xlabel: "synaptic operations per decision (thousands)" });
-    const SL = R.snn_learned, L2 = [["ppo", "PPO (backprop)", "#33383f"], ["td_head", "TD-readout (local)", "#9b6fbf"], ["s2_ed", "local + replay", COL.bio]];
+    const SL = R.snn_learned, L2 = [["ppo", "PPO (backprop)", "#00938a"], ["td_head", "TD-readout (local)", "#9b6fbf"], ["s2_ed", "local + replay", COL.bio]];
     lines($("r-snn"), L2.filter(([k]) => SL[`${k}/T8`]).map(([k, l, col]) => ({ label: l, col, x: [8, 16, 32].map(t => SL[`${k}/T${t}`].synops / 1000), y: [8, 16, 32].map(t => [SL[`${k}/T${t}`].spiking, 0]) })),
       { xmin: 1, xmax: 10000, xlog: true, ymin: 0, ymax: 105, ylabel: "spiking success (%)", xlabel: "synaptic operations per decision (thousands)" }); });
   const VA = ["human_bc", "human_legal_uniform", "rat_bc", "cold_ppo"], VS = { human_bc: "human", human_legal_uniform: "legal", rat_bc: "rat", cold_ppo: "scratch" };
@@ -496,7 +503,7 @@ function results() {
   const BSET = [["wtrack_rat_CA1", "rat W-track · CA1"], ["wtrack_rat_PFC", "rat W-track · PFC"], ["towns_human", "human towns · hippocampus"], ["arena_rat", "rat open field · MEC"], ["arena_human", "human arena · MTL"]];
   const BNET = [["frozen/human_bc", "human-trained"], ["frozen/rat_bc", "rat-trained"], ["frozen/human_legal_uniform", "random legal"], ["frozen/cold_ppo", "PPO prior"], ["ppo", "PPO learned"], ["bl3", "mushroom body"], ["bl7", "goal map"]];
   const bros = { set: "towns_human", net: "frozen/human_bc", m: "partial" };
-  const NETCOL = { "frozen/human_bc": COL.human, "frozen/rat_bc": COL.rat, "frozen/human_legal_uniform": COL.legal_h, "frozen/cold_ppo": COL.none, ppo: "#33383f", bl3: COL.bio, bl7: "#16a085" };
+  const NETCOL = { "frozen/human_bc": COL.human, "frozen/rat_bc": COL.rat, "frozen/human_legal_uniform": COL.legal_h, "frozen/cold_ppo": COL.none, ppo: "#00938a", bl3: COL.bio, bl7: "#b985e6" };
   const brosOverview = () => { const b = BM.indexOf("brain"), rng = bros.m === "partial" ? [-.05, .15] : [-.1, .6];
     dotpanels($("r-bros-over"), BSET.map(([s, title]) => { const S = BR[s], row = f => S.fam[f][bros.m][b];
       return { title: title.replace(" · ", " "), sub: `${S.subjects} subjects · ceiling ${S.ceiling.toFixed(2)}`, rows: [
@@ -516,12 +523,12 @@ function results() {
 
 // ---------------- boot ----------------
 (async () => {
-  const [E, C, R, A, W, MEM, PL, LV, LVS, FLY, LES, BIO, BRN] = await Promise.all([get("env.json"), get("circuits.json"), get("results.json"), get("animals.json"), get("wall.json").catch(() => null), get("memory.json").catch(() => null), get("platonic/platonic.json").catch(() => null), get("levels.json").catch(() => null), get("levels_subspaces.json").catch(() => null), get("fly/fly.json").catch(() => null), get("lesion.json").catch(() => null), get("bio.json").catch(() => null), get("brain.json").catch(() => null)]);   // wall.json is optional
+  const [E, C, R, A, W, MEM, PL, LV, LVS, FLY, LES, BIO, BRN, LYR] = await Promise.all([get("env.json"), get("circuits.json"), get("results.json"), get("animals.json"), get("wall.json").catch(() => null), get("memory.json").catch(() => null), get("platonic/platonic.json").catch(() => null), get("levels.json").catch(() => null), get("levels_subspaces.json").catch(() => null), get("fly/fly.json").catch(() => null), get("lesion.json").catch(() => null), get("bio.json").catch(() => null), get("brain.json").catch(() => null), get("layers.json").catch(() => null)]);   // wall.json is optional
   D.W = W; D.M = MEM; D.P = PL; D.LV = LV; D.LVS = LVS;
   Object.assign(D, { E: prepare(E), C, R, A });
   results(); animals();
   tiles(); proofList();
-  const hero = new Arena($("hero"), { autoplay: true }); hero.s.speed = 5;
+  const hero = new Arena($("hero"), { autoplay: true }); hero.s.speed = 5; mountHaze().catch(e => console.warn("backdrop", e));
   if (W) hero.s.models = LINEUP.map(m => WALLED(m) ?? m);          // top of the page: the four agents trained with the wall-contact penalty (supplement Sec. 25)
   hero.nextEpisode(); await hero.reset(); hero.loop(); glossary();
   const show = architecture(); const play = new Arena($("play-agents"), { controls: $("play-controls"), onSelect: show }); play.sel = 2; await play.reset(); play.playing = true; play.loop($("architecture"));   // the circuit is selected; Inside the model keeps the episodes running while it is on screen
@@ -531,10 +538,11 @@ function results() {
     watch: ep => { play.trial++; play.applyEpisode({ seed: play.s.seed, cfg: ep.cfg, goal: ep.cond, start: ep.start, rot: ep.rot }); play.reset(); location.hash = "play"; } });
   const memory = MEM ? memorySection(D, get) : null; if (memory) memory.reset(); else $("memory")?.remove();
   const thinking = PL ? thinkingSection(D, get) : null; if (thinking) thinking.reset(); else $("platonic")?.remove();
-  const fly = FLY ? flySection(FLY, get) : null; if (!fly) $("fly")?.remove();
+  const fly = FLY ? flySection(FLY, get) : null; if (!fly) $("fly")?.remove(); else get("fly/ls20.json").then(locksmith); const WALL = fly && await get("levels/levels.json").catch(() => null), levels = WALL ? levelWall(WALL) : ($("lv-box")?.remove(), null);
   const medicine = LES && W ? medicineSection(D, LES, get) : null; if (!medicine) $("medicine")?.remove();
   if (BIO) biologySection(BIO); else $("biology")?.remove();
   if (BRN) brainSection(BRN); else $("brain")?.remove();
-  window.__arenas = { hero, play, you, memory, thinking, fly, medicine };                              // test handle (site/test/browser.mjs, mobile.mjs)
+  if (LYR) layersSection(LYR); else document.querySelectorAll(".lyr").forEach(e => { e.previousElementSibling.remove(); e.nextElementSibling.remove(); e.remove(); });
+  window.__arenas = { hero, play, you, memory, thinking, fly, levels, medicine };                              // test handle (site/test/browser.mjs, mobile.mjs)
   const refitLab = learningLab(play); addEventListener("resize", () => requestAnimationFrame(refitLab)); reveal();
 })().catch(e => { console.error(e); document.body.insertAdjacentHTML("afterbegin", `<p style="padding:12px;background:#c0392b;color:#fff">Could not load the page data: ${e.message}</p>`); });
